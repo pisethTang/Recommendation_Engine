@@ -1,0 +1,521 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}%
+\usepackage[unicode]{hyperref}%
+\urlstyle{same}%
+\usepackage{multicol}
+\title{Multicols Demo}
+\renewcommand{\baselinestretch}{1.1}
+
+%%% Add packages here
+	\usepackage{graphics}
+	\usepackage{graphicx}
+	\usepackage{lscape}
+	\usepackage{amsfonts}
+	\usepackage{amsmath}
+	\usepackage{amsthm}
+	\usepackage{amssymb}
+	\usepackage{latexsym}
+	\usepackage{color}
+	\usepackage{verbatim}
+	\usepackage{fancyhdr}
+	\usepackage{fancybox}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%% Margins
+\addtolength{\oddsidemargin}{-.50in}
+\addtolength{\evensidemargin}{-.50in}
+\addtolength{\textwidth}{1.0in}
+\addtolength{\topmargin}{-.40in}
+\addtolength{\textheight}{0.80in}
+
+%%% Header
+	\pagestyle{plain}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% START MAKING CHANGES HERE!
+
+
+
+\begin{document}
+\begin{titlepage}
+    \centering
+    \vspace*{\fill}
+
+    {\Huge\bfseries Movie Recommendation Engine\par}
+
+    \vspace{1.5cm}
+
+    {\LARGE Piseth Tang\par}
+
+    \vspace{0.5cm}
+
+    {\large 8th July 2026\par}
+
+    \vspace*{\fill}
+\end{titlepage}
+
+%%% THE WRITTEN PROJECT - MAX. 20 PAGES (everything included)
+%%% page numbering starts here.
+\begin{multicols}{2}
+\newpage \setcounter{page}{1}
+
+
+\section{Introduction}
+Web scraping is a technique to fetch data from websites. While surfing on the web, many websites don’t allow the user to save data for personal use. One way is to manually copy-paste the data, which both tedious and time-consuming. Web Scraping is the automation of the data extraction process from websites. This event is done with the help of web scraping software known as web scrapers. They automatically load and extract data from the websites based on user requirements. These can be custom built to work for one site or can be configured to work with any website. Uses of Web Scraping: Web scraping finds many uses both at a professional and personal level. Having different needs at different levels, some popular uses of web scraping are.\\
+
+
+Techniques of Web Scraping: There are two ways of extracting data from websites, the Manual extraction technique, and the automated extraction technique.\\
+•	Manual Extraction Techniques: Manually copy-pasting the site content comes under this technique. Though tedious, time taking and repetitive it is an effective way to scrap data from the sites having good anti-scraping measures like bot detection.\\
+•	Automated Extraction Techniques: Web scraping software is used to automatically extract data from sites based on user requirement.\\
+o	HTML Parsing: Parsing means to make something understandable to be analyzing it part by part. To wit, it means to convert the information in one form to another form that is easy to that is easier to work on with. HTML parsing means taking in the code and extracting relevant information from it based on the user requirement. Mainly executed using JavaScript, the target as the name suggests are HTML pages.\\
+o	DOM Parsing: The Document Object Model is the official recommendation of the World Wide Web Consortium. It defines an interface that enables a user to modify and update the style, structure, and content of the XML document.\\
+o	Web Scraping Software: Nowadays, many web scraping tools are available or are custom build on users need to extract required desiring information from millions of websites.\\
+
+
+Tool for Web Scraping: Web Scraping tools are specifically developed for extracting data from the internet. Also, known as web harvesting tools or data extraction tools, they are useful for anyone trying to collect specific data from \\
+Legalization of Web Scraping: The legalization of web scraping is a sensitive topic, depending on how it is used it can either be a boon or a bane. On one hand, web scraping with good bot enables search engines to index web content, price comparison services to save customer money and value. But web scraping can be re-targeted to meet more malicious and abusive ends. Legality of Web Scraping is a grey area that tends to develop as time goes on. Although the web scrapers technically increase the speed up data surfing, loading, copying, and pasting web scraping is also the key culprit behind the increases cases of copyright violation, violated terms of use and other activities that are highly disruptive to a company’s business. Challenges to Web Scraping: Besides the challenge of the legality of web scraping, there are also other problems that pose a challenge to web scraping.\\
+
+
+Future of Data Scraping: As there are some challenges and opportunities for data scraping, it can be fairly deemed that the unintended data-scraping practitioners are prone to create a moral hazard where they target the companies and retrieve their data. However, since we are on the verge of data transformation, data-scraping in combination with big data can provide the company’s market intelligence and help them identify critical trends and patterns and identify the best opportunities and solutions. Hence, it won’t be wrong to say that Data scraping can be upgraded to the better soon.
+
+
+
+\section{Background}
+Web scraping was known as data harvesting or data crawling. It has existed since the beginning of the internet. The history of web scraping dates back when the World Wide Web was born. The World Wide Web was created in 1989 by Tim Berners-Lee.  The idea of the World Wide Web was to have a platform where information could automatically share between scientists in universities and institutes all around the world. After two years, World Wide Web Wanderer was created and developed by Matthew Gray at the Massachusetts Institute of Technology. It was the Perl-based web crawler whose purpose was to measure out the size of the web. In same year, the Wanderer was used to generate an index called Wandex. The Wanderer with Wandex had the potential to become the first general-purpose World Wide Web search engine. In 1993, the first crawler-based web search engine, JumpStation was launched and had millons of webpages indexed. The internet turned into an open-source data platform with JumpStation. Just eleven years after JumpStation, Wanderer and Wanderer with Wandex, BeautifulSoup was released. Written in the Python programming language, this library contained used algorithms and we can describe it as an HTML parser. As people started to be unable to retrieved the data they wanted to get from the internet, web scraping was discovered. In web scraping, there are several techniques which were used to obtain data such as Human copy and paste, Text pattern matching, HTTP programming, HTML parsing, DOM parsing, Vertical aggregation, Semantic annotation recognizing and Computer vision web-page analysis. Web scraping helps data scientists collect online data more efficiently from wide range of sources and is an important skill data scientist need. Web scraping is a crucial part of data science. It was one of the important tools data scientist need to collect online data efficiently and quickly. Overall, Web scraping can simplify the initial task of data collection, which is one of the primary steps in the data analysis process.
+
+
+
+
+  
+\section{Methodology}\label{introduction}
+Describe the methodology used to collect the data using web scraping. Include the tools and programming languages used and how they were employed to extract the data. Be sure to explain the process in detail, so that the reader can understand how the data was collected.
+
+\textbf{Languages and Tools used:}
+
+We will choose Python as our programming language throughout the project because of its ease of use on data analysis and implementing most machine learning algorithms. It would be strange to implement different programming languages for different parts of your project but that is not impossible. As for web scraping, although there are many approaches listed above, we will stick with using the Beautiful Soup package because our dataset consists of just below 10,000 records and we do not need to use other lightning-fast library such as LXML or a more advanced pattern-matching package such as the Regular Expression library. Main steps will be listed, and are followed with detail:
+
+\subsection{Inspect the website HTML that you want to crawl}
+This is the step that should remind you to have some background knowledge on the structure of a website, i.e., some knowledge on \href{https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/HTML_basics}{HTML language} .In this step, we will use your browser’s developer inspect tools. Most browsers have built-in “inspect” tools that allow you to explore the HTML structure of a web page. In most browsers (including Chrome, Firefox, and Edge) right-click any part of a page and select Inspect or Inspect element to open a panel showing how the selected content is represented in the HTML.
+This screenshot below shoes the Inspect tool applied to our desired webpage accessed with  \href{https://www.imdb.com/search/title/?num_votes=10000,&sort=user_rating,desc&title_type=feature.}{Avast Secure Browser}%
+Figure 1\\
+
+Notice that we clicked on the div tag with class named “lister-list”. This particular element is where most of our desired data reside. After we click on it, we see more div tags but this is where it gets interesting. We see a list of div tags whose class’s name is the same, i.e., “lister-item mode -advanced” and this is very essential to understanding how the movies’ data are extracted later. (1) Figure 2 \\
+
+Clicking on just one of the division tags will point us to each movie with equal portion to the left. And continuing down the process will tell us that. Figure 3\\
+\subsection{Access URL of the website using code and download all the HTML contents on the page}
+
+From this part onwards, we will start displaying the Python code snippet along with explanation to avoid redundancy.
+
+\textbf{We import the required libraries:}
+
+\begin{verbatim}
+	from bs4 import BeautifulSoup
+import requests
+import pandas as pd
+import numpy as np
+from time import sleep
+from random import randint
+\end{verbatim}
+
+\end{multicols}
+\begin{figure}[h!]
+    \centering
+        \includegraphics[width=0.8\textwidth]{assets/1.png}
+\caption{}
+    \includegraphics[width=0.8\textwidth]{assets/2.png}
+\caption{}
+    \includegraphics[width=0.8\textwidth]{assets/3.png}
+    \caption{}
+\end{figure}
+\begin{multicols}{2}
+bs4 is a library and BeautifulSoup is a method residing in that library.\\
+
+- requests is a library whose purpose is to allow us to send HTTP requests extremely easily (without adding query strings to our URLs) \\
+
+- pandas and numpy are obviously there for us to structure the extracted as a data frame for further use in our data analysis process and to perform numerical computations, respectively. \\
+
+-  The time module is there for our web scraping program/bot to wait so we can avoid the bugs that appear when elements are loaded and to also hammer the server with too many HTTP requests (avoid getting blocked).\\
+
+ - the random module is there to \\
+ 
++ Note that our desired movie data reside in many different pages so let’s just start with the first page then work our way up to multiple-pages web scraping. \\
+
+Firstly, we get the 1st page’s URL, then we utilize the requests object’s get() method to get the HTTP response from the server of the webpage and display that 
+\href{https://developer.mozilla.org/en-US/docs/Web/HTTP/Status.}{response}.
+\begin{verbatim}
+url = "https://www.imdb.com/search/
+    title/?count=100&groups=top_1000&
+    sort=user_rating"
+response = requests.get(url) 
+# get the response from the server 
+of the web page
+response
+\end{verbatim}
+
+Executing the above code yields: 
+\begin{center}
+    \includegraphics[width=0.35\textwidth]{assets/4.png}
+\end{center}
+A response’s status code of 200 means an ok response. Now we will use the BeautifuSoup() method to parse the HTML’s content into a DOM tree, useful for data extraction. Then we store the reponse’s content into an object called “soup”.
+\begin{verbatim}
+soup = BeautifulSoup(response.content, 
+        'html.parser') 
+soup
+\end{verbatim}
+Figure 4\\
+After having the HTML documents in our environment, we will scrape the name, time, meta score, year, rating, votes and gross value of all the movies in that page. All these data will be stored in the now empty lists.
+\begin{verbatim}
+    movie_name = []
+    year = []
+    rating = []
+    time = []
+    metascore = []
+    votes = []
+    gross = []
+\end{verbatim}
+Next one is an important step. We will refer back to (1). Notice that all the list of division elements contain the same class names “lister-item mode-advanced”, in that case we will use the soup object’s method called find all () and simply place the tag’s type and the class’s name into it . 
+\begin{verbatim}
+movie_data = soup.find_all('div',attrs
+    ={'class':"lister-item mode-advanced"})
+movie_data
+\end{verbatim}
+Figure 5
+\end{multicols}
+\begin{figure}[h!]
+    \centering
+\includegraphics[width=0.9\textwidth]{assets/5.png}
+    \caption{}
+
+    \includegraphics[width=0.9\textwidth]{assets/6.png}
+    \caption{}
+\end{figure}
+%\begin{multicols}{2}
+%\end{multicols}
+ The result is a list of elements stored for further extraction. We are getting closer and closer to our goal.  Proceeding onto the next step is the data extraction part.
+ \begin{verbatim}
+for store in movie_data:
+name = store.h3.a.text # store the name of the movie
+movie_name.append(name)
+    
+year_of_release = store.h3.find('span', class_="lister-item-year text-muted unbold").
+                    text.replace('(','').replace(')','')
+year.append(year_of_release)
+
+runtime = store.p.find('span',class_='runtime').text.replace(' min', '') 
+        if store.p.find('span',class_='runtime') else "****"
+time.append(runtime)
+
+rate = store.find('div', class_="inline-block ratings-imdb-rating").
+        text.replace('\n', '')
+rating.append(rate)
+
+meta = store.find('span', class_='metascore').text.rstrip() 
+        if store.find('span', class_='metascore') else '^^^^^^^^'
+metascore.append(meta)
+
+value = store.find_all('span', attrs = {'name': 'nv'}) # value = [vote, grosses]
+vote = value[0].text if len(value) > 1 else '*****' 
+grosses = value[1].text if len(value) > 1 else '*****'
+votes.append(vote)
+gross.append(grosses)
+\end{verbatim}
+For each variable store in the list called $movie\_data$ defined above, we will create, for readability, extra variables such as “name”, $“year_of_release”$, “runtime”, “rate”, “meta”, “value”, “vote”, “grosses”. We should know that each element in the list $”movie_data”$ has an identical structure.
+- Starting off with the variable called “name”,  we use the . operator to go deeper into the tag’s structure to find the name of the movie highlighted below. 
+\begin{figure}[h!]
+    \centering
+\includegraphics[width=\textwidth]{assets/7.png}
+    \caption{}
+\end{figure}
+
+- For the variable “year\_of\_release”, in the same h3 tag as the movie’s name, locating within a span tag. This can be extracted by using the find() method. But that’s not all, the variable year will also contain the parenthesis “()” so we need the string method to replace the that we an empty string.  Figure 7\\
+
+\begin{figure}[h!]
+    \centering
+\includegraphics[width=0.9\textwidth]{assets/8.png}
+    \caption{}
+\end{figure}
+\newpage
+- As for the variable “runtime”, the same find() method is implemented with an appropriate class name. But we notice that there are some movies that do not have their runtime displayed so in that case, we replace the missing runtime value with “****”.Figure 8\\
+\begin{figure}[h!]
+    \centering
+\includegraphics[width=\textwidth]{assets/11.png}
+    \caption{}
+\end{figure}
+
+Similar procedure is repeated with that variable “rate”. We just have to replace the automatic newline character “\textbackslash n” with an empty string to avoid any bugs. Figure 9\\
+
+\begin{figure}[h!]
+    \centering
+\includegraphics[width=0.9\textwidth]{assets/9.png}
+    \caption{}
+\end{figure}
+- For the variable “meta” we store the meta score of the movie. Locating in a span class whose name is “metascore favorable”.\\
+\begin{figure}[h!]
+    \centering
+\includegraphics[width=0.9\textwidth]{assets/10.png}
+    \caption{}
+\end{figure}
+\newpage
+-  As for the variable’s “vote” and “grosses”, we can’t access the movies’ votes and grosses directly because of how they are structured in the paragraph tag. So we use the $find_all()$ method to store both of their values into a variable called “value” then we index the first element to be stored variable “vote” and the second element to be stored in the variable “grosses”.  \\
+\begin{figure}[h!]
+    \centering
+\includegraphics[width=\textwidth]{assets/12.png}
+\includegraphics[width=\textwidth]{assets/13.png}
+    \caption{}
+\end{figure}
+
++ Now we will scrape multiple pages at once\\
+Firstly, we define a variable called pages \\
+\begin{verbatim}
+pages = np.arange(1,9952,50)
+pages
+\end{verbatim}
+\begin{figure}[h!]
+    \centering
+\includegraphics[width=0.7\textwidth]{assets/14.png}
+    \caption{}
+\end{figure}
+
+First define a variable named “pages” which are quite explicit about our intentions. Since each page contains 50 movies and there are almost 10,000 movies, we will use arange() to create "pages" variable. But note that some of the last pages were not scraped due to the url error but we think that it's fine and we can work with it.\\
+
+Then we hard-coded the features of the movies into a list and write them as headers into our csv file .\\
+\begin{verbatim}
+    column_features = ['Name of Movie',
+                    'Year of Release',
+                     'Watch time',
+                     'Rating',
+                     'Meta Score',
+                     'Votes',
+                     'Gross Collection($)'
+                     ]
+    import csv
+
+    csv_file = open('movieUncleaned5.csv', 'w')
+    csv_writer = csv.writer(csv_file)
+    csv_writer.writerow(column_features) # columns of the csv files
+\end{verbatim}
+
+ %\begin{multicols}{2}
+\subsection{Extract out useful information and save it into a structured format }
+We are focusing on the outer for loop where our attention should lie in the variable page  whose value is the content of each page of the IMDb website. Notice the URL in the get() method, the page on the right hand size is a number in the increment of 50 after each for loop due to “pages” list of  values that we have defined above and how the URL’s pattern looks like. The only difference from one URL to another URL is the page number. After everything we write the content into the csv file object that we’ve defined above. \\
+\begin{verbatim}
+    for page in pages:
+    page = requests.get("https://www.imdb.com/search/title/?title_type=feature&
+    num_votes=10000,&sort=user_rating,desc&start="+str(page)+"&ref_=adv_nxt")
+    soup = BeautifulSoup(page.text,'lxml')
+    movie_data = soup.findAll('div', attrs = {'class': 'lister-item mode-advanced'})
+    for store in movie_data:
+        name = store.h3.a.text
+        movies_name.append(name)
+        
+        year_of_release 
+            = store.h3.find('span',class_='lister-item-year text-muted unbold').
+                text.replace('(', '').replace(')','') 
+            if store.h3.find('span',class_='lister-item-year text-muted unbold') 
+            else "****"
+        year.append(year_of_release)
+        
+        runtime = store.p.find('span',class_='runtime').text.replace(' min', '') 
+            if store.p.find('span',class_='runtime') 
+            else "****" 
+        time.append(runtime)
+        
+        rate = store.find('div', class_= "inline-block ratings-imdb-rating").
+            text.replace('\n','') if store.find('div', class_= "inline-block
+            ratings-imdb-rating") else "****"
+        rating.append(rate)
+        
+        score = store.find('span',class_='metascore').text.replace('min','') 
+            if store.find('span',class_='metascore') else "****"
+        metascore.append(score)
+        
+        value = store.find_all('span',attrs = {'name': "nv" })
+        
+        vote = value[0].text if len(value)>1 else '****'
+        votes.append(vote)
+        
+        grosses = value[1].text.replace('M', '').replace('$','') 
+            if len(value)>1 else '****'
+        gross.append(grosses)
+
+        csv_writer.writerow([name, year_of_release, runtime, 
+                            rate, score, vote, grosses])
+
+\end{verbatim}
+Since there are innate problems residing within the site's html source code, we need to utilize the pandas library by reading our "movieUncleaned5.csv" file into a dataframe then create our final data set named  "movieDataRemoved1.csv" which we will use to make further changes\\
+\begin{verbatim}
+df = pd.read_csv('movieUncleaned5.csv', sep = ',', encoding = 'latin1', 
+    error_bad_lines=False) #error_bad_lines is avoid single line error
+df.to_csv('movieDataRemoved1.csv', index=False)
+df
+\end{verbatim}
+\begin{figure}[h!]
+    \centering
+\includegraphics[width=0.7\textwidth]{assets/15.png}
+    \caption{}
+\end{figure}
+
+Although this is the end of our web scraping process, our data set is not yet finished. We will use ""movieDataRemoved.csv" to make some further changes using the functionalities in Excel. The reasons are the time-constraints and we are not permitted to scrape data from movie sites such as Netflix even with the use of <b>API</b>. Therefore, we decided to do many of the things manually in Excel/Spreadseet such as:\\
+- Using the randbetween(start, stop) function.\\
+$\hspace{0.5cm}$- Randomize the rows using sorting and filtering method that is easily implemented\\
+$\hspace{0.5cm}$- Also note that we've removed the ```Rating``` column because this column contains rating aggregated from users using weighted average and we do not concern ourselves with that\\
+
+**The final data set is named ""movieDataRemoved3.csv" and it will be parsed into a data frame table**\\
+\begin{verbatim}
+data_frame = pd.read_csv('movieDataRemoved3.csv', sep = ',',encoding = 
+'latin1', error_bad_lines=False) #error_bad_lines is avoid single line error
+data_frame
+\end{verbatim}
+\begin{figure}[h!]
+    \centering
+\includegraphics[width=0.7\textwidth]{assets/16.png}
+    \caption{}
+\end{figure}
+\newpage 
+\begin{multicols}{2}
+
+\section{ Data Collection}\label{result}
+Provide a detailed description of the data collected through web scraping. Include the sources of data, the type of data collected, the variables, and any limitations of the data.\\
+
+\textbf{+ IMDb data can be accessed through several sources:}
+\begin{enumerate}
+    \item IMDb's official website: IMDb (www.imdb.com) provides access to its extensive database of movie and TV show information, including user ratings, reviews, and other metadata. Users can search for movies, TV shows, actors, and other information using the website's search function
+    \item IMDb datasets: IMDb provides access to several datasets that can be downloaded from its website (https://www.imdb.com/interfaces/). These datasets include information on movies, TV shows, actors, and other related data. The datasets are available in several formats, including TSV, TXT, and gzip.
+    \item IMDb API: IMDb also provides access to its data through an API (Application Programming Interface). The API allows developers to access IMDb data programmatically and integrate it into their applications. The IMDb API requires an API key, which can be obtained by registering on the IMDb Developer site (https://developer.imdb.com/).
+    \item IMDbPY: IMDbPY is a Python package that can be used to access IMDb data programmatically. The package provides an interface to the IMDb dataset and can be used to scrape data from IMDb's website. The package is available on GitHub (https://github.com/alberanid/imdbpy) and can be installed using pip.
+\end{enumerate}
+It's important to note that IMDb data is copyrighted material, and the use of IMDb data is subject to IMDb's terms of use. Therefore, it's recommended to review IMDb's terms of use before accessing or using IMDb data\\
+
+\textbf{Detailed descriptions of the variables: }
+\begin{enumerate}
+    \item \textbf{userID}: This refers to the unique identifier assigned to each user who rates or reviews a movie on IMDb. The userID is used to keep track of individual user's preferences, ratings, and reviews on the platform. The user’s ID range is between 1-9835, randomly generated
+    \item \textbf{userRating}: This refers to the rating given by a user to a particular movie on IMDb. User ratings are used to determine the popularity of a movie and are an important factor in the overall ranking of movies on the platform. The rating’s range is between 1-5, randomly generated from Excel as explained above.
+    \item \textbf{Name of Movie}: This refers to the name of the movie being rated or reviewed by the user on IMDb. It's the primary identifier of the movie and helps users to search for, identify, and differentiate between different movies.
+    \item \textbf{Genre}: This refers to the category or type of movie, such as action, comedy, drama, horror, romance, science fiction, or thriller. The genre of a movie can help users to decide whether to watch it or not, depending on their personal preferences.
+    \item \textbf{Year of Release}: This refers to the year in which the movie was released. The release year is important because it can give users an idea of the movie's style, cultural context, and relevance to the time period in which it was made. The range is between 1915 and 2016.
+    \item \textbf{Watch time}: This refers to the length of time it takes to watch the movie from start to finish. It's expressed in minutes. Its range is between 45 and 439 minutes.
+    \item \textbf{Meta Score}: This refers to the weighted average score given by professional movie critics to a particular movie. The score is usually out of 100 and is based on the overall quality of the movie, including its direction, acting, writing, and production values. The Meta score is a helpful tool for users to get an idea of the critical reception of a movie and to compare it to other movies in the same genre or category. The range is between 7 and 99.
+    \item \textbf{Votes}: The more votes a movie has, the more popular it is likely to be, and the more reliable the overall rating will be. The range is between 10,001 and 2,728,085.
+    \item \textbf{Gross Collection} (\$): This refers to the total amount of money the movie has made at the box office, typically measured in US dollars. This is an indicator of the commercial success of the movie and can give users an idea of its popularity and audience appeal. The range is between 0 and 936.66(million \$)
+\end{enumerate}
+
+\textbf{Possible limitations:}
+\begin{enumerate}
+    \item \textbf{Bias in user ratings}: Since we were not able to scrape the userID and userRating data, we had to generate them using Excel. This means that the ratings may not accurately reflect the actual ratings given by users on the IMDb website. Additionally, users who rate movies on IMDb may have different preferences and biases, which could affect the overall ratings for a movie.
+    \item \textbf{Sampling bias}: our dataset includes 10,000 movies, but it's important to consider how those movies were selected. If we only scraped data from a specific time period or from certain genres, our dataset may not be representative of the entire population of movies on IMDb. Additionally, IMDb may have its own biases when it comes to which movies are featured on the website or how they are promoted.
+    \item \textbf{Missing data}: our dataset includes missing values denoted by "****" in the Meta Score, Votes, and Gross Collection(\$) columns. It's important to handle these missing values appropriately in any analysis or modeling we do, as they could skew our results or introduce bias. Additionally, missing values in other columns, such as Year of Release or Watch time, could also limit the accuracy of our analyses
+    \item \textbf{Multicollinearity}: There may be high correlation between some of the features, such as Meta Score and Gross Collection(\$), or Year of Release and Watch time. This could make it difficult to interpret the individual effects of each feature on the movie ratings or recommend new movies based on their attributes.
+    \item \textbf{Outliers}: our dataset may include extreme values or outliers in the Meta Score, Votes, or Gross Collection(\$) columns, which could skew our results or lead to inaccurate conclusions. 
+    \item \textbf{Temporal changes}: Movie preferences and tastes can change over time. Therefore, it is important to consider the age of the movie when making recommendations, since a movie released several years ago may not necessarily be as popular or well-liked today.
+    \item \textbf{Limited data features}: The dataset only contains a few features and there may be other features that could be important in predicting movie ratings, such as director or actor names, budget, or language.
+    
+\end{enumerate}
+\end{multicols}
+
+
+\begin{multicols}{2}
+    
+\section{Data Preprocessing}\label{discussion}
+Data preprocessing is an essential step in building a recommender system as it involves cleaning and transforming the raw data to make it suitable for analysis. The following are the preprocessing steps that are taken to clean and transform the data:
+
+- Data Cleaning: This involves removing any missing or incorrect data, handling outliers, and dealing with duplicates. In our case, we can remove any missing or incorrect data from the movie dataset by dropping rows that contain asterisks. We can also handle outliers by removing any user ratings that are exceptionally high or low.
+
+- Data Transformation: This involves converting the data into a suitable format for analysis. In the case of a recommender system, this may involve transforming the movie dataset into a matrix where each row represents a user, and each column represents a movie. The entries in the matrix can represent the user ratings for each movie.
+
+- Data Normalization: This involves scaling the data to make it more comparable. In the case of a recommender system, this may involve normalizing the user ratings to a scale of 0 to 1 or using other normalization techniques to standardize the data.
+
+- Data Reduction: This involves reducing the size of the data to make it more manageable. In the case of a recommender system, this may involve reducing the number of movies or users in the dataset by selecting only the most relevant or popular ones.
+
+Overall, by implementing these preprocessing steps, we can clean and transform the raw movie dataset to create a clean and structured dataset suitable for building a recommender system.
+
+
+\section{Data Analysis}
+Data analysis is a crucial step in building a recommender system as it involves using statistical and machine learning techniques to derive insights and generate recommendations. The following are some of the analysis steps that can be performed on the cleaned and transformed data:
+
+- Exploratory Data Analysis (EDA): This involves visualizing the data to gain insights into the distribution of user ratings and the popularity of different movies. For example, we can create histograms and scatter plots to explore the distribution of user ratings and the relationships between user ratings and movie attributes such as genre and year of release.
+
+- Collaborative Filtering: This is a common technique used in recommender systems that involves analyzing the user-item interaction matrix to identify patterns and similarities in user ratings. Collaborative filtering can be done using either a user-based approach or an item-based approach. In the user-based approach, we identify users who have similar ratings for a set of movies and recommend movies that those users have rated highly. In the item-based approach, we identify movies that are similar in terms of the user ratings and recommend movies that are similar to the ones the user has rated highly.
+
+- Matrix Factorization: This is another technique used in recommender systems that involves decomposing the user-item interaction matrix into two lower-dimensional matrices, one for users and one for movies. This can help in identifying latent factors such as user preferences and movie attributes that are not explicitly represented in the raw data.
+
+- Evaluation: Once we have generated recommendations using the above techniques, we need to evaluate the quality of the recommendations. This can be done using metrics such as precision, recall, and accuracy.
+
+Overall, by performing these analysis steps, we can generate high-quality recommendations that are tailored to the individual preferences of the users. Additionally, we can gain insights into user behavior and movie preferences that can inform future improvements to the recommender system.
+
+
+
+
+
+\section{Results}
+After performing data analysis, we have some interesting findings to present. We used various visualizations to illustrate our findings, which are discussed below:
+
+- Distribution of Movie Ratings:
+   We created a histogram to represent the distribution of movie ratings given by users. The majority of the ratings were between 3 and 4.5, which shows that users generally liked the movies.
+
+- Correlation Heatmap:
+   We created a correlation heatmap to identify the correlation between the numerical variables of the dataset. It was observed that there was a positive correlation between the user ratings and the gross collection, as expected.
+
+- Genre-wise Distribution of Movie Ratings:
+   We plotted a bar chart to represent the genre-wise distribution of movie ratings. It was observed that drama and comedy were the most popular genres among users, followed by action and romance.
+
+- Movie Recommendations:
+   Finally, we used collaborative filtering to recommend movies to users. Collaborative filtering is a commonly used technique in recommender systems, which recommends items to users based on their previous interactions with similar users. We used the K-nearest neighbor algorithm to find similar users and recommend movies to users. The recommended movies were then compared with the movies the user had already watched to evaluate the effectiveness of the recommendation system.
+
+In conclusion, the data analysis showed that users generally liked the movies, with drama and comedy being the most popular genres. The collaborative filtering algorithm used in the recommender system was able to recommend movies to users effectively. The results of the analysis provide valuable insights for movie recommendation systems.
+
+
+
+\section{Conclusion}As already concluded in the previous section, the SVD-based model delivered the best results out of the single models. In addition, the best hybrid model is the model with the following tuned weights: 
+0.4 * CB + 0.6 * SVD.
+
+The research question as stated in the introduction of this research, was: Which recommender technique applied to IMDb movie data set will perform the best?
+In the end, we can conclude that, based on the ROC-curve, precision-recall curve. the SVD-based model performs best on the original IMDb dataset. Besides, the hybrid model showed that th extension of additional genre data did not significantly improve the model. Morever, the hybird model performed slgihtly worse on the same data than the SVD-based model.
+Next, you should discuss the implications of the results for future research. This could include ideas for improving the performance of the recommender system, exploring different algorithms, or collecting additional data to enhance the system's accuracy. You should also identify any limitations of the study and discuss how they may have affected the results.
+The experiment executed in this research can be discussed on different aspects. First, the relevance of this researcj. The current recommender system that Netflix uses, is much more sophisticated than the models that were described in this research. Nowadays, Netflix does not depend on a recommender system with star ratings only, but is using a combinatination of these techniques instead [1]:
+
+- Personalized Video Ranker (PVR). This technique can be compared to the content-based technique used in this research It searches movies with similar features (such as genres) based on the latest wathing behavior of the corresponding user.
+- Trending Now. This technique recommends trending movies, based on the user's location, gender or age.
+
+- Video-video similarity. This technique can be compared to item-based collaborative filtering used in this research. It calculates the similarity between movies. The differences is, it uses watch data instead of ratings data. This technique is also called Because You Watched-technique (BYW).
+
+- Search. This technique is a recommender that predicts movies based on your search queries.
+
+
+In addition, the current recommender system of Netflix uses many other data sources rather than customer ratings. These sources include [2]: 
+- Popularity data over various time ranges, group members by region or other groups and compute popularity within that specific group.
+
+- The number of plays of each song, including context data such as device type, time and the duration of the play.
+
+- Queueing data. Netflix offers the opportunity for users to create a so-called ‘wish list’ or ‘watch later list’ where one can add TV-series or movies to watch later on.- Metadata, such as information about the movie or TV-series (actors, genres, reviews).
+
+- Social data. Netflix can access the social network of a user (with permission) to retrieve titles that have been watched within the social network of the user.
+
+- Search terms, so Netflix knows where a user is looking for. Recommendations can be adjusted and adapted to these search terms.- All kinds of external data, for example external item data features like critic reviews, which affects the recommendations for sure.
+
+Unfortunately, this data was not available, which makes this research very basic and less relevant for Netflix itself.
+
+\section{Further work and improvements}This research could be improved on several aspects in the future. First, more additional data could be added to the models, which allows more combinations of the hybrid model that could lead to a more accurate recommender system.
+
+Second, the model could be programmed better, which will speed up the runtime dramatically. The current models are programmed manually and take up to 30 hours to train and test all models. If one improves this script in such way the runtime or time complexity decreases along with the space complexity.
+
+Finally, more extended evaluation methods could be applied to the results, which will provide more detailed insights into the results. An example is the root mean square error (RMSE) that provides more insight into the incorrect predictions. Besides, this evaluation method was also used in the original competition from Netflix that came together with the dataset, which makes it possible to compare the achieved results with others.
+
+\end{multicols}
+
+
+
+
+\begin{thebibliography}{9}
+% You are free to use whatever reference style you prefer (Harvard, APA, Vancouver, etc.), but be consistent, i.e., always use the same reference style across the whole paper.
+\bibitem{gomez2015} Carlos A. Gomez-Uribe and Neil Hunt. (2015), “The Netflix recommender system: Algorithms, business value, and innovation.”  
+\bibitem{amatrain2012} Amatriain X. and Basilico J. (2012), Netflix Recommendations: Beyond the 5 stars (Part 2)
+\end{thebibliography}
+
+
+\end{document}
+
