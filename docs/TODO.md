@@ -14,23 +14,24 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
 
 - [ ] **3. Finish the docs and protect `main`** (added 28 Dec): bring the [2023 write-up](write-up/main.tex) in line with what is in this repo, write down what the site has to do, and only let changes into `main` through a PR.
 
-  > **Why:** the docs are the first thing a visitor reads, so they should only describe work that exists. The rules on `main` matter from entry 4 on, because every merge there also updates the live site.
+  > **Why:** the docs are the first thing a visitor reads, so they should only describe work that exists. The rules on `main` matter once the site is live, because every merge there also updates it.
 
   - [x] Write this list.
   - [x] Cut the Results, Conclusion and Further work sections from the write-up. Entry 10 writes new ones from measured scores.
   - [x] Cut the old introduction and background, and the template instructions that were left in.
   - [x] Write a new introduction.
   - [x] Write [requirements.md](requirements.md): what the site does, and its targets for speed and accessibility.
-  - [ ] Merge the `revision` branch into `main`.
-  - [ ] Protect `main` with the same rules as [tenfoot-stream](https://github.com/pisethTang/tenfoot-stream).
+  - [x] Merge the `revision` branch into `main` ([#1](https://github.com/pisethTang/Recommendation_Engine/pull/1)).
+  - [ ] **Reminder, before entry 13:** protect `main` with the same rules as [tenfoot-stream](https://github.com/pisethTang/tenfoot-stream). Left for later so that the site can start now.
+  - [ ] **Reminder, before entry 5:** open the PR for `feat/movielens-download` (entry 2). The site starts on sample movies, so it doesn't need it yet.
 
 - [ ] **4. Put a bare site online, with checks on every PR** (added 28 Dec): a plain movie page with about 20 sample movies, on a public link. The checks are unit tests, Playwright (a robot browser), axe (a tool that finds accessibility mistakes) and Lighthouse (a tool that scores page quality).
 
   > **Why now, with nothing to show yet:** if something in the setup doesn't work, there is one page to fix. Every PR after this gets its own test link, and mistakes are caught before the merge.
 
-  - [ ] Create `web/` with Next.js and TypeScript.
-  - [ ] Add the sample movies to `web/data/`, and check them with Zod (a library that checks that data has the right shape). The pages can then be built before the models are ready.
-  - [ ] Show one plain movie page.
+  - [x] Create `web/` with Next.js and TypeScript.
+  - [x] Add the sample movies to `web/data/`, and check them with Zod (a library that checks that data has the right shape). The pages can then be built before the models are ready.
+  - [x] Show a movie page (entry 7 was built at the same time).
   - [ ] Add `checks.yml`, and block merging until it passes.
   - [ ] Connect Vercel, which hosts the site, to the `web/` folder.
 
@@ -44,9 +45,9 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
   - [ ] Score how alike each pair of movies is, with tests on a tiny table whose answers are known.
   - [ ] Save the best matches to `web/data/`.
 
-- [ ] **6. Card, SkipLink, Tabs and Rail in tenfoot-stream** (added 28 Dec): build them in the shared library (entry 7 in [its list](https://github.com/pisethTang/tenfoot-stream/blob/main/docs/TODO.md)), then install them here. SkipLink is a link that jumps past the menu. Rail is a row that scrolls sideways with the arrow keys.
+- [ ] **6. Card, SkipLink, Tabs and Rail in tenfoot-stream** (added 28 Dec): move them from `web/src/components/` to the shared library (entry 7 in [its list](https://github.com/pisethTang/tenfoot-stream/blob/main/docs/TODO.md)), then install them here. SkipLink is a link that jumps past the menu. Rail is a row that scrolls sideways with the arrow keys.
 
-  > **Why there:** a component that two projects use only has to be built, tested and fixed once.
+  > **Why there:** a component that two projects use only has to be built, tested and fixed once. Building them here first shows which options they need.
   >
   > **Watch out for:** Card has to accept a Next.js link and image from outside, so that the library doesn't depend on Next.js.
 
@@ -55,14 +56,6 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
   - [ ] Tabs
   - [ ] Rail
   - [ ] Release them to npm, and install that version in `web/`.
-
-- [ ] **7. Movie page** (added 28 Dec): the movie's details, with a tab for each kind of recommendation: "Similar movies", "Fans also liked" and "Best of both". Each card says why the movie was picked, such as "Same director".
-
-  > **Why:** seeing the models side by side, with reasons, shows how they differ. One list without reasons asks people to trust it.
-
-  - [ ] Build the page, and hide a tab that has no data yet.
-  - [ ] Write the reason under each card.
-  - [ ] Design cards that look finished without posters, coloured by genre, and test that the text is readable on every colour.
 
 - [ ] **8. Search** (added 28 Dec): find any movie by typing, with or without a mouse.
 
@@ -154,6 +147,14 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
   > **Why:** the 2023 ratings were generated in Excel, so those charts don't show what people think. MovieLens has real ratings.
 
 ## Done
+
+- [x] **7. Movie page** (added 28 Dec): the movie's details, with a tab for each kind of recommendation: "Similar movies", "Fans also liked" and "Best of both". Each card says why the movie was picked, such as "Same director".
+
+  > **Why:** seeing the models side by side, with reasons, shows how they differ. One list without reasons asks people to trust it.
+
+  - [x] Build the page, and hide a tab that has no data yet.
+  - [x] Write the reason under each card.
+  - [x] Design cards that look finished without posters, coloured by genre, and test that the text is readable on every colour.
 
 - [x] **2. Download MovieLens** (added 28 Dec): one command downloads the ratings and checks that they arrived intact: `uv run python -m recommender.download ml-latest-small`, run from `engine/`. A first notebook, `01-explore-movielens.ipynb`, looks at what is in them.
 

@@ -1,0 +1,142 @@
+{
+  "the-godfather": {
+    "similar": ["the-godfather-part-ii", "heat", "goodfellas", "taxi-driver", "pulp-fiction", "fargo", "the-silence-of-the-lambs", "some-like-it-hot"],
+    "fans": ["the-godfather-part-ii", "taxi-driver", "goodfellas", "the-silence-of-the-lambs", "pulp-fiction", "fargo", "alien", "blade-runner"],
+    "both": ["the-godfather-part-ii", "taxi-driver", "goodfellas", "pulp-fiction", "the-silence-of-the-lambs", "fargo", "heat", "2001-a-space-odyssey"]
+  },
+  "the-godfather-part-ii": {
+    "similar": ["the-godfather", "heat", "goodfellas", "taxi-driver", "pulp-fiction", "fargo", "the-silence-of-the-lambs", "some-like-it-hot"],
+    "fans": ["the-godfather", "taxi-driver", "goodfellas", "the-silence-of-the-lambs", "pulp-fiction", "fargo", "alien", "blade-runner"],
+    "both": ["the-godfather", "taxi-driver", "goodfellas", "pulp-fiction", "the-silence-of-the-lambs", "fargo", "heat", "2001-a-space-odyssey"]
+  },
+  "goodfellas": {
+    "similar": ["taxi-driver", "the-godfather-part-ii", "heat", "the-godfather", "pulp-fiction", "fargo", "the-silence-of-the-lambs", "some-like-it-hot"],
+    "fans": ["pulp-fiction", "the-godfather", "the-godfather-part-ii", "heat", "the-silence-of-the-lambs", "fargo", "alien", "taxi-driver"],
+    "both": ["the-godfather-part-ii", "pulp-fiction", "the-godfather", "heat", "taxi-driver", "the-silence-of-the-lambs", "fargo", "2001-a-space-odyssey"]
+  },
+  "heat": {
+    "similar": ["the-godfather-part-ii", "the-godfather", "goodfellas", "taxi-driver", "the-matrix", "the-silence-of-the-lambs", "pulp-fiction", "fargo"],
+    "fans": ["goodfellas", "pulp-fiction", "alien", "blade-runner", "the-silence-of-the-lambs", "the-matrix", "fargo", "the-godfather"],
+    "both": ["goodfellas", "pulp-fiction", "the-silence-of-the-lambs", "the-matrix", "the-godfather", "the-godfather-part-ii", "blade-runner", "fargo"]
+  },
+  "taxi-driver": {
+    "similar": ["goodfellas", "the-godfather-part-ii", "heat", "the-silence-of-the-lambs", "the-godfather", "pulp-fiction", "fargo", "some-like-it-hot"],
+    "fans": ["the-godfather", "the-godfather-part-ii", "the-silence-of-the-lambs", "goodfellas", "fargo", "pulp-fiction", "alien", "heat"],
+    "both": ["the-godfather-part-ii", "the-godfather", "goodfellas", "the-silence-of-the-lambs", "fargo", "heat", "pulp-fiction", "2001-a-space-odyssey"]
+  },
+  "pulp-fiction": {
+    "similar": ["fargo", "the-godfather", "the-godfather-part-ii", "goodfellas", "taxi-driver", "some-like-it-hot", "heat", "lost-in-translation"],
+    "fans": ["goodfellas", "fargo", "heat", "the-godfather", "the-godfather-part-ii", "the-silence-of-the-lambs", "alien", "blade-runner"],
+    "both": ["fargo", "goodfellas", "the-godfather", "the-godfather-part-ii", "heat", "the-silence-of-the-lambs", "taxi-driver", "lost-in-translation"]
+  },
+  "fargo": {
+    "similar": ["pulp-fiction", "the-godfather", "the-godfather-part-ii", "goodfellas", "taxi-driver", "some-like-it-hot", "heat", "lost-in-translation"],
+    "fans": ["pulp-fiction", "goodfellas", "the-godfather", "the-godfather-part-ii", "the-silence-of-the-lambs", "taxi-driver", "heat", "alien"],
+    "both": ["pulp-fiction", "the-godfather", "goodfellas", "the-godfather-part-ii", "taxi-driver", "the-silence-of-the-lambs", "heat", "lost-in-translation"]
+  },
+  "the-silence-of-the-lambs": {
+    "similar": ["taxi-driver", "heat", "alien", "blade-runner", "the-matrix", "the-godfather", "the-godfather-part-ii", "goodfellas"],
+    "fans": ["goodfellas", "taxi-driver", "the-godfather", "the-godfather-part-ii", "pulp-fiction", "fargo", "alien", "heat"],
+    "both": ["taxi-driver", "goodfellas", "the-godfather", "the-godfather-part-ii", "alien", "heat", "pulp-fiction", "blade-runner"]
+  },
+  "alien": {
+    "similar": ["blade-runner", "the-silence-of-the-lambs", "the-matrix", "2001-a-space-odyssey", "arrival", "star-wars", "mad-max-fury-road"],
+    "fans": ["blade-runner", "heat", "goodfellas", "the-godfather", "the-godfather-part-ii", "the-silence-of-the-lambs", "pulp-fiction", "2001-a-space-odyssey"],
+    "both": ["blade-runner", "the-silence-of-the-lambs", "2001-a-space-odyssey", "the-matrix", "arrival", "star-wars", "mad-max-fury-road", "heat"]
+  },
+  "blade-runner": {
+    "similar": ["alien", "star-wars", "the-matrix", "raiders-of-the-lost-ark", "2001-a-space-odyssey", "arrival", "heat", "the-silence-of-the-lambs"],
+    "fans": ["alien", "heat", "2001-a-space-odyssey", "goodfellas", "pulp-fiction", "the-good-the-bad-and-the-ugly", "the-godfather", "the-godfather-part-ii"],
+    "both": ["alien", "2001-a-space-odyssey", "heat", "the-matrix", "star-wars", "the-silence-of-the-lambs", "raiders-of-the-lost-ark", "arrival"]
+  },
+  "the-matrix": {
+    "similar": ["blade-runner", "star-wars", "heat", "the-fellowship-of-the-ring", "mad-max-fury-road", "2001-a-space-odyssey", "arrival", "the-silence-of-the-lambs"],
+    "fans": ["mad-max-fury-road", "the-fellowship-of-the-ring", "heat", "blade-runner", "arrival", "star-wars", "raiders-of-the-lost-ark", "spirited-away"],
+    "both": ["mad-max-fury-road", "blade-runner", "the-fellowship-of-the-ring", "heat", "star-wars", "arrival", "raiders-of-the-lost-ark", "2001-a-space-odyssey"]
+  },
+  "2001-a-space-odyssey": {
+    "similar": ["star-wars", "arrival", "mad-max-fury-road", "blade-runner", "the-matrix", "alien", "raiders-of-the-lost-ark", "the-fellowship-of-the-ring"],
+    "fans": ["the-good-the-bad-and-the-ugly", "blade-runner", "alien", "the-godfather", "the-godfather-part-ii", "heat", "goodfellas", "star-wars"],
+    "both": ["blade-runner", "alien", "star-wars", "the-good-the-bad-and-the-ugly", "the-godfather", "raiders-of-the-lost-ark", "the-godfather-part-ii", "the-matrix"]
+  },
+  "arrival": {
+    "similar": ["2001-a-space-odyssey", "blade-runner", "the-matrix", "star-wars", "alien", "mad-max-fury-road", "the-godfather", "the-godfather-part-ii"],
+    "fans": ["spirited-away", "mad-max-fury-road", "the-fellowship-of-the-ring", "the-matrix", "pulp-fiction", "heat", "finding-nemo", "amelie"],
+    "both": ["the-matrix", "mad-max-fury-road", "pulp-fiction", "blade-runner", "goodfellas", "alien", "star-wars", "fargo"]
+  },
+  "star-wars": {
+    "similar": ["raiders-of-the-lost-ark", "blade-runner", "mad-max-fury-road", "the-matrix", "2001-a-space-odyssey", "when-harry-met-sally", "the-good-the-bad-and-the-ugly", "arrival"],
+    "fans": ["raiders-of-the-lost-ark", "the-fellowship-of-the-ring", "toy-story", "the-good-the-bad-and-the-ugly", "2001-a-space-odyssey", "the-matrix", "spirited-away", "finding-nemo"],
+    "both": ["raiders-of-the-lost-ark", "2001-a-space-odyssey", "the-matrix", "the-good-the-bad-and-the-ugly", "the-fellowship-of-the-ring", "blade-runner", "toy-story", "mad-max-fury-road"]
+  },
+  "raiders-of-the-lost-ark": {
+    "similar": ["star-wars", "blade-runner", "mad-max-fury-road", "the-good-the-bad-and-the-ugly", "heat", "the-matrix", "2001-a-space-odyssey", "the-fellowship-of-the-ring"],
+    "fans": ["star-wars", "the-fellowship-of-the-ring", "toy-story", "the-good-the-bad-and-the-ugly", "2001-a-space-odyssey", "the-matrix", "spirited-away", "finding-nemo"],
+    "both": ["star-wars", "the-good-the-bad-and-the-ugly", "the-fellowship-of-the-ring", "toy-story", "2001-a-space-odyssey", "the-matrix", "blade-runner", "mad-max-fury-road"]
+  },
+  "mad-max-fury-road": {
+    "similar": ["star-wars", "the-matrix", "raiders-of-the-lost-ark", "the-good-the-bad-and-the-ugly", "2001-a-space-odyssey", "heat", "alien", "blade-runner"],
+    "fans": ["the-matrix", "the-fellowship-of-the-ring", "arrival", "heat", "spirited-away", "blade-runner", "pulp-fiction", "star-wars"],
+    "both": ["the-matrix", "heat", "star-wars", "the-fellowship-of-the-ring", "arrival", "raiders-of-the-lost-ark", "blade-runner", "spirited-away"]
+  },
+  "the-fellowship-of-the-ring": {
+    "similar": ["spirited-away", "the-matrix", "groundhog-day", "2001-a-space-odyssey", "star-wars", "raiders-of-the-lost-ark", "mad-max-fury-road", "toy-story"],
+    "fans": ["the-matrix", "spirited-away", "mad-max-fury-road", "arrival", "star-wars", "raiders-of-the-lost-ark", "finding-nemo", "toy-story"],
+    "both": ["the-matrix", "spirited-away", "mad-max-fury-road", "star-wars", "raiders-of-the-lost-ark", "finding-nemo", "toy-story", "2001-a-space-odyssey"]
+  },
+  "spirited-away": {
+    "similar": ["toy-story", "finding-nemo", "the-fellowship-of-the-ring", "groundhog-day", "2001-a-space-odyssey", "star-wars", "raiders-of-the-lost-ark", "mad-max-fury-road"],
+    "fans": ["finding-nemo", "toy-story", "the-fellowship-of-the-ring", "amelie", "arrival", "star-wars", "raiders-of-the-lost-ark", "the-matrix"],
+    "both": ["finding-nemo", "toy-story", "the-fellowship-of-the-ring", "star-wars", "raiders-of-the-lost-ark", "groundhog-day", "mad-max-fury-road", "the-good-the-bad-and-the-ugly"]
+  },
+  "toy-story": {
+    "similar": ["finding-nemo", "spirited-away", "pulp-fiction", "fargo", "2001-a-space-odyssey", "star-wars", "raiders-of-the-lost-ark", "mad-max-fury-road"],
+    "fans": ["finding-nemo", "spirited-away", "amelie", "the-fellowship-of-the-ring", "star-wars", "raiders-of-the-lost-ark", "groundhog-day", "arrival"],
+    "both": ["finding-nemo", "spirited-away", "star-wars", "amelie", "the-fellowship-of-the-ring", "raiders-of-the-lost-ark", "groundhog-day", "pulp-fiction"]
+  },
+  "finding-nemo": {
+    "similar": ["toy-story", "spirited-away", "pulp-fiction", "fargo", "2001-a-space-odyssey", "star-wars", "raiders-of-the-lost-ark", "mad-max-fury-road"],
+    "fans": ["toy-story", "spirited-away", "amelie", "the-fellowship-of-the-ring", "arrival", "star-wars", "raiders-of-the-lost-ark", "groundhog-day"],
+    "both": ["toy-story", "spirited-away", "amelie", "star-wars", "the-fellowship-of-the-ring", "raiders-of-the-lost-ark", "pulp-fiction", "groundhog-day"]
+  },
+  "amelie": {
+    "similar": ["when-harry-met-sally", "lost-in-translation", "groundhog-day", "before-sunrise", "casablanca", "pulp-fiction", "fargo", "toy-story"],
+    "fans": ["groundhog-day", "spirited-away", "finding-nemo", "toy-story", "lost-in-translation", "before-sunrise", "when-harry-met-sally", "arrival"],
+    "both": ["groundhog-day", "lost-in-translation", "when-harry-met-sally", "before-sunrise", "finding-nemo", "toy-story", "pulp-fiction", "fargo"]
+  },
+  "when-harry-met-sally": {
+    "similar": ["amelie", "star-wars", "lost-in-translation", "groundhog-day", "before-sunrise", "casablanca", "pulp-fiction", "fargo"],
+    "fans": ["groundhog-day", "before-sunrise", "lost-in-translation", "some-like-it-hot", "amelie", "toy-story", "casablanca", "finding-nemo"],
+    "both": ["groundhog-day", "lost-in-translation", "before-sunrise", "amelie", "casablanca", "some-like-it-hot", "toy-story", "finding-nemo"]
+  },
+  "before-sunrise": {
+    "similar": ["casablanca", "amelie", "when-harry-met-sally", "lost-in-translation", "groundhog-day", "the-godfather", "the-godfather-part-ii", "goodfellas"],
+    "fans": ["groundhog-day", "when-harry-met-sally", "lost-in-translation", "amelie", "some-like-it-hot", "fargo", "spirited-away", "pulp-fiction"],
+    "both": ["when-harry-met-sally", "groundhog-day", "amelie", "lost-in-translation", "casablanca", "fargo", "pulp-fiction", "the-godfather"]
+  },
+  "casablanca": {
+    "similar": ["before-sunrise", "amelie", "when-harry-met-sally", "lost-in-translation", "groundhog-day", "the-godfather", "the-godfather-part-ii", "goodfellas"],
+    "fans": ["some-like-it-hot", "the-godfather", "the-godfather-part-ii", "the-good-the-bad-and-the-ugly", "taxi-driver", "before-sunrise", "when-harry-met-sally", "2001-a-space-odyssey"],
+    "both": ["the-godfather", "before-sunrise", "the-godfather-part-ii", "when-harry-met-sally", "taxi-driver", "groundhog-day", "2001-a-space-odyssey", "goodfellas"]
+  },
+  "lost-in-translation": {
+    "similar": ["groundhog-day", "amelie", "when-harry-met-sally", "before-sunrise", "casablanca", "pulp-fiction", "fargo", "toy-story"],
+    "fans": ["before-sunrise", "groundhog-day", "amelie", "when-harry-met-sally", "fargo", "pulp-fiction", "spirited-away", "arrival"],
+    "both": ["groundhog-day", "before-sunrise", "amelie", "when-harry-met-sally", "fargo", "pulp-fiction", "finding-nemo", "toy-story"]
+  },
+  "groundhog-day": {
+    "similar": ["lost-in-translation", "amelie", "when-harry-met-sally", "the-fellowship-of-the-ring", "spirited-away", "some-like-it-hot", "before-sunrise", "casablanca"],
+    "fans": ["before-sunrise", "when-harry-met-sally", "amelie", "lost-in-translation", "some-like-it-hot", "toy-story", "spirited-away", "finding-nemo"],
+    "both": ["when-harry-met-sally", "amelie", "lost-in-translation", "before-sunrise", "some-like-it-hot", "spirited-away", "toy-story", "fargo"]
+  },
+  "some-like-it-hot": {
+    "similar": ["pulp-fiction", "fargo", "groundhog-day", "the-godfather", "the-godfather-part-ii", "goodfellas", "heat", "taxi-driver"],
+    "fans": ["casablanca", "when-harry-met-sally", "groundhog-day", "before-sunrise", "the-good-the-bad-and-the-ugly", "amelie", "lost-in-translation", "the-godfather"],
+    "both": ["groundhog-day", "the-godfather", "when-harry-met-sally", "fargo", "the-godfather-part-ii", "amelie", "pulp-fiction", "lost-in-translation"]
+  },
+  "the-good-the-bad-and-the-ugly": {
+    "similar": ["star-wars", "raiders-of-the-lost-ark", "mad-max-fury-road", "heat", "the-matrix", "2001-a-space-odyssey", "the-fellowship-of-the-ring", "spirited-away"],
+    "fans": ["2001-a-space-odyssey", "blade-runner", "the-godfather", "the-godfather-part-ii", "alien", "goodfellas", "star-wars", "raiders-of-the-lost-ark"],
+    "both": ["2001-a-space-odyssey", "star-wars", "raiders-of-the-lost-ark", "heat", "the-matrix", "spirited-away", "blade-runner", "the-fellowship-of-the-ring"]
+  }
+}

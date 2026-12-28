@@ -1,0 +1,52 @@
+.cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 2 / 3;
+  container-type: inline-size;
+  padding: 14px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.title,
+.year {
+  position: relative;
+}
+
+/* cqi is 1% of the card's width inside its padding, so titles fit cards of any size. */
+.title {
+  font-size: min(var(--size), calc(175cqi / var(--longest-word)));
+  font-stretch: 78%;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+}
+
+.large {
+  --size: 20cqi;
+}
+
+.medium {
+  --size: 16.5cqi;
+}
+
+.small {
+  --size: 13.5cqi;
+}
+
+.year {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
