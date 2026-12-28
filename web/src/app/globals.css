@@ -1,0 +1,39 @@
+:root {
+  --page: #ffffff;
+  --text: #14171c;
+  --text-quiet: #565d69;
+  --line: #dfe2e7;
+  --page-gutter: clamp(20px, 5vw, 72px);
+
+  /* From @tenfoot-stream/ui */
+  --button-background: var(--text);
+  --button-radius: 6px;
+  --focus-ring-color: #1d4ed8;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring-color);
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
+}

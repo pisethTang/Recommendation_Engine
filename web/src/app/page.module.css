@@ -1,0 +1,28 @@
+.page {
+  padding: clamp(24px, 5vw, 56px) var(--page-gutter) 72px;
+}
+
+.heading {
+  max-width: 14ch;
+  margin: 0;
+  font-size: clamp(2.5rem, 7vw, 4.75rem);
+  font-stretch: 78%;
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.intro {
+  margin: 16px 0 36px;
+  color: var(--text-quiet);
+  font-size: 1.125rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
