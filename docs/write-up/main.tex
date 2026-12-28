@@ -66,38 +66,12 @@
 
 
 \section{Introduction}
-Web scraping is a technique to fetch data from websites. While surfing on the web, many websites don’t allow the user to save data for personal use. One way is to manually copy-paste the data, which both tedious and time-consuming. Web Scraping is the automation of the data extraction process from websites. This event is done with the help of web scraping software known as web scrapers. They automatically load and extract data from the websites based on user requirements. These can be custom built to work for one site or can be configured to work with any website. Uses of Web Scraping: Web scraping finds many uses both at a professional and personal level. Having different needs at different levels, some popular uses of web scraping are.\\
+This project began in 2023 as a university group project: a website that recommends movies. We collected details of almost 10,000 movies from IMDb with Python and Beautiful Soup. We couldn't collect individual users' ratings, so we generated them in Excel. This report explains how the data was collected and prepared, and what its limits are.
 
-
-Techniques of Web Scraping: There are two ways of extracting data from websites, the Manual extraction technique, and the automated extraction technique.\\
-•	Manual Extraction Techniques: Manually copy-pasting the site content comes under this technique. Though tedious, time taking and repetitive it is an effective way to scrap data from the sites having good anti-scraping measures like bot detection.\\
-•	Automated Extraction Techniques: Web scraping software is used to automatically extract data from sites based on user requirement.\\
-o	HTML Parsing: Parsing means to make something understandable to be analyzing it part by part. To wit, it means to convert the information in one form to another form that is easy to that is easier to work on with. HTML parsing means taking in the code and extracting relevant information from it based on the user requirement. Mainly executed using JavaScript, the target as the name suggests are HTML pages.\\
-o	DOM Parsing: The Document Object Model is the official recommendation of the World Wide Web Consortium. It defines an interface that enables a user to modify and update the style, structure, and content of the XML document.\\
-o	Web Scraping Software: Nowadays, many web scraping tools are available or are custom build on users need to extract required desiring information from millions of websites.\\
-
-
-Tool for Web Scraping: Web Scraping tools are specifically developed for extracting data from the internet. Also, known as web harvesting tools or data extraction tools, they are useful for anyone trying to collect specific data from \\
-Legalization of Web Scraping: The legalization of web scraping is a sensitive topic, depending on how it is used it can either be a boon or a bane. On one hand, web scraping with good bot enables search engines to index web content, price comparison services to save customer money and value. But web scraping can be re-targeted to meet more malicious and abusive ends. Legality of Web Scraping is a grey area that tends to develop as time goes on. Although the web scrapers technically increase the speed up data surfing, loading, copying, and pasting web scraping is also the key culprit behind the increases cases of copyright violation, violated terms of use and other activities that are highly disruptive to a company’s business. Challenges to Web Scraping: Besides the challenge of the legality of web scraping, there are also other problems that pose a challenge to web scraping.\\
-
-
-Future of Data Scraping: As there are some challenges and opportunities for data scraping, it can be fairly deemed that the unintended data-scraping practitioners are prone to create a moral hazard where they target the companies and retrieve their data. However, since we are on the verge of data transformation, data-scraping in combination with big data can provide the company’s market intelligence and help them identify critical trends and patterns and identify the best opportunities and solutions. Hence, it won’t be wrong to say that Data scraping can be upgraded to the better soon.
-
-
-
-\section{Background}
-Web scraping was known as data harvesting or data crawling. It has existed since the beginning of the internet. The history of web scraping dates back when the World Wide Web was born. The World Wide Web was created in 1989 by Tim Berners-Lee.  The idea of the World Wide Web was to have a platform where information could automatically share between scientists in universities and institutes all around the world. After two years, World Wide Web Wanderer was created and developed by Matthew Gray at the Massachusetts Institute of Technology. It was the Perl-based web crawler whose purpose was to measure out the size of the web. In same year, the Wanderer was used to generate an index called Wandex. The Wanderer with Wandex had the potential to become the first general-purpose World Wide Web search engine. In 1993, the first crawler-based web search engine, JumpStation was launched and had millons of webpages indexed. The internet turned into an open-source data platform with JumpStation. Just eleven years after JumpStation, Wanderer and Wanderer with Wandex, BeautifulSoup was released. Written in the Python programming language, this library contained used algorithms and we can describe it as an HTML parser. As people started to be unable to retrieved the data they wanted to get from the internet, web scraping was discovered. In web scraping, there are several techniques which were used to obtain data such as Human copy and paste, Text pattern matching, HTTP programming, HTML parsing, DOM parsing, Vertical aggregation, Semantic annotation recognizing and Computer vision web-page analysis. Web scraping helps data scientists collect online data more efficiently from wide range of sources and is an important skill data scientist need. Web scraping is a crucial part of data science. It was one of the important tools data scientist need to collect online data efficiently and quickly. Overall, Web scraping can simplify the initial task of data collection, which is one of the primary steps in the data analysis process.
-
-
-
-
-  
 \section{Methodology}\label{introduction}
-Describe the methodology used to collect the data using web scraping. Include the tools and programming languages used and how they were employed to extract the data. Be sure to explain the process in detail, so that the reader can understand how the data was collected.
-
 \textbf{Languages and Tools used:}
 
-We will choose Python as our programming language throughout the project because of its ease of use on data analysis and implementing most machine learning algorithms. It would be strange to implement different programming languages for different parts of your project but that is not impossible. As for web scraping, although there are many approaches listed above, we will stick with using the Beautiful Soup package because our dataset consists of just below 10,000 records and we do not need to use other lightning-fast library such as LXML or a more advanced pattern-matching package such as the Regular Expression library. Main steps will be listed, and are followed with detail:
+We will choose Python as our programming language throughout the project because of its ease of use on data analysis and implementing most machine learning algorithms. It would be strange to implement different programming languages for different parts of your project but that is not impossible. As for web scraping, although there are many approaches, we will stick with using the Beautiful Soup package because our dataset consists of just below 10,000 records and we do not need to use other lightning-fast library such as LXML or a more advanced pattern-matching package such as the Regular Expression library. Main steps will be listed, and are followed with detail:
 
 \subsection{Inspect the website HTML that you want to crawl}
 This is the step that should remind you to have some background knowledge on the structure of a website, i.e., some knowledge on \href{https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/HTML_basics}{HTML language} .In this step, we will use your browser’s developer inspect tools. Most browsers have built-in “inspect” tools that allow you to explore the HTML structure of a web page. In most browsers (including Chrome, Firefox, and Edge) right-click any part of a page and select Inspect or Inspect element to open a panel showing how the selected content is represented in the HTML.
@@ -380,8 +354,6 @@ data_frame
 \begin{multicols}{2}
 
 \section{ Data Collection}\label{result}
-Provide a detailed description of the data collected through web scraping. Include the sources of data, the type of data collected, the variables, and any limitations of the data.\\
-
 \textbf{+ IMDb data can be accessed through several sources:}
 \begin{enumerate}
     \item IMDb's official website: IMDb (www.imdb.com) provides access to its extensive database of movie and TV show information, including user ratings, reviews, and other metadata. Users can search for movies, TV shows, actors, and other information using the website's search function
@@ -451,70 +423,9 @@ Overall, by performing these analysis steps, we can generate high-quality recomm
 
 
 
-\section{Results}
-After performing data analysis, we have some interesting findings to present. We used various visualizations to illustrate our findings, which are discussed below:
-
-- Distribution of Movie Ratings:
-   We created a histogram to represent the distribution of movie ratings given by users. The majority of the ratings were between 3 and 4.5, which shows that users generally liked the movies.
-
-- Correlation Heatmap:
-   We created a correlation heatmap to identify the correlation between the numerical variables of the dataset. It was observed that there was a positive correlation between the user ratings and the gross collection, as expected.
-
-- Genre-wise Distribution of Movie Ratings:
-   We plotted a bar chart to represent the genre-wise distribution of movie ratings. It was observed that drama and comedy were the most popular genres among users, followed by action and romance.
-
-- Movie Recommendations:
-   Finally, we used collaborative filtering to recommend movies to users. Collaborative filtering is a commonly used technique in recommender systems, which recommends items to users based on their previous interactions with similar users. We used the K-nearest neighbor algorithm to find similar users and recommend movies to users. The recommended movies were then compared with the movies the user had already watched to evaluate the effectiveness of the recommendation system.
-
-In conclusion, the data analysis showed that users generally liked the movies, with drama and comedy being the most popular genres. The collaborative filtering algorithm used in the recommender system was able to recommend movies to users effectively. The results of the analysis provide valuable insights for movie recommendation systems.
-
-
-
-\section{Conclusion}As already concluded in the previous section, the SVD-based model delivered the best results out of the single models. In addition, the best hybrid model is the model with the following tuned weights: 
-0.4 * CB + 0.6 * SVD.
-
-The research question as stated in the introduction of this research, was: Which recommender technique applied to IMDb movie data set will perform the best?
-In the end, we can conclude that, based on the ROC-curve, precision-recall curve. the SVD-based model performs best on the original IMDb dataset. Besides, the hybrid model showed that th extension of additional genre data did not significantly improve the model. Morever, the hybird model performed slgihtly worse on the same data than the SVD-based model.
-Next, you should discuss the implications of the results for future research. This could include ideas for improving the performance of the recommender system, exploring different algorithms, or collecting additional data to enhance the system's accuracy. You should also identify any limitations of the study and discuss how they may have affected the results.
-The experiment executed in this research can be discussed on different aspects. First, the relevance of this researcj. The current recommender system that Netflix uses, is much more sophisticated than the models that were described in this research. Nowadays, Netflix does not depend on a recommender system with star ratings only, but is using a combinatination of these techniques instead [1]:
-
-- Personalized Video Ranker (PVR). This technique can be compared to the content-based technique used in this research It searches movies with similar features (such as genres) based on the latest wathing behavior of the corresponding user.
-- Trending Now. This technique recommends trending movies, based on the user's location, gender or age.
-
-- Video-video similarity. This technique can be compared to item-based collaborative filtering used in this research. It calculates the similarity between movies. The differences is, it uses watch data instead of ratings data. This technique is also called Because You Watched-technique (BYW).
-
-- Search. This technique is a recommender that predicts movies based on your search queries.
-
-
-In addition, the current recommender system of Netflix uses many other data sources rather than customer ratings. These sources include [2]: 
-- Popularity data over various time ranges, group members by region or other groups and compute popularity within that specific group.
-
-- The number of plays of each song, including context data such as device type, time and the duration of the play.
-
-- Queueing data. Netflix offers the opportunity for users to create a so-called ‘wish list’ or ‘watch later list’ where one can add TV-series or movies to watch later on.- Metadata, such as information about the movie or TV-series (actors, genres, reviews).
-
-- Social data. Netflix can access the social network of a user (with permission) to retrieve titles that have been watched within the social network of the user.
-
-- Search terms, so Netflix knows where a user is looking for. Recommendations can be adjusted and adapted to these search terms.- All kinds of external data, for example external item data features like critic reviews, which affects the recommendations for sure.
-
-Unfortunately, this data was not available, which makes this research very basic and less relevant for Netflix itself.
-
-\section{Further work and improvements}This research could be improved on several aspects in the future. First, more additional data could be added to the models, which allows more combinations of the hybrid model that could lead to a more accurate recommender system.
-
-Second, the model could be programmed better, which will speed up the runtime dramatically. The current models are programmed manually and take up to 30 hours to train and test all models. If one improves this script in such way the runtime or time complexity decreases along with the space complexity.
-
-Finally, more extended evaluation methods could be applied to the results, which will provide more detailed insights into the results. An example is the root mean square error (RMSE) that provides more insight into the incorrect predictions. Besides, this evaluation method was also used in the original competition from Netflix that came together with the dataset, which makes it possible to compare the achieved results with others.
-
 \end{multicols}
 
 
-
-
-\begin{thebibliography}{9}
-% You are free to use whatever reference style you prefer (Harvard, APA, Vancouver, etc.), but be consistent, i.e., always use the same reference style across the whole paper.
-\bibitem{gomez2015} Carlos A. Gomez-Uribe and Neil Hunt. (2015), “The Netflix recommender system: Algorithms, business value, and innovation.”  
-\bibitem{amatrain2012} Amatriain X. and Basilico J. (2012), Netflix Recommendations: Beyond the 5 stars (Part 2)
-\end{thebibliography}
 
 
 \end{document}

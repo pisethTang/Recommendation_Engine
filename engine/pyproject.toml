@@ -1,0 +1,10 @@
+[project]
+name = "recommendation-engine"
+version = "0.1.0"
+description = "Works out movie recommendations and scores each model"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=3.1.2",
+    "requests>=2.34.2",
+    "scikit-learn>=1.10.0",
+]
