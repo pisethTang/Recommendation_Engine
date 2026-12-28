@@ -32,8 +32,10 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
   - [x] Create `web/` with Next.js and TypeScript.
   - [x] Add the sample movies to `web/data/`, and check them with Zod (a library that checks that data has the right shape). The pages can then be built before the models are ready.
   - [x] Show a movie page (entry 7 was built at the same time).
-  - [ ] Add `checks.yml`, and block merging until it passes.
-  - [ ] Connect Vercel, which hosts the site, to the `web/` folder.
+  - [x] Add `checks.yml`, which runs lint, typecheck, unit tests and the build on every PR.
+  - [ ] Add Playwright, axe and Lighthouse to it.
+  - [ ] Block merging until it passes, when `main` is protected (see entry 3).
+  - [x] Connect Vercel, which hosts the site, to the `web/` folder.
 
 - [ ] **5. Content-based recommendations** (added 28 Dec): "Similar movies", found by comparing director, cast, genre and theme. Rare features count for more than common ones.
 
