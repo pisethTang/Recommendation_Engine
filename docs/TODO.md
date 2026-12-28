@@ -20,7 +20,7 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
   - [x] Cut the Results, Conclusion and Further work sections from the write-up. Entry 10 writes new ones from measured scores.
   - [x] Cut the old introduction and background, and the template instructions that were left in.
   - [x] Write a new introduction.
-  - [ ] Write `requirements.md`: what the site does, and its targets for speed and accessibility.
+  - [x] Write [requirements.md](requirements.md): what the site does, and its targets for speed and accessibility.
   - [ ] Merge the `revision` branch into `main`.
   - [ ] Protect `main` with the same rules as [tenfoot-stream](https://github.com/pisethTang/tenfoot-stream).
 
