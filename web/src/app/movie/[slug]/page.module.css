@@ -1,0 +1,65 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(340px, 52vh, 520px);
+  padding: 40px var(--page-gutter) 36px;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.shape {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(70%, 640px);
+  height: 100%;
+  /* The hero does the cropping, so the drawing has no hard edge. */
+  overflow: visible;
+}
+
+.facts {
+  position: relative;
+  max-width: 1000px;
+}
+
+.title,
+.longTitle {
+  margin: 0;
+  font-stretch: 78%;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+}
+
+.title {
+  font-size: clamp(3rem, 10vw, 7.5rem);
+}
+
+.longTitle {
+  font-size: clamp(2.375rem, 6.5vw, 5rem);
+}
+
+.line {
+  margin: 20px 0 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  margin: 16px 0 0;
+}
+
+.people dt {
+  font-size: 0.875rem;
+}
+
+.people dd {
+  margin: 0;
+  font-weight: 600;
+}

@@ -1,0 +1,26 @@
+import type { Movie, PickKind } from "./catalogue";
+
+const list = new Intl.ListFormat("en-AU");
+
+/** Says why a movie was picked, in a few words. */
+export function explain(movie: Movie, pick: Movie, kind: PickKind): string {
+  const fansReason = "Liked by the same people";
+  if (kind === "fans") return fansReason;
+
+  return sharedFact(movie, pick) ?? (kind === "both" ? fansReason : "Similar overall");
+}
+
+function sharedFact(movie: Movie, pick: Movie) {
+  const directors = shared(movie.directors, pick.directors);
+  if (directors.length > 0) return `Also directed by ${list.format(directors)}`;
+
+  const actors = shared(movie.cast, pick.cast).slice(0, 2);
+  if (actors.length > 0) return `Also stars ${list.format(actors)}`;
+
+  const genres = shared(movie.genres, pick.genres);
+  if (genres.length > 0) return `Same ${genres.length === 1 ? "genre" : "genres"}: ${list.format(genres)}`;
+}
+
+function shared<Item>(first: Item[], second: Item[]) {
+  return first.filter((item) => second.includes(item));
+}
