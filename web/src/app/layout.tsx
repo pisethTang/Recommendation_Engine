@@ -3,6 +3,7 @@ import { Archivo } from "next/font/google";
 import Link from "next/link";
 import "@tenfoot-stream/ui/style.css";
 import "./globals.css";
+import { SearchBox } from "@/components/SearchBox";
 import { SkipLink } from "@/components/SkipLink";
 import { IS_SAMPLE_DATA } from "@/lib/catalogue";
 import { SITE_NAME } from "@/lib/site";
@@ -24,6 +25,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Link className={styles.name} href="/">
             {SITE_NAME}
           </Link>
+          <div className={styles.search}>
+            <SearchBox />
+          </div>
           {IS_SAMPLE_DATA && <p className={styles.note}>Sample data until the models are ready</p>}
         </header>
         <main id="main" tabIndex={-1}>

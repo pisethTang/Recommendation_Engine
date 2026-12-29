@@ -3,6 +3,9 @@
   --text: #14171c;
   --text-quiet: #565d69;
   --line: #dfe2e7;
+  /* At least 3 to 1 against the page, which WCAG asks for on form fields. */
+  --field-line: #7b828e;
+  --highlight: #eef0f3;
   --page-gutter: clamp(20px, 5vw, 72px);
 
   /* From @tenfoot-stream/ui */

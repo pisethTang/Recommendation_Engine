@@ -22,7 +22,7 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
   - [x] Write a new introduction.
   - [x] Write [requirements.md](requirements.md): what the site does, and its targets for speed and accessibility.
   - [x] Merge the `revision` branch into `main` ([#1](https://github.com/pisethTang/Recommendation_Engine/pull/1)).
-  - [ ] **Reminder, before entry 13:** protect `main` with the same rules as [tenfoot-stream](https://github.com/pisethTang/tenfoot-stream). Left for later so that the site can start now.
+  - [x] Protect `main` with the same rules as [tenfoot-stream](https://github.com/pisethTang/tenfoot-stream).
   - [ ] **Reminder, before entry 5:** open the PR for `feat/movielens-download` (entry 2). The site starts on sample movies, so it doesn't need it yet.
 
 - [ ] **4. Put a bare site online, with checks on every PR** (added 28 Dec): a plain movie page with about 20 sample movies, on a public link. The checks are unit tests, Playwright (a robot browser), axe (a tool that finds accessibility mistakes) and Lighthouse (a tool that scores page quality).
@@ -34,7 +34,7 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
   - [x] Show a movie page (entry 7 was built at the same time).
   - [x] Add `checks.yml`, which runs lint, typecheck, unit tests and the build on every PR.
   - [ ] Add Playwright, axe and Lighthouse to it.
-  - [ ] Block merging until it passes, when `main` is protected (see entry 3).
+  - [x] Block merging until it passes.
   - [x] Connect Vercel, which hosts the site, to the `web/` folder.
 
 - [ ] **5. Content-based recommendations** (added 28 Dec): "Similar movies", found by comparing director, cast, genre and theme. Rare features count for more than common ones.
@@ -58,13 +58,6 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
   - [ ] Tabs
   - [ ] Rail
   - [ ] Release them to npm, and install that version in `web/`.
-
-- [ ] **8. Search** (added 28 Dec): find any movie by typing, with or without a mouse.
-
-  > **Why:** it is the quickest way to reach a movie someone knows, which is the best place to judge the recommendations from.
-
-  - [ ] Build the search box with the standard accessible pattern for suggestions (the ARIA combobox).
-  - [ ] Add `/api/search`, which checks the input and returns the top 8 matches, so the browser never downloads the whole list.
 
 ### Part 2: the other models
 
@@ -149,6 +142,13 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
   > **Why:** the 2023 ratings were generated in Excel, so those charts don't show what people think. MovieLens has real ratings.
 
 ## Done
+
+- [x] **8. Search** (added 28 Dec): find any movie by typing, with or without a mouse.
+
+  > **Why:** it is the quickest way to reach a movie someone knows, which is the best place to judge the recommendations from.
+
+  - [x] Build the search box with the standard accessible pattern for suggestions (the ARIA combobox).
+  - [x] Add `/api/search`, which checks the input and returns the top 8 matches, so the browser never downloads the whole list.
 
 - [x] **7. Movie page** (added 28 Dec): the movie's details, with a tab for each kind of recommendation: "Similar movies", "Fans also liked" and "Best of both". Each card says why the movie was picked, such as "Same director".
 
