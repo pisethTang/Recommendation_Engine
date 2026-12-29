@@ -1,3 +1,15 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.main {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+
 .header {
   display: grid;
   grid-template-columns: 1fr;
@@ -15,7 +27,8 @@
 }
 
 .footer {
-  padding: 24px var(--page-gutter);
+  margin-top: auto;
+  padding: 16px var(--page-gutter);
   border-top: 1px solid var(--line);
   color: var(--text-quiet);
   font-size: 0.875rem;

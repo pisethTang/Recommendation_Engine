@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-AU" className={archivo.variable}>
-      <body>
+      <body className={styles.body}>
         <SkipLink />
         <header className={styles.header}>
           <Link className={styles.name} href="/">
@@ -28,7 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <SearchBox />
           </div>
         </header>
-        <main id="main" tabIndex={-1}>
+        <main id="main" className={styles.main} tabIndex={-1}>
           {children}
         </main>
         <footer className={styles.footer}>
