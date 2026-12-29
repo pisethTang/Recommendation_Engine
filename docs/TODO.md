@@ -12,19 +12,6 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
 
 ### Part 1: a public site
 
-- [ ] **3. Finish the docs and protect `main`** (added 28 Dec): bring the [2023 write-up](write-up/main.tex) in line with what is in this repo, write down what the site has to do, and only let changes into `main` through a PR.
-
-  > **Why:** the docs are the first thing a visitor reads, so they should only describe work that exists. The rules on `main` matter once the site is live, because every merge there also updates it.
-
-  - [x] Write this list.
-  - [x] Cut the Results, Conclusion and Further work sections from the write-up. Entry 10 writes new ones from measured scores.
-  - [x] Cut the old introduction and background, and the template instructions that were left in.
-  - [x] Write a new introduction.
-  - [x] Write [requirements.md](requirements.md): what the site does, and its targets for speed and accessibility.
-  - [x] Merge the `revision` branch into `main` ([#1](https://github.com/pisethTang/Recommendation_Engine/pull/1)).
-  - [x] Protect `main` with the same rules as [tenfoot-stream](https://github.com/pisethTang/tenfoot-stream).
-  - [ ] **Reminder, before entry 5:** open the PR for `feat/movielens-download` (entry 2). The site starts on sample movies, so it doesn't need it yet.
-
 - [ ] **4. Put a bare site online, with checks on every PR** (added 28 Dec): a plain movie page with about 20 sample movies, on a public link. The checks are unit tests, Playwright (a robot browser), axe (a tool that finds accessibility mistakes) and Lighthouse (a tool that scores page quality).
 
   > **Why now, with nothing to show yet:** if something in the setup doesn't work, there is one page to fix. Every PR after this gets its own test link, and mistakes are caught before the merge.
@@ -142,6 +129,19 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
   > **Why:** the 2023 ratings were generated in Excel, so those charts don't show what people think. MovieLens has real ratings.
 
 ## Done
+
+- [x] **3. Finish the docs and protect `main`** (added 28 Dec): bring the [2023 write-up](write-up/main.tex) in line with what is in this repo, write down what the site has to do, and only let changes into `main` through a PR.
+
+  > **Why:** the docs are the first thing a visitor reads, so they should only describe work that exists. The rules on `main` matter once the site is live, because every merge there also updates it.
+
+  - [x] Write this list.
+  - [x] Cut the Results, Conclusion and Further work sections from the write-up. Entry 10 writes new ones from measured scores.
+  - [x] Cut the old introduction and background, and the template instructions that were left in.
+  - [x] Write a new introduction.
+  - [x] Write [requirements.md](requirements.md): what the site does, and its targets for speed and accessibility.
+  - [x] Merge the `revision` branch into `main` ([#1](https://github.com/pisethTang/Recommendation_Engine/pull/1)).
+  - [x] Protect `main` with the same rules as [tenfoot-stream](https://github.com/pisethTang/tenfoot-stream).
+  - [x] Open the PR for `feat/movielens-download` (entry 2).
 
 - [x] **8. Search** (added 28 Dec): find any movie by typing, with or without a mouse.
 
