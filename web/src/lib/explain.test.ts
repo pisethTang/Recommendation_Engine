@@ -9,8 +9,10 @@ const heat: Movie = {
   genres: ["Crime", "Action", "Thriller"],
   directors: ["Michael Mann"],
   cast: ["Al Pacino", "Robert De Niro", "Val Kilmer"],
+  series: [],
+  themes: ["bank robbery", "Los Angeles"],
 };
-const stranger: Movie = { ...heat, genres: ["Comedy"], directors: ["Someone"], cast: ["Nobody"] };
+const stranger: Movie = { ...heat, genres: ["Comedy"], directors: ["Someone"], cast: ["Nobody"], themes: [] };
 
 test("a shared director comes first", () => {
   expect(explain(heat, { ...heat, title: "Collateral" }, "similar")).toBe("Also directed by Michael Mann");
@@ -20,6 +22,13 @@ test("names at most two shared actors", () => {
   expect(explain(heat, { ...stranger, cast: heat.cast }, "similar")).toBe(
     "Also stars Al Pacino and Robert De Niro",
   );
+});
+
+test("names a shared series, then a shared theme", () => {
+  const sequel = { ...stranger, series: ["Heat"], themes: ["Los Angeles"] };
+
+  expect(explain({ ...heat, series: ["Heat"] }, sequel, "similar")).toBe("Same series: Heat");
+  expect(explain(heat, sequel, "similar")).toBe("Both about Los Angeles");
 });
 
 test("falls back to shared genres", () => {

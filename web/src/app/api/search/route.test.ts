@@ -4,11 +4,11 @@ import { GET } from "./route";
 const get = (query: string) => GET(new Request(`http://localhost/api/search${query}`));
 
 test("returns the matching movies, with only what the search box shows", async () => {
-  const response = get("?q=blade");
+  const response = get("?q=blade%20runner%202049");
 
   expect(response.status).toBe(200);
   expect(await response.json()).toEqual([
-    { slug: "blade-runner", title: "Blade Runner", year: 1982, genre: "Sci-Fi" },
+    { slug: "blade-runner-2049", title: "Blade Runner 2049", year: 2017, genre: "Sci-Fi" },
   ]);
 });
 

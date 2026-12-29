@@ -1,3 +1,15 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.main {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+
 .header {
   display: grid;
   grid-template-columns: 1fr;
@@ -14,18 +26,20 @@
   text-decoration: none;
 }
 
-.note {
-  margin: 0;
+.footer {
+  margin-top: auto;
+  padding: 16px var(--page-gutter);
+  border-top: 1px solid var(--line);
   color: var(--text-quiet);
   font-size: 0.875rem;
+}
+
+.footer a {
+  color: inherit;
 }
 
 @media (min-width: 860px) {
   .header {
     grid-template-columns: 1fr minmax(0, 440px) 1fr;
-  }
-
-  .note {
-    justify-self: end;
   }
 }

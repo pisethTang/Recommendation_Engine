@@ -1,8 +1,19 @@
 .section {
-  padding-bottom: 56px;
+  padding-bottom: 8px;
 }
 
 .intro {
   margin: 0;
   color: var(--text-quiet);
+}
+
+.single {
+  padding-top: 24px;
+}
+
+.heading {
+  margin: 0 0 4px;
+  padding: 0 var(--page-gutter);
+  font-size: 1.5rem;
+  font-weight: 700;
 }

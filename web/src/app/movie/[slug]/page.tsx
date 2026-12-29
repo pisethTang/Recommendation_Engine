@@ -40,10 +40,12 @@ export default async function MoviePage({ params }: PageProps<"/movie/[slug]">) 
               <dt>Directed by</dt>
               <dd>{movie.directors.join(", ")}</dd>
             </div>
-            <div>
-              <dt>Starring</dt>
-              <dd>{movie.cast.join(", ")}</dd>
-            </div>
+            {movie.cast.length > 0 && (
+              <div>
+                <dt>Starring</dt>
+                <dd>{movie.cast.join(", ")}</dd>
+              </div>
+            )}
           </dl>
         </div>
       </div>

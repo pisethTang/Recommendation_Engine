@@ -10,7 +10,7 @@ function simplify(text: string) {
     .trim();
 }
 
-/** Returns a function that finds movies by title, best match first. */
+/** Returns a function that finds movies by title, best match first. Pass the most popular movies first. */
 export function createSearch(movies: Movie[]) {
   const entries = movies.map((movie) => {
     const title = simplify(movie.title);
@@ -21,11 +21,11 @@ export function createSearch(movies: Movie[]) {
     const query = simplify(text);
     if (!query) return [];
 
-    // When two match equally well, the shorter title wins: "godf" finds The Godfather before Part II.
+    // Sorting keeps the order of equal matches, so the more popular one stays first.
     return entries
       .map((entry) => ({ movie: entry.movie, rank: rank(entry, query) }))
       .filter(({ rank }) => rank < Infinity)
-      .sort((a, b) => a.rank - b.rank || a.movie.title.length - b.movie.title.length)
+      .sort((a, b) => a.rank - b.rank)
       .slice(0, limit)
       .map(({ movie }) => movie);
   };

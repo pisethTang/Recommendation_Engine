@@ -2,8 +2,11 @@
   position: relative;
   display: flex;
   align-items: flex-end;
-  min-height: clamp(340px, 52vh, 520px);
-  padding: 40px var(--page-gutter) 36px;
+  /* Short, so that the recommendations show without scrolling. It grows to fill spare height in the window. */
+  flex: 1 0 auto;
+  min-height: 240px;
+  max-height: 520px;
+  padding: 32px var(--page-gutter) 28px;
   overflow: hidden;
   background: var(--paper);
   color: var(--ink);
@@ -35,15 +38,15 @@
 }
 
 .title {
-  font-size: clamp(3rem, 10vw, 7.5rem);
+  font-size: clamp(3rem, 8vw, 6rem);
 }
 
 .longTitle {
-  font-size: clamp(2.375rem, 6.5vw, 5rem);
+  font-size: clamp(2.375rem, 5.5vw, 4rem);
 }
 
 .line {
-  margin: 20px 0 0;
+  margin: 14px 0 0;
   font-size: 1.125rem;
   font-weight: 600;
 }

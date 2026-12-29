@@ -5,7 +5,6 @@ import "@tenfoot-stream/ui/style.css";
 import "./globals.css";
 import { SearchBox } from "@/components/SearchBox";
 import { SkipLink } from "@/components/SkipLink";
-import { IS_SAMPLE_DATA } from "@/lib/catalogue";
 import { SITE_NAME } from "@/lib/site";
 import styles from "./layout.module.css";
 
@@ -19,7 +18,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-AU" className={archivo.variable}>
-      <body>
+      <body className={styles.body}>
         <SkipLink />
         <header className={styles.header}>
           <Link className={styles.name} href="/">
@@ -28,11 +27,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className={styles.search}>
             <SearchBox />
           </div>
-          {IS_SAMPLE_DATA && <p className={styles.note}>Sample data until the models are ready</p>}
         </header>
-        <main id="main" tabIndex={-1}>
+        <main id="main" className={styles.main} tabIndex={-1}>
           {children}
         </main>
+        <footer className={styles.footer}>
+          Movie data from <a href="https://grouplens.org/datasets/movielens/">MovieLens</a> and{" "}
+          <a href="https://www.wikidata.org/">Wikidata</a>
+        </footer>
       </body>
     </html>
   );

@@ -14,8 +14,14 @@ function sharedFact(movie: Movie, pick: Movie) {
   const directors = shared(movie.directors, pick.directors);
   if (directors.length > 0) return `Also directed by ${list.format(directors)}`;
 
+  const series = shared(movie.series, pick.series);
+  if (series.length > 0) return `Same series: ${series[0]}`;
+
   const actors = shared(movie.cast, pick.cast).slice(0, 2);
   if (actors.length > 0) return `Also stars ${list.format(actors)}`;
+
+  const themes = shared(movie.themes, pick.themes).slice(0, 2);
+  if (themes.length > 0) return `Both about ${list.format(themes)}`;
 
   const genres = shared(movie.genres, pick.genres);
   if (genres.length > 0) return `Same ${genres.length === 1 ? "genre" : "genres"}: ${list.format(genres)}`;

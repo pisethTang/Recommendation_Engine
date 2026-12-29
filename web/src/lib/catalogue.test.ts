@@ -8,6 +8,8 @@ const alien = {
   genres: ["Horror", "Sci-Fi"],
   directors: ["Ridley Scott"],
   cast: ["Sigourney Weaver"],
+  series: [],
+  themes: [],
 };
 const heat = { ...alien, slug: "heat", title: "Heat" };
 const none = { similar: [], fans: [], both: [] };
@@ -28,6 +30,10 @@ test("keeps picks in the order of the file", () => {
 
 test("a movie without recommendations gets an empty list", () => {
   expect(parseCatalogue([alien], {}).getPicks("alien", "both")).toEqual([]);
+});
+
+test("a model that isn't built yet has no picks", () => {
+  expect(parseCatalogue([alien, heat], { alien: { similar: ["heat"] } }).getPicks("alien", "fans")).toEqual([]);
 });
 
 test("rejects a genre the cards have no colour for", () => {
