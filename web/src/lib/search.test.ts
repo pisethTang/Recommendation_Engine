@@ -3,7 +3,7 @@ import type { Movie } from "./catalogue";
 import { createSearch } from "./search";
 
 function find(titles: string[], query: string, limit?: number) {
-  const movies = titles.map((title): Movie => ({ slug: title, title, year: 2000, genres: ["Drama"], directors: [], cast: [] }));
+  const movies = titles.map((title): Movie => ({ slug: title, title, year: 2000, genres: ["Drama"], directors: [], cast: [], series: [], themes: [] }));
   return createSearch(movies)(query, limit).map((movie) => movie.title);
 }
 
@@ -19,8 +19,8 @@ test("puts the closest match first", () => {
   expect(find(titles, "heat")).toEqual(["Heat", "Heathers", "In the Heat of the Night", "Cheat"]);
 });
 
-test("puts the shorter title first when two match equally well", () => {
-  expect(find(["The Godfather Part II", "The Godfather"], "godf")).toEqual(["The Godfather", "The Godfather Part II"]);
+test("keeps the more popular movie first when two match equally well", () => {
+  expect(find(["The Dark Knight", "Dark City", "Darkman"], "dark")).toEqual(["The Dark Knight", "Dark City", "Darkman"]);
 });
 
 test("ignores a leading The", () => {

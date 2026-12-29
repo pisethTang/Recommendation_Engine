@@ -6,3 +6,14 @@
   margin: 0;
   color: var(--text-quiet);
 }
+
+.single {
+  padding-top: 32px;
+}
+
+.heading {
+  margin: 0 0 4px;
+  padding: 0 var(--page-gutter);
+  font-size: 1.5rem;
+  font-weight: 700;
+}

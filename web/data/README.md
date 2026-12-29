@@ -1,0 +1,15 @@
+# Movie data
+
+These files are written by `engine/`, so change them there: run `uv run python -m recommender.export` from that folder.
+
+| File | What is in it |
+|---|---|
+| `movies.json` | The movies on the site, with the most-rated first |
+| `recommendations.json` | For each movie, the slugs of the movies to recommend, best first |
+
+## Sources
+
+- **[MovieLens 32M](https://grouplens.org/datasets/movielens/32m/):** which movies are included, their order, years and genres. These files are shared under the same conditions as MovieLens: research use, no commercial use, and no suggestion that the University of Minnesota or GroupLens endorses this site. See [its license](https://files.grouplens.org/datasets/movielens/ml-32m-README.html).
+- **[Wikidata](https://www.wikidata.org/)** (public domain, CC0): titles, directors, cast, series and themes.
+
+> F. Maxwell Harper and Joseph A. Konstan. 2015. The MovieLens Datasets: History and Context. ACM Transactions on Interactive Intelligent Systems (TiiS) 5, 4: 19:1–19:19. https://doi.org/10.1145/2827872

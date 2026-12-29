@@ -14,18 +14,19 @@
   text-decoration: none;
 }
 
-.note {
-  margin: 0;
+.footer {
+  padding: 24px var(--page-gutter);
+  border-top: 1px solid var(--line);
   color: var(--text-quiet);
   font-size: 0.875rem;
+}
+
+.footer a {
+  color: inherit;
 }
 
 @media (min-width: 860px) {
   .header {
     grid-template-columns: 1fr minmax(0, 440px) 1fr;
-  }
-
-  .note {
-    justify-self: end;
   }
 }

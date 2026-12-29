@@ -3,9 +3,6 @@ import moviesJson from "../../data/movies.json";
 import recommendationsJson from "../../data/recommendations.json";
 import { GENRE_NAMES } from "./genres";
 
-/** True until the files in data/ come from the real models. */
-export const IS_SAMPLE_DATA = true;
-
 const movieSchema = z.object({
   slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
   title: z.string().min(1),
@@ -14,15 +11,22 @@ const movieSchema = z.object({
   genres: z.array(z.enum(GENRE_NAMES)).min(1),
   directors: z.array(z.string().min(1)),
   cast: z.array(z.string().min(1)),
+  /** Such as "The Godfather" */
+  series: z.array(z.string().min(1)),
+  /** What it's about, such as "organized crime" */
+  themes: z.array(z.string().min(1)),
 });
+
+/** A model that isn't built yet has no picks. */
+const slugs = z.array(z.string()).default([]);
 
 const picksSchema = z.object({
   /** Content-based */
-  similar: z.array(z.string()),
+  similar: slugs,
   /** Item-based or SVD, whichever scores better */
-  fans: z.array(z.string()),
+  fans: slugs,
   /** Hybrid */
-  both: z.array(z.string()),
+  both: slugs,
 });
 
 export type Movie = z.infer<typeof movieSchema>;

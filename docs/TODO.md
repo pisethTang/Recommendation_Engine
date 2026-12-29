@@ -24,16 +24,6 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
   - [x] Block merging until it passes.
   - [x] Connect Vercel, which hosts the site, to the `web/` folder.
 
-- [ ] **5. Content-based recommendations** (added 28 Dec): "Similar movies", found by comparing director, cast, genre and theme. Rare features count for more than common ones.
-
-  > **Why this model first:** it only needs facts about the movies, so it works before the rating-based models exist.
-  >
-  > **Watch out for:** the 2023 version treated numbers such as vote counts as words, and split directors into first and last names, so every "Frank" looked related.
-
-  - [ ] Look up each movie's details on Wikidata, using the TMDB IDs that MovieLens lists.
-  - [ ] Score how alike each pair of movies is, with tests on a tiny table whose answers are known.
-  - [ ] Save the best matches to `web/data/`.
-
 - [ ] **6. Card, SkipLink, Tabs and Rail in tenfoot-stream** (added 28 Dec): move them from `web/src/components/` to the shared library (entry 7 in [its list](https://github.com/pisethTang/tenfoot-stream/blob/main/docs/TODO.md)), then install them here. SkipLink is a link that jumps past the menu. Rail is a row that scrolls sideways with the arrow keys.
 
   > **Why there:** a component that two projects use only has to be built, tested and fixed once. Building them here first shows which options they need.
@@ -63,6 +53,7 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
   >
   > **Watch out for:** the ratings that choose the blend can't also score it, or the hybrid is marked on answers it has already seen.
 
+  - [ ] Check whether content-based picks movies with few known facts too often. "A Grand Day Out" is in the picks of 167 movies, because each genre it shares is a big part of its score.
   - [ ] Build the hybrid, and try every blend from 0.0 to 1.0 in steps of 0.1.
   - [ ] Measure how far off the predicted ratings are (RMSE), how well each model separates liked movies from the rest (ROC and precision-recall curves), and how often a hidden favourite is in its top 10.
   - [ ] Compare the models with a simple baseline: average ratings and the most popular movies.
@@ -129,6 +120,16 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
   > **Why:** the 2023 ratings were generated in Excel, so those charts don't show what people think. MovieLens has real ratings.
 
 ## Done
+
+- [x] **5. Content-based recommendations** (added 28 Dec): "Similar movies", found by comparing director, cast, genre and theme. Rare features count for more than common ones.
+
+  > **Why this model first:** it only needs facts about the movies, so it works before the rating-based models exist.
+  >
+  > **Watch out for:** the 2023 version treated numbers such as vote counts as words, and split directors into first and last names, so every "Frank" looked related.
+
+  - [x] Look up each movie's details on Wikidata, using the IMDb IDs that MovieLens lists. They find 4,993 of the 5,000 most-rated movies, and TMDB IDs find 4,978.
+  - [x] Score how alike each pair of movies is, with tests on a tiny table whose answers are known.
+  - [x] Save the best matches to `web/data/`.
 
 - [x] **3. Finish the docs and protect `main`** (added 28 Dec): bring the [2023 write-up](write-up/main.tex) in line with what is in this repo, write down what the site has to do, and only let changes into `main` through a PR.
 
