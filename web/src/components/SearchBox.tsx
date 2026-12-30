@@ -55,8 +55,11 @@ export function SearchBox() {
 
       if (openFirst.current && results.length > 0) return choose(results[0]);
       setAnswer({ query, results });
-    } catch {
-      if (!controller.signal.aborted) setAnswer({ query, results: [], failed: true });
+    } catch (error) {
+      if (controller.signal.aborted) return;
+      setAnswer({ query, results: [], failed: true });
+      // The visitor sees a message, and this tells the monitoring.
+      reportError(error);
     }
   }
 

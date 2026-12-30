@@ -17,6 +17,7 @@ pull request ──► checks pass ──► merge into main ──► Vercel bu
 | What happened | Who tells you |
 |---|---|
 | The new version doesn't work for anyone | GitHub sends an email that "Live site" failed |
+| A page breaks for a visitor, or search fails | Sentry sends an email with the error, the page, and the commit it came from |
 
 ## Going back to the version before
 

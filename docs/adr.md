@@ -16,7 +16,7 @@ Each entry says what was chosen, why, and what it costs. The newest is at the bo
 
 **Why:** a ready page is fast to send and easy for search engines to read. Vercel gives every pull request its own test link, can go back to an earlier version in one click, and is free for sites that don't make money.
 
-**Cost:** each build makes all 4,985 movie pages, even for a one-word change, and they take up 436 MB of the 10 GB that the free plan stores. Decision 13 keeps that in check. The free plan also rules out commercial use, and so does the MovieLens licence.
+**Cost:** each build makes all 4,985 movie pages, even for a one-word change, and they take up about 440 MB of the 10 GB that the free plan stores. Decision 13 keeps that in check. The free plan also rules out commercial use, and so does the MovieLens licence.
 
 ## 3. MovieLens and Wikidata in place of the 2023 data (28 Dec 2026)
 
@@ -89,7 +89,7 @@ Each entry says what was chosen, why, and what it costs. The newest is at the bo
 
 ## 11. Security headers that work with ready-made pages (30 Dec 2026)
 
-**Chosen:** every answer carries a CSP (Content Security Policy), a list of what the page may load. It allows files from this site only, plus the small scripts and styles that sit inside the page itself (`'unsafe-inline'`). The rules are in [next.config.ts](../web/next.config.ts).
+**Chosen:** every answer carries a CSP (Content Security Policy), a list of what the page may load. It allows files from this site only, plus the small scripts and styles that sit inside the page itself (`'unsafe-inline'`). The one other address a page may talk to is Sentry's (decision 14). The rules are in [next.config.ts](../web/next.config.ts).
 
 **Why:** Next.js puts small scripts inside every page. The strict way to allow them is a new random code for each visit, so every page would have to be made again each time. That gives up the ready-made pages of decision 2, and their speed. The risk is low here: there are no accounts, and nothing that one visitor types is shown to another.
 
@@ -115,3 +115,16 @@ Each entry says what was chosen, why, and what it costs. The newest is at the bo
 - The browser downloads the code that draws covers, which is 1.5 KB on the first visit.
 - On a new branch, the rule only looks at the last commit. If that one only changes docs, the pull request gets no test link, even when an earlier commit changed the site. Merging still releases the site, because the rule then compares with the last release that worked.
 - Over the limit, Vercel deletes older copies early. It always keeps the last three releases. The free plan only goes back one release in a click, so that is enough (see [releasing.md](releasing.md)).
+
+## 14. Sentry's small package, loaded after the page (30 Dec 2026)
+
+**Chosen:** Sentry collects errors and page speed from real visitors. The site uses `@sentry/browser`, and loads it once the page has finished ([monitoring.ts](../web/src/lib/monitoring.ts)). Errors from before that wait in a list, and are sent when Sentry starts.
+
+**Why:** Sentry's package for Next.js came to 173 KB compressed in a trial, next to 184 KB for all the scripts of a movie page. The browser package is 50 KB, and loading it late keeps it out of the way: Lighthouse still gives 100, with the main content after 0.9 seconds.
+
+The site leaves out who the visitor is and what they search for. It publishes its source maps, the files that turn an error in the built code back into the line we wrote. The code is already public, so no secret key is needed to send them to Sentry.
+
+**Cost:**
+- Errors on the server aren't reported by the server itself. Only the search runs there, and the browser reports when a search fails.
+- An error from before any of the site's code has loaded is missed.
+- Some ad blockers stop Sentry, so the numbers leave those visitors out.

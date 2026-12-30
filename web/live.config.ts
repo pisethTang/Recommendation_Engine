@@ -7,7 +7,7 @@ export default defineConfig({
   ...config,
   use: { ...config.use, baseURL: SITE_URL },
   testIgnore: undefined,
-  testMatch: ["visit.spec.ts", "site.spec.ts"],
+  testMatch: ["visit.spec.ts", "site.spec.ts", "live.spec.ts"],
   projects: [{ name: "live", use: devices["Desktop Chrome"] }],
   webServer: undefined,
   // One lost connection on the way to the site isn't a broken release.
