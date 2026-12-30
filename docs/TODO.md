@@ -40,16 +40,6 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
   - [ ] Write down how to go back to the previous version, and do it once for practice.
   - [ ] Tag 1.0.0, with release notes.
 
-- [ ] **14. README and the remaining docs** (added 28 Dec): write each choice down on the day it is made, and finish the rest here.
-
-  > **Why:** the code shows what was built. The docs show why, and what each choice cost.
-
-  - [ ] README: live link, screenshot, how it works, scores, how to run it, and who built what in 2023.
-  - [ ] `adr.md`: each choice, its reason and its cost.
-  - [ ] `data-model.md`: what is in each JSON file.
-  - [ ] `AGENTS.md`: commands and rules for AI coding tools.
-  - [ ] Licenses: MIT for the code. The recommendation data keeps the MovieLens conditions.
-
 ### Part 4: nice to have
 
 - [ ] **15. Posters** (added 28 Dec): show TMDB posters on the cards, only if TMDB agrees.
@@ -72,6 +62,16 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
   > **Why:** the 2023 ratings were generated in Excel, so those charts don't show what people think. MovieLens has real ratings.
 
 ## Done
+
+- [x] **14. README and the remaining docs** (added 28 Dec): write each choice down on the day it is made, and finish the rest here.
+
+  > **Why:** the code shows what was built. The docs show why, and what each choice cost.
+
+  - [x] README: live link, screenshot, how it works, scores, how to run it, and who built what in 2023.
+  - [x] `adr.md`: each choice, its reason and its cost.
+  - [x] `data-model.md`: what is in each JSON file.
+  - [x] `AGENTS.md`: commands and rules for AI coding tools.
+  - [x] Licenses: MIT for the code. The recommendation data keeps the MovieLens conditions, and `legacy/` is group work that the license doesn't cover.
 
 - [x] **11. Home and "How it works" pages** (added 28 Dec): search and a few rows of movies on the home page. The other page explains the four models in plain words and shows their scores.
 
