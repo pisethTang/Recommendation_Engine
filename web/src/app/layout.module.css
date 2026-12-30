@@ -11,19 +11,34 @@
 }
 
 .header {
-  display: grid;
-  grid-template-columns: 1fr;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 12px 32px;
   padding: 14px var(--page-gutter);
 }
 
 .name {
-  justify-self: start;
   color: inherit;
   font-size: 1.125rem;
   font-weight: 800;
   text-decoration: none;
+}
+
+.link {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* On a phone, the search gets a row of its own. */
+.search {
+  flex: 1 1 100%;
 }
 
 .footer {
@@ -38,8 +53,10 @@
   color: inherit;
 }
 
-@media (min-width: 860px) {
-  .header {
-    grid-template-columns: 1fr minmax(0, 440px) 1fr;
+@media (min-width: 720px) {
+  .search {
+    flex-basis: 300px;
+    max-width: 440px;
+    margin-left: auto;
   }
 }

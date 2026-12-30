@@ -6,7 +6,7 @@ const RUNS = 3;
 
 // Lighthouse opens each page like a mid-range phone on a slow connection.
 // The limits are the targets in docs/requirements.md.
-for (const path of ["/", "/movie/the-godfather"]) {
+for (const path of ["/", "/movie/the-godfather", "/how-it-works"]) {
   test(`Lighthouse scores for ${path}`, async ({ baseURL }) => {
     const browser = await chromium.launch({ args: [`--remote-debugging-port=${PORT}`] });
     const reports: Result[] = [];

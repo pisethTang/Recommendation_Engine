@@ -38,3 +38,19 @@ test("returns at most the limit", () => {
 test("finds nothing for text without letters or numbers", () => {
   expect(find(["Alien"], " ?! ")).toEqual([]);
 });
+
+test("finds a title however it is spelled", () => {
+  expect(find(["Lilo & Stitch"], "lilo and stitch")).toEqual(["Lilo & Stitch"]);
+  expect(find(["Lilo & Stitch"], "lilo & s")).toEqual(["Lilo & Stitch"]);
+  expect(find(["Spider-Man"], "spiderman")).toEqual(["Spider-Man"]);
+  expect(find(["Spider-Man"], "spider man")).toEqual(["Spider-Man"]);
+  expect(find(["WALL-E"], "walle")).toEqual(["WALL-E"]);
+  expect(find(["E.T. the Extra-Terrestrial"], "et")).toEqual(["E.T. the Extra-Terrestrial"]);
+  expect(find(["E.T. the Extra-Terrestrial"], "e.t.")).toEqual(["E.T. the Extra-Terrestrial"]);
+  expect(find(["The Man from U.N.C.L.E."], "uncle")).toEqual(["The Man from U.N.C.L.E."]);
+});
+
+test("a match across words comes last, and ignores a leading The", () => {
+  expect(find(["In Secret", "Inside Out", "Cousins"], "ins")).toEqual(["Inside Out", "Cousins", "In Secret"]);
+  expect(find(["The Reader"], "there")).toEqual([]);
+});

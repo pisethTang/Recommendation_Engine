@@ -1,9 +1,12 @@
 import type { Movie } from "./catalogue";
 
-/** Makes "Amélie" and "amelie", or "Mad Max: Fury" and "mad max fury", the same. */
+/** Makes "Amélie" and "amelie", "Lilo & Stitch" and "lilo and stitch", or "E.T." and "et" the same. */
 function simplify(text: string) {
   return text
     .normalize("NFD")
+    .replaceAll("&", " and ")
+    // The dots in initials
+    .replace(/(?<=\b\p{L})\.(?=\p{L}\b)/gu, "")
     .replace(/[\p{M}'’]/gu, "")
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, " ")
@@ -14,7 +17,8 @@ function simplify(text: string) {
 export function createSearch(movies: Movie[]) {
   const entries = movies.map((movie) => {
     const title = simplify(movie.title);
-    return { movie, title, withoutArticle: title.replace(/^(the|an?) /, "") };
+    const withoutArticle = title.replace(/^(the|an?) /, "");
+    return { movie, title, withoutArticle, joined: withoutArticle.replaceAll(" ", "") };
   });
 
   return (text: string, limit = 8): Movie[] => {
@@ -32,7 +36,7 @@ export function createSearch(movies: Movie[]) {
 }
 
 /** How well a title matches. Lower is better. */
-function rank({ title, withoutArticle }: { title: string; withoutArticle: string }, query: string) {
+function rank({ title, withoutArticle, joined }: { title: string; withoutArticle: string; joined: string }, query: string) {
   if (title === query || withoutArticle === query) return 0;
   if (title.startsWith(query) || withoutArticle.startsWith(query)) return 1;
   if (title.includes(` ${query}`)) return 2;
@@ -40,5 +44,7 @@ function rank({ title, withoutArticle }: { title: string; withoutArticle: string
   const titleWords = title.split(" ");
   if (query.split(" ").every((word) => titleWords.some((titleWord) => titleWord.startsWith(word)))) return 3;
   if (title.includes(query)) return 4;
+  // "spiderman" finds "Spider-Man"
+  if (joined.startsWith(query.replaceAll(" ", ""))) return 5;
   return Infinity;
 }

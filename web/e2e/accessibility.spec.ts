@@ -36,7 +36,30 @@ test("movie page, in every tab", async ({ page }) => {
   }
 });
 
+test("how it works, with a table of numbers open", async ({ page }) => {
+  await page.goto("/how-it-works");
+  await page.getByText("See the numbers in a table").first().click();
+  await expect(page.getByRole("table", { name: "Picks that were liked, by liked movies found" })).toBeVisible();
+  await expectNoMistakes(page);
+});
+
 test("page not found", async ({ page }) => {
   await page.goto("/movie/not-a-movie");
   await expectNoMistakes(page);
+});
+
+test("high-contrast mode still shows what is selected", async ({ page }) => {
+  await page.emulateMedia({ forcedColors: "active" });
+  await page.goto("/movie/spirited-away");
+
+  const underline = (name: string) => page.getByRole("tab", { name }).evaluate((tab) => getComputedStyle(tab).borderBottomColor);
+  expect(await underline("Similar movies")).not.toBe(await underline("Best of both"));
+
+  const search = page.getByRole("combobox", { name: "Search movies" });
+  await search.fill("star");
+  await expect(page.getByRole("option")).toHaveCount(8);
+  await search.press("ArrowDown");
+  const background = (selected: boolean) =>
+    page.getByRole("option", { selected }).first().evaluate((option) => getComputedStyle(option).backgroundColor);
+  expect(await background(true)).not.toBe(await background(false));
 });

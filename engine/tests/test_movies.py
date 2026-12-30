@@ -46,6 +46,23 @@ def test_joins_both_sources_and_leaves_out_movies_with_gaps():
     assert table["cast"][0] == ["Al Pacino"]
 
 
+def test_movies_from_one_year_that_share_a_title_get_the_longer_one():
+    movies = pd.DataFrame(
+        {
+            "title": ["Nymphomaniac: Volume I (2013)", "Nymphomaniac: Volume II (2013)", "Emma (1996)", "Emma (2020)"],
+            "genres": "Drama",
+            "imdbId": ["tt1", "tt2", "tt3", "tt4"],
+            "ratings": [4, 3, 2, 1],
+        }
+    )
+    found = {"tt1": facts("Nymphomaniac"), "tt2": facts("Nymphomaniac"), "tt3": facts("Emma."), "tt4": facts("Emma.")}
+
+    table = combine(movies, found)
+
+    assert list(table["title"]) == ["Nymphomaniac: Volume I", "Nymphomaniac: Volume II", "Emma.", "Emma."]
+    assert list(table["slug"])[:2] == ["nymphomaniac-volume-i", "nymphomaniac-volume-ii"]
+
+
 def test_tidies_movielens_titles():
     assert tidy_title("Godfather, The (1972)") == "The Godfather"
     assert tidy_title("Seven Samurai (Shichinin no samurai) (1954)") == "Seven Samurai"

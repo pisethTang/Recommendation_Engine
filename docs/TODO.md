@@ -12,22 +12,23 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
 
 ### Part 3: finish and release
 
-- [ ] **11. Home and "How it works" pages** (added 28 Dec): search and a few rows of movies on the home page. The other page explains the four models in plain words and shows their scores.
-
-  > **Why:** a visitor needs somewhere to start, and a way to check how good the recommendations are.
-
-  - [ ] Home page
-  - [ ] "How it works", with the curves as a chart and the same numbers in a table.
-  - [ ] Credit MovieLens and Wikidata.
-
 - [ ] **12. Whole-site checks** (added 28 Dec): test the whole visit, from search to the next movie, for speed, accessibility, security and search engines.
 
   > **Why:** each part can pass its own tests and still fail together, for example when the keyboard gets stuck between the search box and the tabs.
 
-  - [ ] Run the visit with a mouse and with only the keyboard, at phone and desktop sizes.
-  - [ ] Reach zero axe problems on every page, and Lighthouse scores of 90 or more for performance and 100 for accessibility and SEO.
-  - [ ] Add security headers, including a CSP (a list of what the page may load).
-  - [ ] Add page titles, a sitemap and JSON-LD (movie facts that search engines can read).
+  - [x] Run the visit with a mouse and with only the keyboard, at phone and desktop sizes. The keyboard one also runs on a screen 320 px wide, which is what someone sees who zooms in to 400%.
+  - [x] Reach zero axe problems on every page, and Lighthouse scores of 90 or more for performance and 100 for accessibility and SEO.
+  - [x] Add security headers, including a CSP (a list of what the page may load). Decision 11 in `adr.md` says why it isn't stricter.
+  - [x] Give every page its own title, description and address, and add a sitemap, a robots file and JSON-LD (movie facts that search engines can read).
+  - [x] Fix the reasons that read badly: "Both about serial killer" is now "Same theme: serial killer".
+  - [x] Go through the whole site by hand, looking for what the tests miss, and fix what turned up. Tests now cover the first five:
+    - Text enlarged to 200% was cut off on most movie pages, on phones and on very wide screens.
+    - High-contrast mode didn't show which tab or search result was selected.
+    - "How it works" could scroll sideways on small phones, and its covers were too small to read there.
+    - Search missed common spellings, such as "spiderman" and "thelma and louise".
+    - Both volumes of *Nymphomaniac* had the same name.
+    - The focus ring covered the first and last letter of a tab's name.
+    - Printed pages lost the colours behind pale text.
   - [ ] Try the site with a screen reader and on a real phone.
 
 - [ ] **13. Release 1.0.0 and monitor it** (added 28 Dec): get told when the live site breaks, and be able to undo a release.
@@ -71,6 +72,15 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
   > **Why:** the 2023 ratings were generated in Excel, so those charts don't show what people think. MovieLens has real ratings.
 
 ## Done
+
+- [x] **11. Home and "How it works" pages** (added 28 Dec): search and a few rows of movies on the home page. The other page explains the four models in plain words and shows their scores.
+
+  > **Why:** a visitor needs somewhere to start, and a way to check how good the recommendations are.
+
+  - [x] Home page: the most-rated movies, then one row for each of six genres. A genre's row leaves out what the first row already shows.
+  - [x] "How it works", with the curves as a chart and the same numbers in a table. A test fails when new scores no longer match what the page says in words.
+  - [x] Credit MovieLens and Wikidata.
+  - [x] Link to it at the top of every page. The search box moved to the right, so that the Tab key follows the order on the screen.
 
 - [x] **10. Hybrid, scores and the new conclusion** (added 28 Dec): blend content-based with SVD, then score all four models on ratings they never saw.
 
