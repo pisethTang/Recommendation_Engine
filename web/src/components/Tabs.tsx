@@ -57,18 +57,20 @@ export function Tabs({ label, tabs }: TabsProps) {
           </button>
         ))}
       </div>
-      {tabs.map((tab) => (
-        <div
-          key={tab.id}
-          role="tabpanel"
-          id={`${prefix}-panel-${tab.id}`}
-          aria-labelledby={`${prefix}-tab-${tab.id}`}
-          hidden={tab.id !== selected}
-          className={styles.panel}
-        >
-          {tab.content}
-        </div>
-      ))}
+      <div className={styles.panels}>
+        {tabs.map((tab) => (
+          <div
+            key={tab.id}
+            role="tabpanel"
+            id={`${prefix}-panel-${tab.id}`}
+            aria-labelledby={`${prefix}-tab-${tab.id}`}
+            hidden={tab.id !== selected}
+            className={styles.panel}
+          >
+            {tab.content}
+          </div>
+        ))}
+      </div>
     </>
   );
 }
