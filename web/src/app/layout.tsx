@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Archivo } from "next/font/google";
 import Link from "next/link";
+import { SkipLink } from "@tenfoot-stream/ui";
 import "@tenfoot-stream/ui/style.css";
 import "./globals.css";
 import { SearchBox } from "@/components/SearchBox";
-import { SkipLink } from "@/components/tenfoot";
 import { SITE_NAME } from "@/lib/site";
 import styles from "./layout.module.css";
 

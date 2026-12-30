@@ -1,9 +1,8 @@
+import { Rail, Tabs } from "@tenfoot-stream/ui";
 import { getPicks, type Movie, type PickKind } from "@/lib/catalogue";
 import { explain } from "@/lib/explain";
 import { MovieCard } from "./MovieCard";
-import { Rail } from "./Rail";
 import styles from "./RecommendationTabs.module.css";
-import { Tabs } from "./tenfoot";
 
 const KINDS: { kind: PickKind; title: string; intro: string }[] = [
   { kind: "similar", title: "Similar movies", intro: "They share people, themes or genres." },
@@ -11,7 +10,7 @@ const KINDS: { kind: PickKind; title: string; intro: string }[] = [
   { kind: "both", title: "Best of both", intro: "A mix of what they share and what fans like." },
 ];
 
-/** One tab for each kind of recommendation that has data. A single kind gets a heading in place of a tab. */
+/** One tab for each kind of recommendation that has data. */
 export function RecommendationTabs({ movie }: { movie: Movie }) {
   const tabs = KINDS.flatMap(({ kind, title, intro }) => {
     const picks = getPicks(movie.slug, kind);
@@ -21,7 +20,7 @@ export function RecommendationTabs({ movie }: { movie: Movie }) {
       id: kind,
       title,
       content: (
-        <Rail label={title} intro={<p className={styles.intro}>{intro}</p>}>
+        <Rail className={styles.rail} title={title} hideTitle description={intro} scrollButtons>
           {picks.map((pick) => (
             <MovieCard key={pick.slug} movie={pick} reason={explain(movie, pick, kind)} />
           ))}
@@ -30,15 +29,6 @@ export function RecommendationTabs({ movie }: { movie: Movie }) {
     };
   });
   if (tabs.length === 0) return null;
-
-  if (tabs.length === 1) {
-    return (
-      <section className={`${styles.section} ${styles.single}`}>
-        <h2 className={styles.heading}>{tabs[0].title}</h2>
-        {tabs[0].content}
-      </section>
-    );
-  }
 
   return (
     <section className={styles.section} aria-label="Recommendations">
