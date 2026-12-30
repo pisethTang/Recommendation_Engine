@@ -1,0 +1,104 @@
+# Decisions
+
+Each entry says what was chosen, why, and what it costs. The newest is at the bottom.
+
+## 1. Work out the results beforehand, and save them as files (28 Dec 2026)
+
+**Chosen:** the Python code in `engine/` runs on a laptop and writes JSON (plain data files) to `web/data/`. The site is built from those files, with no database.
+
+**Why:** recommendations only change when the models run again. Every visitor to a movie page gets the same lists, so there is nothing to work out or look up during a visit. The live site needs no Python.
+
+**Cost:** new movies or ratings only show up after someone runs the export and releases the site again. There are no accounts, and no recommendations from a visitor's own history.
+
+## 2. Next.js, with every page built beforehand, on Vercel (28 Dec 2026)
+
+**Chosen:** Next.js makes one ready HTML page for each movie when the site is built. Vercel hosts it.
+
+**Why:** a ready page is fast to send and easy for search engines to read. Vercel gives every pull request its own test link, can go back to an earlier version in one click, and is free for sites that don't make money.
+
+**Cost:** each build makes all 4,985 movie pages, even for a one-word change, and they take up 836 MB. The free plan stores 10 GB, so older versions get deleted early, and only the last three releases are sure to be there to go back to. The free plan also rules out commercial use, and so does the MovieLens licence.
+
+## 3. MovieLens and Wikidata in place of the 2023 data (28 Dec 2026)
+
+**Chosen:** ratings come from MovieLens 32M, and facts from Wikidata. The two are matched by IMDb ID. The site covers the 5,000 movies with the most ratings, less 15 that had no match, genre, director or year.
+
+**Why:** the 2023 ratings were random numbers from Excel, and no model can learn taste from those. MovieLens has 32 million ratings by real people. Its makers say that the small version isn't suitable for published results, so this uses the large one. Wikidata is in the public domain.
+
+**Cost:**
+- The newest movie is from 2023, when the ratings were collected.
+- Wikidata has no themes for 54% of the movies. It also doesn't say who the lead actors are, so the site estimates them.
+- MovieLens can't be used commercially, and that applies to `web/data/` too.
+
+## 4. Covers drawn in code in place of posters (28 Dec 2026)
+
+**Chosen:** each card shows the title over a drawing. The main genre sets the colours.
+
+**Why:** TMDB, where the 2023 version got its posters, doesn't allow its content in machine-learning apps without permission. Drawn covers also have no picture files to download, and a test can check that the text is readable on every colour.
+
+**Cost:** visitors don't see the poster they may know a movie by. If TMDB agrees, posters can be added later (entry 15 in the [to-do list](TODO.md)).
+
+## 5. Search runs on the server (28 Dec 2026)
+
+**Chosen:** the search box asks `/api/search`, which checks the text and sends back up to 8 movies.
+
+**Why:** the full list of movies is 1.3 MB. This way the browser never downloads it.
+
+**Cost:** search is the one part of the site that needs a running server, and each search waits for an answer from it.
+
+## 6. Notebooks to explore, tested files for the site (28 Dec 2026)
+
+**Chosen:** `engine/notebooks/` is for trying ideas and drawing charts. Everything the site depends on is in `engine/src/recommender/`, with tests.
+
+**Why:** a notebook shows results next to the code, which helps when looking at new data. Its cells can also run in any order, so the same notebook can give different results. A file with tests gives the same answer every time.
+
+**Cost:** an idea that works has to be written a second time, as a tested function.
+
+## 7. Shared components live in their own library (28 Dec 2026)
+
+**Chosen:** the card, the scrolling row, the tabs and the skip link come from [@tenfoot-stream/ui](https://github.com/pisethTang/tenfoot-stream). This repo adds the colours, the sizes and the links.
+
+**Why:** two projects use these components. In the library, each one is built, tested and fixed once. Building them here first showed which options they needed, such as a cover drawn in code.
+
+**Cost:** a fix takes two steps: release it in the library, then update the version here.
+
+## 8. One prediction rule for every model (30 Dec 2026)
+
+**Chosen:** to compare the models, about 20% of the ratings of 50,000 people are hidden. Every model predicts them the same way: start from the movie's usual rating, then adjust it by how that person rated the 100 closest movies. Half of the hidden ratings are for making choices. The other half gives the final scores.
+
+**Why:** the only difference between two models is which movies they call close, so a difference in the scores comes from the models. A choice made on some ratings can't be scored fairly on the same ones, which is why there are two halves. Using no model at all is scored too, as a line to beat.
+
+**Cost:**
+- SVD can also predict ratings directly, in its own way. This test doesn't measure that.
+- The hidden ratings are drawn at random, so a model may learn from ratings that are newer than the ones it predicts.
+
+## 9. Item-based makes "Fans also liked" (30 Dec 2026)
+
+**Chosen:** item-based over SVD. It counts only the ratings above a person's own average.
+
+**Why:** a hidden favourite (a movie someone liked, whose rating was kept from the model) is in the first ten picks of item-based twice as often as in those of SVD: 6.8% against 3.3%, on the ratings kept for choices. With low ratings counted too, movies that the same people disliked matched each other. That made 36% of the picks movies that fans of the first one had rated below their average. Now it's 14%.
+
+**Cost:** SVD predicts ratings slightly better (0.794 against 0.799 stars off) and picks less famous movies. Item-based also takes longer to run: 55 seconds against 11.
+
+## 10. The hybrid is 30% facts and 70% taste (30 Dec 2026)
+
+**Chosen:** 0.3 × content-based + 0.7 × SVD, after putting both scores on the same scale.
+
+**Why:** of the 11 blends tried, from 0% to 100% content-based, this one was best on all three measures of prediction: the error in stars (RMSE), the ROC curve and the precision-recall curve. The two scores need the same scale because SVD's are much higher, and it would count for more than its share.
+
+**Cost:** the lead over SVD is small, at 0.005 stars. A hidden favourite is also in its first ten picks less often: 2.7%, against 3.4% for SVD and 6.9% for item-based.
+
+## 11. Security headers that work with ready-made pages (30 Dec 2026)
+
+**Chosen:** every answer carries a CSP (Content Security Policy), a list of what the page may load. It allows files from this site only, plus the small scripts and styles that sit inside the page itself (`'unsafe-inline'`). The rules are in [next.config.ts](../web/next.config.ts).
+
+**Why:** Next.js puts small scripts inside every page. The strict way to allow them is a new random code for each visit, so every page would have to be made again each time. That gives up the ready-made pages of decision 2, and their speed. The risk is low here: there are no accounts, and nothing that one visitor types is shown to another.
+
+**Cost:** if someone found a way to put their own code inside a page, this CSP wouldn't stop it. It does still block scripts from other sites, and stops other sites from showing this one inside a frame. Accounts or comments would change this decision.
+
+## 12. The charts are our own component (30 Dec 2026)
+
+**Chosen:** [LineChart.tsx](../web/src/components/LineChart.tsx) draws both charts on "How it works", with no chart library.
+
+**Why:** the page needs one kind of chart, twice. An invisible slider over the chart lets the arrow keys and screen readers reach every value, and the same numbers are in a table. The browser downloads no extra library for it.
+
+**Cost:** it only draws lines of percentages, up to three and one to compare them with. Another kind of chart would mean more code, or a library after all.

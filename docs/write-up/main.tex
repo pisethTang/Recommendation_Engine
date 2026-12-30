@@ -124,7 +124,7 @@ I compared the models with a baseline that uses no model at all. It predicts eac
     \item \textbf{RMSE} (root mean square error): how many stars the predictions are off by, with large mistakes counting for more. Lower is better.
     \item \textbf{ROC area:} take one movie that people liked and one that they didn't. How often does the model score the liked one higher? Guessing gives 0.5.
     \item \textbf{PR area} (precision-recall): when the model picks the movies it is most sure of, how many are really liked? Guessing gives 0.54.
-    \item \textbf{Hit rate:} someone opens the page of a movie they liked. How often do its first ten recommendations include a hidden movie that they also liked?
+    \item \textbf{Hit rate:} someone opens the page of a movie they liked. Take one hidden movie that they also liked. How often is it among the first ten recommendations?
 \end{itemize}
 
 A person ``liked'' a movie if they rated it above their own average.
