@@ -37,7 +37,10 @@ def combine(movies: pd.DataFrame, facts: dict[str, dict]) -> pd.DataFrame:
     # The year in a MovieLens title is the one people know. Wikidata fills the gaps.
     joined["year"] = joined["title"].str.extract(r"\((\d{4})\)\s*$")[0].astype("Int64")
     joined["year"] = joined["year"].fillna(joined["released"].astype("Int64"))
-    joined["title"] = joined["name"].fillna(joined["title"].map(tidy_title))
+    tidy = joined["title"].map(tidy_title)
+    joined["title"] = joined["name"].fillna(tidy)
+    # Wikidata calls both volumes of "Nymphomaniac" the same, and nobody could tell their cards apart.
+    joined["title"] = joined["title"].mask(joined.duplicated(["title", "year"], keep=False), tidy)
     joined["genres"] = joined["genres"].map(split_genres)
     joined["cast"] = joined["cast"].map(leads_first)
 
