@@ -21,7 +21,7 @@ def rating_table(ratings: pd.DataFrame, movie_ids: pd.Series) -> csr_matrix:
     """Most people rate few movies, so this only stores the ratings that exist (a sparse matrix)."""
     ratings = ratings[ratings["movieId"].isin(movie_ids)]
     rows, people = pd.factorize(ratings["userId"])
-    columns = pd.Index(movie_ids).get_indexer(ratings["movieId"])
+    columns = pd.Index(movie_ids).get_indexer(pd.Index(ratings["movieId"]))
     return csr_matrix((ratings["rating"], (rows, columns)), shape=(len(people), len(movie_ids)), dtype=np.float32)
 
 

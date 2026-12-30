@@ -79,11 +79,11 @@ class Exam:
             "hitRate": float(np.take_along_axis(self.pairs, picks, axis=1).sum()),
             "moviesPicked": len(np.unique(picks)),
             # How many stars the predictions are off by. A big miss counts for more than two small ones.
-            "rmse": root_mean_squared_error(self.hidden.data, stars),
+            "rmse": float(root_mean_squared_error(self.hidden.data, stars)),
             # Take one movie that people liked and one that they didn't. How often does the liked one score higher?
-            "rocArea": roc_auc_score(self.liked, predicted),
+            "rocArea": float(roc_auc_score(self.liked, predicted)),
             # Go down the list from the highest score. What share is liked, averaged over all the liked ones?
-            "prArea": average_precision_score(self.liked, predicted),
+            "prArea": float(average_precision_score(self.liked, predicted)),
         }
 
     def curves(self, predicted: np.ndarray) -> dict[str, list[float]]:
