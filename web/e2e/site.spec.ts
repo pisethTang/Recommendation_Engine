@@ -67,6 +67,13 @@ test("search engines find every page, and the facts of a movie", async ({ page, 
   expect(facts).toMatchObject({ "@type": "Movie", name: "The Godfather", datePublished: "1972" });
 });
 
+test("a movie page stays small", async ({ request }) => {
+  // There are 4,985 of these pages in every release, so 10 KB more on each one adds 50 MB.
+  const page = await (await request.get("/movie/the-godfather")).body();
+
+  expect(page.length).toBeLessThan(65_000);
+});
+
 test("each page has its own title, description and address", async ({ page }) => {
   const seen = { titles: new Set(), descriptions: new Set() };
   for (const path of ["/", "/how-it-works", "/movie/the-godfather"]) {
