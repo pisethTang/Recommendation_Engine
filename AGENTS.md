@@ -13,7 +13,7 @@ A movie recommender. The Python code in `engine/` works out recommendations on a
 | `web/src/components/`, `web/src/lib/` | Components, and the code that reads the data. Unit tests sit next to the file they test |
 | `web/e2e/` | Tests in real browsers |
 | `web/data/` | Written by `engine/` |
-| `docs/` | `TODO.md` (the plan and what's done), `requirements.md` (targets), `adr.md` (decisions), `data-model.md` (the JSON files) |
+| `docs/` | `TODO.md` (the plan and what's done), `requirements.md` (targets), `adr.md` (decisions), `data-model.md` (the JSON files), `releasing.md` (releases, and how to undo one) |
 | `legacy/` | The 2023 project, kept as it was |
 
 Before changing anything in `web/`, read [web/AGENTS.md](web/AGENTS.md) too. Next.js writes that file, so don't edit it.
@@ -31,6 +31,7 @@ pnpm test               # unit tests
 pnpm build              # needed before the next two
 pnpm test:browsers      # needs: pnpm exec playwright install chromium firefox webkit
 pnpm test:lighthouse    # run it alone, because a busy computer makes pages look slow
+pnpm test:live          # visits the live site, and runs by itself after every merge
 ```
 
 In `engine/`, with uv:
