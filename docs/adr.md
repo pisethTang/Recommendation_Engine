@@ -16,7 +16,7 @@ Each entry says what was chosen, why, and what it costs. The newest is at the bo
 
 **Why:** a ready page is fast to send and easy for search engines to read. Vercel gives every pull request its own test link, can go back to an earlier version in one click, and is free for sites that don't make money.
 
-**Cost:** each build makes all 4,985 movie pages, even for a one-word change, and they take up 836 MB. The free plan stores 10 GB, so older versions get deleted early, and only the last three releases are sure to be there to go back to. The free plan also rules out commercial use, and so does the MovieLens licence.
+**Cost:** each build makes all 4,985 movie pages, even for a one-word change, and they take up 436 MB of the 10 GB that the free plan stores. Decision 13 keeps that in check. The free plan also rules out commercial use, and so does the MovieLens licence.
 
 ## 3. MovieLens and Wikidata in place of the 2023 data (28 Dec 2026)
 
@@ -102,3 +102,16 @@ Each entry says what was chosen, why, and what it costs. The newest is at the bo
 **Why:** the page needs one kind of chart, twice. An invisible slider over the chart lets the arrow keys and screen readers reach every value, and the same numbers are in a table. The browser downloads no extra library for it.
 
 **Cost:** it only draws lines of percentages, up to three and one to compare them with. Another kind of chart would mean more code, or a library after all.
+
+## 13. Smaller releases, and only when the site changes (30 Dec 2026)
+
+**Chosen:**
+- The server sends four facts for each card (address, title, year and genres) and the reason for the pick. The browser draws the cover from them, in [LinkCard.tsx](../web/src/components/LinkCard.tsx).
+- Vercel skips a change that touches nothing in `web/`. The rule is in [vercel.json](../web/vercel.json).
+
+**Why:** Vercel keeps a full copy of the site for every pull request and every release. The free 10 GB ran out after 22 copies, and 8 of those were for changes to Python or docs. Each page also held every cover twice: once as the finished drawing and once as the data behind it. Sending only the facts took a release from 814 MB to 436 MB, and the pages look the same.
+
+**Cost:**
+- The browser downloads the code that draws covers, which is 1.5 KB on the first visit.
+- On a new branch, the rule only looks at the last commit. If that one only changes docs, the pull request gets no test link, even when an earlier commit changed the site. Merging still releases the site, because the rule then compares with the last release that worked.
+- Over the limit, Vercel deletes older copies early. It always keeps the last three releases, so those are the ones to go back to.

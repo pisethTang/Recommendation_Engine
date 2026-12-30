@@ -3,6 +3,9 @@ import type { Movie } from "@/lib/catalogue";
 import { GENRES, type Genre } from "@/lib/genres";
 import styles from "./Cover.module.css";
 
+/** What a cover is drawn from. */
+export type CoverFacts = Pick<Movie, "slug" | "title" | "year" | "genres">;
+
 // Drawings that run off the sides go from -1300 to 1500, so that they still fill a movie page on a 4K screen.
 const wave = (y: number) => `M-1300 ${y}q50-60 100 0${"t100 0".repeat(27)}v30q-50 60-100 0${"t-100 0".repeat(27)}z`;
 const stripe = (y: number) => `M-1300 ${y + 250} 1500 ${y - 450}v22L-1300 ${y + 272}z`;
@@ -30,13 +33,13 @@ const SHAPES: Record<Genre, ReactNode> = {
 };
 
 /** The colours of a movie, as CSS variables. */
-export function coverColours(movie: Movie) {
+export function coverColours(movie: CoverFacts) {
   const { paper, ink, shape } = GENRES[movie.genres[0]];
   return { "--paper": paper, "--ink": ink, "--shape": shape } as CSSProperties;
 }
 
 /** The drawing alone. It's decoration, so screen readers skip it. */
-export function CoverShape({ movie, className }: { movie: Movie; className?: string }) {
+export function CoverShape({ movie, className }: { movie: CoverFacts; className?: string }) {
   // The colour is always the main genre. The drawing is any of the genres, and its position
   // and size vary too, so that a row of crime movies doesn't show the same cover six times.
   const seed = [...movie.slug].reduce((sum, letter) => (sum * 31 + letter.charCodeAt(0)) % 997, 7);
@@ -55,7 +58,7 @@ export function CoverShape({ movie, className }: { movie: Movie; className?: str
 }
 
 /** A designed cover, used in place of a poster. */
-export function Cover({ movie }: { movie: Movie }) {
+export function Cover({ movie }: { movie: CoverFacts }) {
   const size = movie.title.length > 32 ? "small" : movie.title.length > 16 ? "medium" : "large";
   const longestWord = Math.max(...movie.title.split(/\s/).map((word) => word.length));
 

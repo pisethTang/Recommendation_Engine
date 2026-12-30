@@ -1,7 +1,5 @@
 import type { Movie } from "@/lib/catalogue";
-import { Cover } from "./Cover";
 import { LinkCard } from "./LinkCard";
-import styles from "./MovieCard.module.css";
 
 type MovieCardProps = {
   movie: Movie;
@@ -10,13 +8,8 @@ type MovieCardProps = {
 };
 
 export function MovieCard({ movie, reason }: MovieCardProps) {
-  return (
-    <LinkCard
-      className={styles.card}
-      href={`/movie/${movie.slug}`}
-      title={`${movie.title} ${movie.year}`}
-      cover={<Cover movie={movie} />}
-      detail={reason}
-    />
-  );
+  // Everything given to LinkCard is saved inside the page, so it only gets the facts it shows.
+  const { slug, title, year, genres } = movie;
+
+  return <LinkCard slug={slug} title={title} year={year} genres={genres} reason={reason} />;
 }
