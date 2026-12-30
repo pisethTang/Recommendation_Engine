@@ -12,7 +12,7 @@ DOUBT = 50
 
 def similarity(ratings: csr_matrix, doubt: int = DOUBT) -> np.ndarray:
     """Score every pair of movies, from 0 (no fans in common) to 1 (liked by the same people)."""
-    fans = cosine_similarity(liked(ratings).T, dense_output=False).toarray()
+    fans = cosine_similarity(liked(ratings).T)
     people = rated_both(ratings)
     return fans * (people / (people + doubt))
 

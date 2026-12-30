@@ -31,8 +31,8 @@ def most_rated(movies: pd.DataFrame, ratings: pd.DataFrame, how_many: int) -> pd
 
 def combine(movies: pd.DataFrame, facts: dict[str, dict]) -> pd.DataFrame:
     """Join MovieLens and Wikidata. A movie needs a genre, a director and a year to get a page."""
-    facts = pd.DataFrame.from_dict(facts, orient="index")
-    joined = movies.join(facts.rename(columns={"title": "name", "year": "released"}), on="imdbId", how="inner")
+    details = pd.DataFrame.from_dict(facts, orient="index")
+    joined = movies.join(details.rename(columns={"title": "name", "year": "released"}), on="imdbId", how="inner")
 
     # The year in a MovieLens title is the one people know. Wikidata fills the gaps.
     joined["year"] = joined["title"].str.extract(r"\((\d{4})\)\s*$")[0].astype("Int64")
@@ -64,7 +64,11 @@ def split_genres(genres: str) -> list[str]:
 def rarest_first(genres: pd.Series) -> pd.Series:
     """MovieLens lists genres by alphabet. The rarest says the most about a movie, so it goes first."""
     counts = genres.explode().value_counts()
-    return genres.map(lambda names: sorted(names, key=lambda name: counts[name]))
+
+    def sort(names: list[str]) -> list[str]:
+        return sorted(names, key=lambda name: counts[name])
+
+    return genres.map(sort)
 
 
 def leads_first(cast: list[dict]) -> list[str]:
