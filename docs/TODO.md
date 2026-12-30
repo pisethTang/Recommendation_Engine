@@ -10,22 +10,6 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
 
 ## Open
 
-### Part 2: the other models
-
-- [ ] **10. Hybrid, scores and the new conclusion** (added 28 Dec): blend content-based with SVD, then score all four models on ratings they never saw.
-
-  > **Why:** the write-up asks which technique performs best. This answers it with measured numbers.
-  >
-  > **Watch out for:** the ratings that choose the blend can't also score it, or the hybrid is marked on answers it has already seen.
-
-  - [x] Check whether content-based picks movies with few known facts too often. It doesn't: movies with fewer than 8 facts are 4.3% of all movies and 4.7% of the picks. "A Grand Day Out" is in the picks of 167 movies, and its 12 facts are the usual number. Lowering the scores of movies with few facts changed the hit rate by only 0.1 points, so content-based stays as it is.
-  - [x] Score the models and a simple baseline on hidden ratings (`uv run python -m recommender.evaluate`, a few minutes).
-  - [x] Give "Fans also liked" to item-based or SVD, whichever scores better. Item-based keeps it: a hidden favourite is in its picks twice as often (6.8% against 3.3%), and its predicted ratings are nearly as close (off by 0.799 stars against 0.794). Also, 14% of its picks are movies that fans rated below their own average, against about 30% for SVD.
-  - [x] Build the hybrid, and try every blend from 0.0 to 1.0 in steps of 0.1. The best is 0.3 content-based and 0.7 SVD, on RMSE and on both curves. It fills the "Best of both" tab.
-  - [x] Score all four models on the last part of the ratings, which nothing had used before, and save the scores and curves in `web/data/scores.json` for "How it works". The hybrid predicts ratings best (off by 0.791 stars, against 0.796 for SVD, 0.800 for item-based, 0.827 for content-based and 0.869 without a model). Item-based has a hidden favourite in its picks most often (6.9%, against 2.7% for the hybrid).
-  - [ ] Explain the baseline's hit rate next to the scores. The same ten famous movies on every page score 7.2%, about as much as item-based (6.9%), because people mostly rate famous movies. Item-based gets there with 4,614 different movies.
-  - [ ] Write the new Results and Conclusion from these numbers.
-
 ### Part 3: finish and release
 
 - [ ] **11. Home and "How it works" pages** (added 28 Dec): search and a few rows of movies on the home page. The other page explains the four models in plain words and shows their scores.
@@ -82,11 +66,25 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
 
   > **Why:** it tests the shared components from across the room, where text and focus have to be much larger.
 
-- [ ] **18. Remake the 2023 charts** (added 28 Dec): the write-up's ratings and genre charts, drawn from MovieLens.
+- [ ] **18. Remake the 2023 charts** (added 28 Dec): the ratings and genre charts from the [2023 write-up](../legacy/write-up/main.tex), drawn from MovieLens.
 
   > **Why:** the 2023 ratings were generated in Excel, so those charts don't show what people think. MovieLens has real ratings.
 
 ## Done
+
+- [x] **10. Hybrid, scores and the new conclusion** (added 28 Dec): blend content-based with SVD, then score all four models on ratings they never saw.
+
+  > **Why:** the write-up asks which technique performs best. This answers it with measured numbers.
+  >
+  > **Watch out for:** the ratings that choose the blend can't also score it, or the hybrid is marked on answers it has already seen.
+
+  - [x] Check whether content-based picks movies with few known facts too often. It doesn't: movies with fewer than 8 facts are 4.3% of all movies and 4.7% of the picks. "A Grand Day Out" is in the picks of 167 movies, and its 12 facts are the usual number. Lowering the scores of movies with few facts changed the hit rate by only 0.1 points, so content-based stays as it is.
+  - [x] Score the models and a simple baseline on hidden ratings (`uv run python -m recommender.evaluate`, a few minutes).
+  - [x] Give "Fans also liked" to item-based or SVD, whichever scores better. Item-based keeps it: a hidden favourite is in its picks twice as often (6.8% against 3.3%), and its predicted ratings are nearly as close (off by 0.799 stars against 0.794). Also, 14% of its picks are movies that fans rated below their own average, against about 30% for SVD.
+  - [x] Build the hybrid, and try every blend from 0.0 to 1.0 in steps of 0.1. The best is 0.3 content-based and 0.7 SVD, on RMSE and on both curves. It fills the "Best of both" tab.
+  - [x] Score all four models on the last part of the ratings, which nothing had used before, and save the scores and curves in `web/data/scores.json` for "How it works". The hybrid predicts ratings best (off by 0.791 stars, against 0.796 for SVD, 0.800 for item-based, 0.827 for content-based and 0.869 without a model). Item-based has a hidden favourite in its picks most often (6.9%, against 2.7% for the hybrid).
+  - [x] Explain the baseline's hit rate next to the scores. The same ten famous movies on every page score 7.2%, about as much as item-based (6.9%), because people mostly rate famous movies. Item-based gets there with 4,614 different movies.
+  - [x] Write the new Results and Conclusion from these numbers. The figure comes from `engine/notebooks/03-draw-scores.ipynb`.
 
 - [x] **6. Card, SkipLink, Tabs and Rail in tenfoot-stream** (added 28 Dec): move them from `web/src/components/` to the shared library (entry 7 in [its list](https://github.com/pisethTang/tenfoot-stream/blob/main/docs/TODO.md)), then install them here. SkipLink is a link that jumps past the menu. Rail is a row that scrolls sideways with the arrow keys.
 
@@ -132,7 +130,7 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
   - [x] Score how alike each pair of movies is, with tests on a tiny table whose answers are known.
   - [x] Save the best matches to `web/data/`.
 
-- [x] **3. Finish the docs and protect `main`** (added 28 Dec): bring the [2023 write-up](write-up/main.tex) in line with what is in this repo, write down what the site has to do, and only let changes into `main` through a PR.
+- [x] **3. Finish the docs and protect `main`** (added 28 Dec): bring the [2023 write-up](../legacy/write-up/main.tex) in line with what is in this repo, write down what the site has to do, and only let changes into `main` through a PR.
 
   > **Why:** the docs are the first thing a visitor reads, so they should only describe work that exists. The rules on `main` matter once the site is live, because every merge there also updates it.
 
