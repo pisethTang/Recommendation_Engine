@@ -17,7 +17,8 @@ export function SearchBox() {
   const input = useRef<HTMLInputElement>(null);
   const [text, setText] = useState("");
   const [answer, setAnswer] = useState<Answer>();
-  const [active, setActive] = useState(-1);
+  // A new answer can move a movie in the list, so this remembers the movie and works out its place below.
+  const [activeSlug, setActiveSlug] = useState<string>();
   const [open, setOpen] = useState(false);
 
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -35,7 +36,7 @@ export function SearchBox() {
   function type(value: string) {
     cancel();
     setText(value);
-    setActive(-1);
+    setActiveSlug(undefined);
 
     const query = value.trim();
     setOpen(query !== "");
@@ -57,7 +58,6 @@ export function SearchBox() {
     } catch {
       if (!controller.signal.aborted) setAnswer({ query, results: [], failed: true });
     }
-    setActive(-1);
   }
 
   function choose(movie: SearchResult) {
@@ -65,7 +65,7 @@ export function SearchBox() {
     setText("");
     setAnswer(undefined);
     setOpen(false);
-    setActive(-1);
+    setActiveSlug(undefined);
     // Closes the keyboard on phones.
     input.current?.blur();
     router.push(`/movie/${movie.slug}`);
@@ -93,11 +93,13 @@ export function SearchBox() {
     // Before the first and after the last, nothing is chosen and the typed text is active again.
     const places = results.length + 1;
     const next = ((active + 1 + step + places) % places) - 1;
-    setActive(next);
+    setActiveSlug(results[next]?.slug);
     document.getElementById(`${id}-${next}`)?.scrollIntoView({ block: "nearest" });
   }
 
   const results = answer?.results ?? [];
+  // -1 when no movie is chosen, or when the chosen one isn't in the list any more.
+  const active = results.findIndex((movie) => movie.slug === activeSlug);
   const showList = open && results.length > 0;
   const message = !open || !answer || results.length > 0
     ? ""

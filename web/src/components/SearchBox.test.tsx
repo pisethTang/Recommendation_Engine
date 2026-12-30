@@ -110,3 +110,22 @@ test("ignores a slow answer to an older search", async () => {
     "The Godfather Part II 1974",
   ]);
 });
+
+test("keeps the chosen movie when a slow answer changes the list", async () => {
+  vi.useFakeTimers();
+  fireEvent.change(input(), { target: { value: "god" } });
+  await act(() => vi.advanceTimersByTimeAsync(200));
+
+  let answerSlowly!: (response: Response) => void;
+  fetchMock.mockImplementationOnce(() => new Promise((resolve) => (answerSlowly = resolve)));
+  fireEvent.change(input(), { target: { value: "godf" } });
+  await act(() => vi.advanceTimersByTimeAsync(200));
+  fireEvent.keyDown(input(), { key: "ArrowDown" });
+  fireEvent.keyDown(input(), { key: "ArrowDown" });
+  await act(async () => answerSlowly(Response.json(godfathers.toReversed())));
+  vi.useRealTimers();
+
+  expect(activeOption()).toBe("The Godfather Part II 1974");
+  await userEvent.type(input(), "{Enter}");
+  expect(push).toHaveBeenCalledExactlyOnceWith("/movie/the-godfather-part-ii");
+});
