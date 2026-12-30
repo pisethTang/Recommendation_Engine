@@ -18,11 +18,10 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
   >
   > **Watch out for:** Card has to accept a Next.js link and image from outside, so that the library doesn't depend on Next.js.
 
-  - [ ] Card
-  - [ ] SkipLink
-  - [ ] Tabs
-  - [ ] Rail
-  - [ ] Release them to npm, and install that version in `web/`.
+  - [x] SkipLink and Tabs: install version 0.3.0 and use the library's versions.
+  - [ ] Card: the library's version needs a picture file. Ours are drawn in code, so it needs an option for that, and one to hide the title.
+  - [ ] Rail: the library's version needs buttons for people with a mouse, and an option to hide the title.
+  - [ ] Install the version that has those options, and use its Card and Rail.
 
 ### Part 2: the other models
 
