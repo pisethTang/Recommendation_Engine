@@ -31,11 +31,12 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
   >
   > **Watch out for:** the ratings that choose the blend can't also score it, or the hybrid is marked on answers it has already seen.
 
-  - [ ] Check whether content-based picks movies with few known facts too often. "A Grand Day Out" is in the picks of 167 movies, because each genre it shares is a big part of its score.
-  - [ ] Give "Fans also liked" to item-based or SVD, whichever scores better. Watch how many picks are movies that fans rated below their own average: 14% for item-based and about 30% for SVD.
+  - [x] Check whether content-based picks movies with few known facts too often. It doesn't: movies with fewer than 8 facts are 4.3% of all movies and 4.7% of the picks. "A Grand Day Out" is in the picks of 167 movies, and its 12 facts are the usual number. Lowering the scores of movies with few facts changed the hit rate by only 0.1 points, so content-based stays as it is.
+  - [x] Score the three models and a simple baseline on hidden ratings (`uv run python -m recommender.evaluate`, about 80 seconds).
+  - [x] Give "Fans also liked" to item-based or SVD, whichever scores better. Item-based keeps it: a hidden favourite is in its picks twice as often (6.8% against 3.3%), and its predicted ratings are nearly as close (off by 0.799 stars against 0.794). Also, 14% of its picks are movies that fans rated below their own average, against about 30% for SVD.
   - [ ] Build the hybrid, and try every blend from 0.0 to 1.0 in steps of 0.1.
-  - [ ] Measure how far off the predicted ratings are (RMSE), how well each model separates liked movies from the rest (ROC and precision-recall curves), and how often a hidden favourite is in its top 10.
-  - [ ] Compare the models with a simple baseline: average ratings and the most popular movies.
+  - [ ] Score all four models on the last part of the ratings, which nothing has used yet, and save the ROC and precision-recall curves for "How it works".
+  - [ ] Explain the baseline's hit rate next to the scores. The same ten famous movies on every page score 7.0%, about as much as item-based, because people mostly rate famous movies. Item-based gets there with 4,614 different movies.
   - [ ] Write the new Results and Conclusion from these numbers.
 
 ### Part 3: finish and release

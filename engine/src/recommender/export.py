@@ -44,6 +44,7 @@ if __name__ == "__main__":
     movies = load_movies(DATASET, how_many=5000)
     scores = {
         "similar": content.similarity(movies),
+        # SVD predicts ratings about as well, but item-based has a person's other favourites in its picks twice as often.
         "fans": item_based.similarity(load_ratings(DATASET, movies)),
     }
     export(movies, scores, SITE_DATA)
