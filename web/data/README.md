@@ -1,11 +1,12 @@
 # Movie data
 
-These files are written by `engine/`, so change them there: run `uv run python -m recommender.export` from that folder.
+These files are written by `engine/`, so change them there. From that folder, `uv run python -m recommender.export` writes the first two, and `uv run python -m recommender.evaluate` writes the scores.
 
 | File | What is in it |
 |---|---|
 | `movies.json` | The movies on the site, with the most-rated first |
 | `recommendations.json` | For each movie, the slugs of the movies to recommend, best first |
+| `scores.json` | How well each model did on ratings it never saw, the points of its two curves, and the blends that were tried for the hybrid |
 
 ## Sources
 

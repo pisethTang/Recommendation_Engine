@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from recommender import content, item_based
+from recommender import content, hybrid, item_based, svd
 from recommender.movies import load_movies
 from recommender.ratings import load_ratings
 
@@ -42,10 +42,13 @@ def write_json(path: Path, data: list | dict) -> None:
 
 if __name__ == "__main__":
     movies = load_movies(DATASET, how_many=5000)
+    ratings = load_ratings(DATASET, movies)
+    similar = content.similarity(movies)
     scores = {
-        "similar": content.similarity(movies),
+        "similar": similar,
         # SVD predicts ratings about as well, but item-based has a person's other favourites in its picks twice as often.
-        "fans": item_based.similarity(load_ratings(DATASET, movies)),
+        "fans": item_based.similarity(ratings),
+        "both": hybrid.similarity(similar, svd.similarity(ratings)),
     }
     export(movies, scores, SITE_DATA)
     print(f"Saved {len(movies):,} movies to {SITE_DATA}")

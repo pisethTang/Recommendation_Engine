@@ -22,15 +22,16 @@ for (const [genre, path] of Object.entries(WIDE_DRAWINGS)) {
 
 test("the tabs stay in place when they change", async ({ page }) => {
   await page.setViewportSize({ width: 1920, height: 945 });
-  // One tab has longer reasons under its cards than the other.
+  // Some tabs have longer reasons under their cards than others.
   await page.goto("/movie/spirited-away");
   const tabs = page.getByRole("tablist");
   const before = await tabs.boundingBox();
 
-  await page.getByRole("tab", { name: "Fans also liked" }).click();
-
-  await expect(page.getByRole("tabpanel", { name: "Fans also liked" })).toBeVisible();
-  expect(await tabs.boundingBox()).toEqual(before);
+  for (const name of ["Fans also liked", "Best of both"]) {
+    await page.getByRole("tab", { name }).click();
+    await expect(page.getByRole("tabpanel", { name })).toBeVisible();
+    expect(await tabs.boundingBox()).toEqual(before);
+  }
 });
 
 test("the recommendations and their reasons show without scrolling", async ({ page }) => {

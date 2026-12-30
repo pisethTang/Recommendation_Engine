@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 from scipy.sparse import csr_matrix
 
-from recommender.evaluate import Exam, favourite_pairs, split, top_picks
+from recommender.evaluate import SHARES, Exam, favourite_pairs, split, top_picks, try_blends
 
 ALIEN, ALIENS, HEAT = range(3)
 
@@ -59,17 +59,33 @@ def test_predicts_from_the_closest_movies():
 
     # Alien and Heat score 1 and the average pick scores 1/3, so Alien weighs 3. It got 2 stars more than
     # the first person's average: 3 * 2 / (3 + 1) = 1.5.
-    assert exam.predict(alien_is_like_heat) == pytest.approx([1.5, -1.5])
+    predicted = exam.predict(alien_is_like_heat)
+    assert predicted == pytest.approx([1.5, -1.5])
 
-    marks = exam.mark(alien_is_like_heat)
-    assert marks["RMSE"] == pytest.approx(0.5)
-    assert marks["ROC area"] == 1
-    assert marks["PR area"] == 1
+    marks = exam.mark(alien_is_like_heat, predicted)
+    assert marks["rmse"] == pytest.approx(0.5)
+    assert marks["rocArea"] == 1
+    assert marks["prArea"] == 1
 
 
 def test_without_a_model_everyone_gets_the_usual_rating():
-    marks = Exam(LEARNED, HIDDEN).baseline()
+    exam = Exam(LEARNED, HIDDEN)
+    marks = exam.mark(*exam.without_a_model())
 
     # Heat usually lands on people's averages, so both predictions are 3 stars, and both are off by 2.
-    assert marks["RMSE"] == pytest.approx(2)
-    assert marks["ROC area"] == 0.5
+    assert marks["rmse"] == pytest.approx(2)
+    assert marks["rocArea"] == 0.5
+
+
+def test_draws_both_curves_from_0_to_100_percent():
+    curves = Exam(LEARNED, HIDDEN).curves(np.array([1.5, -1.5]))
+
+    # The one liked movie scores highest, so it's found before any mistake, and every pick is right until then.
+    assert curves["roc"] == [1] * 51
+    assert curves["precisionRecall"] == [1] * 51
+
+
+def test_tries_every_blend():
+    same = np.eye(3, dtype=np.float32) + 0.5
+
+    assert [marks["contentShare"] for marks in try_blends(Exam(LEARNED, HIDDEN), same, same)] == SHARES

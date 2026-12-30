@@ -1,14 +1,21 @@
-"""Score each model on ratings that it never saw."""
+"""Score each model on ratings that it never saw, and save the scores where the site reads them."""
 
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 import pandas as pd
 from scipy.sparse import csr_matrix
-from sklearn.metrics import average_precision_score, roc_auc_score, root_mean_squared_error
+from sklearn.metrics import (
+    average_precision_score,
+    precision_recall_curve,
+    roc_auc_score,
+    roc_curve,
+    root_mean_squared_error,
+)
 
-from recommender import content, item_based, svd
-from recommender.export import DATASET
+from recommender import content, hybrid, item_based, svd
+from recommender.export import DATASET, SITE_DATA, write_json
+from recommender.hybrid import same_scale
 from recommender.movies import load_movies
 from recommender.ratings import above_average, averages, load_ratings
 
@@ -16,6 +23,7 @@ PEOPLE = 50_000
 PICKS = 10
 NEIGHBOURS = 100
 BATCH = 2_000
+SHARES = [tenth / 10 for tenth in range(11)]
 
 
 def split(ratings: csr_matrix, people: int = PEOPLE, seed: int = 0) -> tuple[csr_matrix, csr_matrix, csr_matrix]:
@@ -48,7 +56,7 @@ class Exam:
         distance = above_average(learned)
         ratings_per_movie = np.bincount(distance.indices, minlength=distance.shape[1])
         # How far above or below people's averages each movie usually lands.
-        self.usual = np.asarray(distance.sum(axis=0)).ravel() / np.maximum(ratings_per_movie, 1)
+        self.usual = (np.asarray(distance.sum(axis=0)).ravel() / np.maximum(ratings_per_movie, 1)).astype(np.float32)
         self.fans = np.bincount(distance.indices[distance.data > 0], minlength=distance.shape[1])
 
         self.known = distance[tested]
@@ -57,28 +65,37 @@ class Exam:
         self.liked = self.hidden.data > self.average
         self.pairs = favourite_pairs(only(self.known, self.known.data > 0), only(self.hidden, self.liked))
 
-    def mark(self, scores: np.ndarray) -> dict[str, float]:
-        """Return one model's marks."""
-        return self.marks(scores, self.predict(scores))
-
-    def baseline(self) -> dict[str, float]:
-        """Return the marks for no model at all: the most-liked movies on every page, and each movie's usual rating."""
+    def without_a_model(self) -> tuple[np.ndarray, np.ndarray]:
+        """Return the simplest answers: the most-liked movies on every page, and each movie's usual rating."""
         same_on_every_page = np.tile(self.fans.astype(np.float32), (len(self.fans), 1))
-        return self.marks(same_on_every_page, self.usual[self.hidden.indices])
+        return same_on_every_page, self.usual[self.hidden.indices]
 
-    def marks(self, scores: np.ndarray, predicted: np.ndarray) -> dict[str, float]:
+    def mark(self, scores: np.ndarray, predicted: np.ndarray) -> dict[str, float]:
+        """Return the marks for a model's scores, and for the ratings that `predict` makes from them."""
         picks = top_picks(scores)
         stars = np.clip(self.average + predicted, 0.5, 5)
         return {
             # Someone opens the page of a movie they liked. How often is a hidden favourite in its ten picks?
-            "hit rate": float(np.take_along_axis(self.pairs, picks, axis=1).sum()),
-            "movies picked": len(np.unique(picks)),
+            "hitRate": float(np.take_along_axis(self.pairs, picks, axis=1).sum()),
+            "moviesPicked": len(np.unique(picks)),
             # How many stars the predictions are off by. A big miss counts for more than two small ones.
-            "RMSE": root_mean_squared_error(self.hidden.data, stars),
+            "rmse": root_mean_squared_error(self.hidden.data, stars),
             # Take one movie that people liked and one that they didn't. How often does the liked one score higher?
-            "ROC area": roc_auc_score(self.liked, predicted),
+            "rocArea": roc_auc_score(self.liked, predicted),
             # Go down the list from the highest score. What share is liked, averaged over all the liked ones?
-            "PR area": average_precision_score(self.liked, predicted),
+            "prArea": average_precision_score(self.liked, predicted),
+        }
+
+    def curves(self, predicted: np.ndarray) -> dict[str, list[float]]:
+        """Return the heights of the ROC and precision-recall curves at 0%, 2%, 4% and so on, up to 100%."""
+        steps = np.linspace(0, 1, 51)
+        wrongly_picked, found, _ = roc_curve(self.liked, predicted)
+        precision, recall, _ = precision_recall_curve(self.liked, predicted)
+        # scikit-learn lists these from 100% down to 0%. Where the recall stays the same, keep the first point.
+        recall, first = np.unique(recall[::-1], return_index=True)
+        return {
+            "roc": np.interp(steps, wrongly_picked, found).round(4).tolist(),
+            "precisionRecall": np.interp(steps, recall, precision[::-1][first]).round(4).tolist(),
         }
 
     def predict(self, scores: np.ndarray) -> np.ndarray:
@@ -89,7 +106,7 @@ class Exam:
         """
         close = nearest(scores)
         surprise = self.known.copy()
-        surprise.data = surprise.data - self.usual[surprise.indices]
+        surprise.data -= self.usual[surprise.indices]
         rated = self.known.copy()
         rated.data = np.ones_like(rated.data)
         rows = np.repeat(np.arange(self.hidden.shape[0]), np.diff(self.hidden.indptr))
@@ -103,7 +120,7 @@ class Exam:
             # The extra 1 stands for one more close movie with no surprise, so that a single rating can't decide.
             return total / (weight + 1)
 
-        with ThreadPoolExecutor(max_workers=4) as pool:
+        with ThreadPoolExecutor(max_workers=8) as pool:
             changes = list(pool.map(batch, range(0, self.hidden.shape[0], BATCH)))
         return self.usual[self.hidden.indices] + np.concatenate(changes)
 
@@ -133,27 +150,49 @@ def top_picks(scores: np.ndarray, how_many: int = PICKS) -> np.ndarray:
 
 
 def nearest(scores: np.ndarray, how_many: int = NEIGHBOURS) -> csr_matrix:
-    """Keep the closest movies to each movie, one column for each. A score of 1 is as close as its usual pick.
-
-    The models' scores have different sizes, and this puts them on the same scale.
-    """
+    """Keep the closest movies to each movie, one column for each."""
+    scores = same_scale(scores)
     size = len(scores)
     picks = top_picks(scores, how_many)
     columns = np.repeat(np.arange(size), picks.shape[1])
     close = np.maximum(np.take_along_axis(scores, picks, axis=1), 0)
-    usual_pick = np.take_along_axis(scores, top_picks(scores), axis=1).mean()
-    return csr_matrix((close.ravel() / usual_pick, (picks.ravel(), columns)), shape=(size, size), dtype=np.float32)
+    return csr_matrix((close.ravel(), (picks.ravel(), columns)), shape=(size, size), dtype=np.float32)
+
+
+def try_blends(exam: Exam, content_scores: np.ndarray, svd_scores: np.ndarray) -> list[dict[str, float]]:
+    """Mark the hybrid with every share of content-based, from none of it to nothing else."""
+    marks = []
+    for share in SHARES:
+        blend = hybrid.similarity(content_scores, svd_scores, share)
+        marks.append({"contentShare": share} | exam.mark(blend, exam.predict(blend)))
+    return marks
 
 
 if __name__ == "__main__":
     movies = load_movies(DATASET, how_many=5000)
-    learned, choosing, _ = split(load_ratings(DATASET, movies))
-    exam = Exam(learned, choosing)
-    marks = {
-        "no model": exam.baseline(),
-        "content-based": exam.mark(content.similarity(movies)),
-        "item-based": exam.mark(item_based.similarity(learned)),
-        "SVD": exam.mark(svd.similarity(learned)),
+    learned, choosing, final = split(load_ratings(DATASET, movies))
+    models = {
+        "content": content.similarity(movies),
+        "item": item_based.similarity(learned),
+        "svd": svd.similarity(learned),
     }
-    print(f"{choosing.nnz:,} hidden ratings by {PEOPLE:,} people")
-    print(pd.DataFrame(marks).T.round(4).astype({"movies picked": int}))
+    models["hybrid"] = hybrid.similarity(models["content"], models["svd"])
+
+    blends = try_blends(Exam(learned, choosing), models["content"], models["svd"])
+    print("Blends, on the ratings to choose with:")
+    print(pd.DataFrame(blends).round(4).to_string(index=False))
+
+    exam = Exam(learned, final)
+    answers = {"none": exam.without_a_model()} | {name: (table, exam.predict(table)) for name, table in models.items()}
+    marks = {name: exam.mark(*answer) for name, answer in answers.items()}
+    print("\nFinal scores:")
+    print(pd.DataFrame(marks).T.round(4).to_string())
+
+    curves = {name: exam.curves(predicted) for name, (_, predicted) in answers.items()}
+    results = {
+        "people": PEOPLE,
+        "ratings": final.nnz,
+        "models": {name: marks[name] | curves[name] for name in answers},
+        "blends": blends,
+    }
+    write_json(SITE_DATA / "scores.json", results)

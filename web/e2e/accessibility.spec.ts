@@ -27,12 +27,13 @@ test("search, with matches and without", async ({ page }) => {
   await expectNoMistakes(page);
 });
 
-test("movie page, in both tabs", async ({ page }) => {
+test("movie page, in every tab", async ({ page }) => {
   await page.goto("/movie/spirited-away");
-  await expectNoMistakes(page);
-
-  await page.getByRole("tab", { name: "Fans also liked" }).click();
-  await expectNoMistakes(page);
+  for (const name of ["Similar movies", "Fans also liked", "Best of both"]) {
+    await page.getByRole("tab", { name }).click();
+    await expect(page.getByRole("tabpanel", { name })).toBeVisible();
+    await expectNoMistakes(page);
+  }
 });
 
 test("page not found", async ({ page }) => {
