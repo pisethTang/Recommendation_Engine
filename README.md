@@ -110,7 +110,7 @@ The first export takes about 15 minutes. It downloads MovieLens 32M, which takes
 |---|---|
 | [engine/](engine) | The models, their tests and the notebooks |
 | [web/](web) | The site |
-| [docs/](docs) | [The to-do list](docs/TODO.md), [requirements](docs/requirements.md), [decisions](docs/adr.md), [data files](docs/data-model.md) and [the report](docs/write-up/main.tex) |
+| [docs/](docs) | [The to-do list](docs/TODO.md), [requirements](docs/requirements.md), [decisions](docs/adr.md), [data files](docs/data-model.md), [how to release](docs/releasing.md) and [the report](docs/write-up/main.tex) |
 | [legacy/](legacy) | The 2023 group project |
 
 ## Licences

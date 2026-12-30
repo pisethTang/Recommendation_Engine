@@ -114,4 +114,4 @@ Each entry says what was chosen, why, and what it costs. The newest is at the bo
 **Cost:**
 - The browser downloads the code that draws covers, which is 1.5 KB on the first visit.
 - On a new branch, the rule only looks at the last commit. If that one only changes docs, the pull request gets no test link, even when an earlier commit changed the site. Merging still releases the site, because the rule then compares with the last release that worked.
-- Over the limit, Vercel deletes older copies early. It always keeps the last three releases, so those are the ones to go back to.
+- Over the limit, Vercel deletes older copies early. It always keeps the last three releases. The free plan only goes back one release in a click, so that is enough (see [releasing.md](releasing.md)).

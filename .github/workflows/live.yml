@@ -1,0 +1,60 @@
+name: Live site
+
+on:
+  push:
+    branches: [main]
+  # Adds a button on GitHub to run it at any time.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  statuses: read
+
+# After two quick merges, only the newest needs testing.
+concurrency:
+  group: live
+  cancel-in-progress: true
+
+jobs:
+  visit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # Vercel marks the commit when its version is live, or when it skipped the build.
+      - name: Wait for Vercel
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in $(seq 60); do
+            state=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/status" --jq '[.statuses[] | select(.context == "Vercel")][0].state')
+            echo "Vercel: $state"
+            case "$state" in
+              success) exit 0 ;;
+              failure | error) echo "::error::Vercel couldn't release this commit"; exit 1 ;;
+            esac
+            sleep 10
+          done
+          echo "::error::Vercel didn't finish within 10 minutes"
+          exit 1
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: web/package.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+        working-directory: web
+      - run: pnpm exec playwright install --with-deps chromium
+        working-directory: web
+      - run: pnpm test:live
+        working-directory: web
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: failed-tests
+          path: web/test-results
+          if-no-files-found: ignore
