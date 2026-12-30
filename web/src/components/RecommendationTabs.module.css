@@ -17,3 +17,56 @@
   font-size: 1.5rem;
   font-weight: 700;
 }
+
+/* The look of the library's Tabs on this site. */
+.tabs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tabs [role="tablist"] {
+  flex-wrap: nowrap;
+  gap: 28px;
+  padding: 0 var(--page-gutter);
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+}
+
+.tabs [role="tab"] {
+  flex-shrink: 0;
+  padding: 18px 0 14px;
+  border-bottom: 4px solid transparent;
+  border-radius: 0;
+  color: var(--text-quiet);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: inherit;
+}
+
+.tabs [role="tab"]:hover {
+  color: var(--text);
+}
+
+.tabs [role="tab"][aria-selected="true"] {
+  border-bottom-color: currentColor;
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* The panels share one cell, which is as tall as the tallest. The page doesn't jump when the tab changes. */
+.tabs [role="tabpanel"] {
+  grid-area: 2 / 1;
+  margin: 0;
+  padding-top: 20px;
+}
+
+.tabs [role="tabpanel"][hidden] {
+  display: block;
+  visibility: hidden;
+}
+
+/* Inside, because the edge of the screen or the scrolling area would cut off a ring outside. */
+.tabs [role="tab"]:focus-visible,
+.tabs [role="tabpanel"]:focus-visible {
+  outline-offset: -4px;
+}

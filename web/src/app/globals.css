@@ -11,6 +11,8 @@
   /* From @tenfoot-stream/ui */
   --button-background: var(--text);
   --button-radius: 6px;
+  --skip-link-background: var(--text);
+  --skip-link-text: var(--page);
   --focus-ring-color: #1d4ed8;
 
   color-scheme: light;

@@ -4,7 +4,7 @@ import Link from "next/link";
 import "@tenfoot-stream/ui/style.css";
 import "./globals.css";
 import { SearchBox } from "@/components/SearchBox";
-import { SkipLink } from "@/components/SkipLink";
+import { SkipLink } from "@/components/tenfoot";
 import { SITE_NAME } from "@/lib/site";
 import styles from "./layout.module.css";
 
@@ -19,7 +19,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-AU" className={archivo.variable}>
       <body className={styles.body}>
-        <SkipLink />
+        <SkipLink href="#main" />
         <header className={styles.header}>
           <Link className={styles.name} href="/">
             {SITE_NAME}
