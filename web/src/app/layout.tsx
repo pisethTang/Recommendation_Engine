@@ -5,12 +5,13 @@ import { SkipLink } from "@tenfoot-stream/ui";
 import "@tenfoot-stream/ui/style.css";
 import "./globals.css";
 import { SearchBox } from "@/components/SearchBox";
-import { SITE_NAME } from "@/lib/site";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import styles from "./layout.module.css";
 
 const archivo = Archivo({ subsets: ["latin", "latin-ext"], axes: ["wdth"], variable: "--font-archivo" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
   description: "Find a movie to watch next, and see why it was picked.",
 };
@@ -23,6 +24,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <header className={styles.header}>
           <Link className={styles.name} href="/">
             {SITE_NAME}
+          </Link>
+          <Link className={styles.link} href="/how-it-works">
+            How it works
           </Link>
           <div className={styles.search}>
             <SearchBox />

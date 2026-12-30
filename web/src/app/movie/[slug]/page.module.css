@@ -5,11 +5,19 @@
   /* Short, so that the recommendations show without scrolling. It grows to fill spare height in the window. */
   flex: 1 0 auto;
   min-height: 240px;
-  max-height: 520px;
   padding: 32px var(--page-gutter) 28px;
   overflow: hidden;
   background: var(--paper);
   color: var(--ink);
+  /* Browsers leave backgrounds out when they print, which would leave pale text on white paper. */
+  print-color-adjust: exact;
+}
+
+/* On a big screen it stops at 520px. That is in rem, so that enlarged text still fits. */
+@media (min-width: 860px) {
+  .hero {
+    max-height: 32.5rem;
+  }
 }
 
 .shape {
@@ -24,6 +32,8 @@
 
 .facts {
   position: relative;
+  /* Lets a long word break, where it would otherwise run off the screen. */
+  min-width: 0;
   max-width: 1000px;
 }
 
@@ -38,11 +48,11 @@
 }
 
 .title {
-  font-size: clamp(3rem, 8vw, 6rem);
+  font-size: clamp(min(3rem, 13vw), 8vw, 6rem);
 }
 
 .longTitle {
-  font-size: clamp(2.375rem, 5.5vw, 4rem);
+  font-size: clamp(min(2.375rem, 11vw), 5.5vw, 4rem);
 }
 
 .line {

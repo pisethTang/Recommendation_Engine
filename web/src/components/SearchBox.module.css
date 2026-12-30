@@ -47,6 +47,7 @@
 
 .message {
   padding: 14px;
+  overflow-wrap: anywhere;
 }
 
 .option {
@@ -67,6 +68,15 @@
 .option[aria-selected="true"] {
   background: var(--text);
   color: var(--page);
+}
+
+/* High-contrast mode replaces the colours above, so the chosen movie would look like the rest. */
+@media (forced-colors: active) {
+  .option[aria-selected="true"] {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
 }
 
 .colour {

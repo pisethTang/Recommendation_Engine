@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { CoverShape, coverColours } from "@/components/Cover";
 import { RecommendationTabs } from "@/components/RecommendationTabs";
 import { getMovie, movies } from "@/lib/catalogue";
+import { movieFacts } from "@/lib/json-ld";
 import styles from "./page.module.css";
 
 // Every page is built beforehand, so any other address is a 404.
@@ -18,7 +19,8 @@ export async function generateMetadata({ params }: PageProps<"/movie/[slug]">): 
 
   return {
     title: `Movies like ${movie.title} (${movie.year})`,
-    description: `What to watch after ${movie.title}, and why each movie was picked.`,
+    description: `What to watch after ${movie.title} (${movie.year}), and why each movie was picked.`,
+    alternates: { canonical: `/movie/${movie.slug}` },
   };
 }
 
@@ -28,6 +30,7 @@ export default async function MoviePage({ params }: PageProps<"/movie/[slug]">) 
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: movieFacts(movie) }} />
       <div className={styles.hero} style={coverColours(movie)}>
         <CoverShape movie={movie} className={styles.shape} />
         <div className={styles.facts}>

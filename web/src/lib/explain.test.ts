@@ -24,11 +24,12 @@ test("names at most two shared actors", () => {
   );
 });
 
-test("names a shared series, then a shared theme", () => {
+test("names a shared series, then the shared themes", () => {
   const sequel = { ...stranger, series: ["Heat"], themes: ["Los Angeles"] };
 
   expect(explain({ ...heat, series: ["Heat"] }, sequel, "similar")).toBe("Same series: Heat");
-  expect(explain(heat, sequel, "similar")).toBe("Both about Los Angeles");
+  expect(explain(heat, sequel, "similar")).toBe("Same theme: Los Angeles");
+  expect(explain(heat, { ...stranger, themes: heat.themes }, "similar")).toBe("Same themes: bank robbery and Los Angeles");
 });
 
 test("falls back to shared genres", () => {

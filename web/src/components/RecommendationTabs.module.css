@@ -15,8 +15,9 @@
 
 .tabs [role="tablist"] {
   flex-wrap: nowrap;
-  gap: 28px;
-  padding: 0 var(--page-gutter);
+  gap: 16px;
+  /* The names line up with the page, and the space around them leaves room for the focus ring. */
+  padding: 0 calc(var(--page-gutter) - 6px);
   overflow-x: auto;
   scroll-padding: 0 var(--page-gutter);
   border-bottom: 1px solid var(--line);
@@ -24,7 +25,7 @@
 
 .tabs [role="tab"] {
   flex-shrink: 0;
-  padding: 18px 0 14px;
+  padding: 18px 6px 14px;
   border-bottom: 4px solid transparent;
   border-radius: 0;
   color: var(--text-quiet);
@@ -43,10 +44,21 @@
   text-decoration: none;
 }
 
+/* High-contrast mode shows see-through borders too, so every tab would look selected. */
+@media (forced-colors: active) {
+  .tabs [role="tab"] {
+    border-bottom-color: Canvas;
+  }
+
+  .tabs [role="tab"][aria-selected="true"] {
+    border-bottom-color: Highlight;
+  }
+}
+
 /* Three tabs fit side by side on most phones. On smaller ones, the row scrolls. */
 @media (max-width: 480px) {
   .tabs [role="tablist"] {
-    gap: 16px;
+    gap: 4px;
   }
 
   .tabs [role="tab"] {
@@ -69,5 +81,5 @@
 /* Inside, because the edge of the screen or the scrolling area would cut off a ring outside. */
 .tabs [role="tab"]:focus-visible,
 .tabs [role="tabpanel"]:focus-visible {
-  outline-offset: -4px;
+  outline-offset: -3px;
 }

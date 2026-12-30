@@ -20,7 +20,7 @@ function sharedFact(movie: Movie, pick: Movie) {
   if (actors.length > 0) return `Also stars ${list.format(actors)}`;
 
   const themes = shared(movie.themes, pick.themes).slice(0, 2);
-  if (themes.length > 0) return `Both about ${list.format(themes)}`;
+  if (themes.length > 0) return `Same ${themes.length === 1 ? "theme" : "themes"}: ${list.format(themes)}`;
 
   const genres = shared(movie.genres, pick.genres);
   if (genres.length > 0) return `Same ${genres.length === 1 ? "genre" : "genres"}: ${list.format(genres)}`;

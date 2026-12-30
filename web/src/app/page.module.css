@@ -1,5 +1,5 @@
 .page {
-  padding: clamp(24px, 5vw, 56px) var(--page-gutter) 72px;
+  padding: clamp(24px, 5vw, 56px) var(--page-gutter) 0;
 }
 
 .heading {
@@ -18,11 +18,20 @@
   font-size: 1.125rem;
 }
 
-.grid {
+/* Rows run to the edges of the screen, so they sit outside the page's padding. */
+.rows {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
-  gap: 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  padding-bottom: 56px;
+}
+
+/* The look of the library's Rail on this site. */
+.row {
+  --rail-title-size: 1.5rem;
+}
+
+.row h2 {
+  font-stretch: 88%;
+  font-weight: 750;
 }
