@@ -4,10 +4,9 @@ const list = new Intl.ListFormat("en-AU");
 
 /** Says why a movie was picked, in a few words. */
 export function explain(movie: Movie, pick: Movie, kind: PickKind): string {
-  const fansReason = "Liked by the same people";
-  if (kind === "fans") return fansReason;
+  if (kind === "fans") return "Liked by the same people";
 
-  return sharedFact(movie, pick) ?? (kind === "both" ? fansReason : "Similar overall");
+  return sharedFact(movie, pick) ?? (kind === "both" ? "Appeals to the same taste" : "Similar overall");
 }
 
 function sharedFact(movie: Movie, pick: Movie) {

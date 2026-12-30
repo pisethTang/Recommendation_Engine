@@ -40,5 +40,5 @@ test("falls back to shared genres", () => {
 
 test("picks based on ratings don't claim a shared fact as the reason", () => {
   expect(explain(heat, heat, "fans")).toBe("Liked by the same people");
-  expect(explain(heat, stranger, "both")).toBe("Liked by the same people");
+  expect(explain(heat, stranger, "both")).toBe("Appeals to the same taste");
 });
