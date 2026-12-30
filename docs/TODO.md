@@ -42,10 +42,11 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
 
   > **Why both:** item-based is easy to explain, but needs people who rated both movies. SVD can link two movies that few people have both rated.
 
-  - [ ] Item-based, with pairs that few people rated marked down, so that three people can't create a strong match.
+  - [x] Item-based, with pairs that few people rated marked down, so that three people can't create a strong match. On MovieLens 32M (29 million ratings of the site's movies), the export takes about 80 seconds.
+  - [x] Count only what people rated above their own average. With every rating, 36% of the picks were movies that fans of the first one had rated below their average, because movies that the same people dislike match too. Now it's 14%.
   - [ ] SVD
-  - [ ] Test both on tiny tables whose answers are known.
-  - [ ] Run both on MovieLens 32M (32 million ratings), and write down how long each takes.
+  - [ ] Test SVD on a tiny table whose answers are known, as item-based is.
+  - [ ] Run SVD on MovieLens 32M too, and write down how long it takes.
 
 - [ ] **10. Hybrid, scores and the new conclusion** (added 28 Dec): blend content-based with SVD, then score all four models on ratings they never saw.
 

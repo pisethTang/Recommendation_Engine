@@ -3,21 +3,27 @@
 import json
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
-from recommender.content import best_matches, similarity
+from recommender import content, item_based
 from recommender.movies import load_movies
+from recommender.ratings import load_ratings
 
 SITE_DATA = Path(__file__).parents[3] / "web" / "data"
 SHOWN = ["slug", "title", "year", "genres", "directors", "cast", "series", "themes"]
 PICKS = 12
+DATASET = "ml-32m"
 
 
-def export(movies: pd.DataFrame, folder: Path) -> None:
-    """Write movies.json, most-rated first, and recommendations.json."""
+def export(movies: pd.DataFrame, scores: dict[str, np.ndarray], folder: Path) -> None:
+    """Write movies.json, most-rated first, and recommendations.json, with one list of picks for each model."""
     slugs = list(movies["slug"])
-    similar = best_matches(similarity(movies), PICKS)
-    picks = {slug: {"similar": [slugs[row] for row in rows]} for slug, rows in zip(slugs, similar, strict=True)}
+    matches = {kind: content.best_matches(table, PICKS) for kind, table in scores.items()}
+    picks = {
+        slug: {kind: [slugs[other] for other in rows[row]] for kind, rows in matches.items()}
+        for row, slug in enumerate(slugs)
+    }
 
     write_json(folder / "movies.json", movies[SHOWN].to_dict("records"))
     write_json(folder / "recommendations.json", picks)
@@ -35,6 +41,10 @@ def write_json(path: Path, data: list | dict) -> None:
 
 
 if __name__ == "__main__":
-    movies = load_movies("ml-32m", how_many=5000)
-    export(movies, SITE_DATA)
+    movies = load_movies(DATASET, how_many=5000)
+    scores = {
+        "similar": content.similarity(movies),
+        "fans": item_based.similarity(load_ratings(DATASET, movies)),
+    }
+    export(movies, scores, SITE_DATA)
     print(f"Saved {len(movies):,} movies to {SITE_DATA}")
