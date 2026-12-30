@@ -32,3 +32,15 @@ def above_average(ratings: csr_matrix) -> csr_matrix:
     result = ratings.copy()
     result.data -= np.repeat(averages, how_many).astype(np.float32)
     return result
+
+
+def liked(ratings: csr_matrix) -> csr_matrix:
+    """Keep only what each person rated above their own average.
+
+    With the low ratings left in, movies that the same people dislike match each other too, and more
+    than a third of the picks were movies that fans of the first one had rated below their average.
+    """
+    result = above_average(ratings)
+    result.data = np.maximum(result.data, 0)
+    result.eliminate_zeros()
+    return result
