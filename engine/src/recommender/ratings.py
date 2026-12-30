@@ -27,11 +27,15 @@ def rating_table(ratings: pd.DataFrame, movie_ids: pd.Series) -> csr_matrix:
 
 def above_average(ratings: csr_matrix) -> csr_matrix:
     """Subtract each person's average, so that 4 stars from a harsh rater says more than from a generous one."""
-    how_many = np.diff(ratings.indptr)
-    averages = np.asarray(ratings.sum(axis=1)).ravel() / np.maximum(how_many, 1)
     result = ratings.copy()
-    result.data -= np.repeat(averages, how_many).astype(np.float32)
+    result.data -= np.repeat(averages(ratings), np.diff(ratings.indptr))
     return result
+
+
+def averages(ratings: csr_matrix) -> np.ndarray:
+    """Return each person's average rating, or 0 for someone with no ratings."""
+    how_many = np.diff(ratings.indptr)
+    return (np.asarray(ratings.sum(axis=1)).ravel() / np.maximum(how_many, 1)).astype(np.float32)
 
 
 def liked(ratings: csr_matrix) -> csr_matrix:
