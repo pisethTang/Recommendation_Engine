@@ -38,16 +38,6 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
 
 ### Part 2: the other models
 
-- [ ] **9. Item-based and SVD recommendations** (added 28 Dec): "Fans also liked", found from ratings alone. Item-based compares two movies by the people who rated both. SVD squeezes all the ratings into about 50 hidden patterns and compares movies by those.
-
-  > **Why both:** item-based is easy to explain, but needs people who rated both movies. SVD can link two movies that few people have both rated.
-
-  - [x] Item-based, with pairs that few people rated marked down, so that three people can't create a strong match. On MovieLens 32M (29 million ratings of the site's movies), the export takes about 80 seconds.
-  - [x] Count only what people rated above their own average. With every rating, 36% of the picks were movies that fans of the first one had rated below their average, because movies that the same people dislike match too. Now it's 14%.
-  - [ ] SVD
-  - [ ] Test SVD on a tiny table whose answers are known, as item-based is.
-  - [ ] Run SVD on MovieLens 32M too, and write down how long it takes.
-
 - [ ] **10. Hybrid, scores and the new conclusion** (added 28 Dec): blend content-based with SVD, then score all four models on ratings they never saw.
 
   > **Why:** the write-up asks which technique performs best. This answers it with measured numbers.
@@ -55,6 +45,7 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
   > **Watch out for:** the ratings that choose the blend can't also score it, or the hybrid is marked on answers it has already seen.
 
   - [ ] Check whether content-based picks movies with few known facts too often. "A Grand Day Out" is in the picks of 167 movies, because each genre it shares is a big part of its score.
+  - [ ] Give "Fans also liked" to item-based or SVD, whichever scores better. Watch how many picks are movies that fans rated below their own average: 14% for item-based and about 30% for SVD.
   - [ ] Build the hybrid, and try every blend from 0.0 to 1.0 in steps of 0.1.
   - [ ] Measure how far off the predicted ratings are (RMSE), how well each model separates liked movies from the rest (ROC and precision-recall curves), and how often a hidden favourite is in its top 10.
   - [ ] Compare the models with a simple baseline: average ratings and the most popular movies.
@@ -121,6 +112,16 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
   > **Why:** the 2023 ratings were generated in Excel, so those charts don't show what people think. MovieLens has real ratings.
 
 ## Done
+
+- [x] **9. Item-based and SVD recommendations** (added 28 Dec): "Fans also liked", found from ratings alone. Item-based compares two movies by the people who rated both. SVD squeezes all the ratings into about 50 hidden patterns and compares movies by those.
+
+  > **Why both:** item-based is easy to explain, but needs people who rated both movies. SVD can link two movies that few people have both rated.
+
+  - [x] Item-based, with pairs that few people rated marked down, so that three people can't create a strong match. On MovieLens 32M (29 million ratings of the site's movies), the export takes about 80 seconds.
+  - [x] Count only what people rated above their own average. With every rating, 36% of the picks were movies that fans of the first one had rated below their average, because movies that the same people dislike match too. Now it's 14%.
+  - [x] SVD, with 50 patterns. It takes 11 seconds on the same ratings, and item-based takes 55.
+  - [x] Test both on tiny tables whose answers are known.
+  - [x] Compare their picks in `02-compare-fans-models.ipynb`. They agree on 4.8 of 12 on average, and SVD picks less popular movies. The site uses item-based until entry 10 scores both.
 
 - [x] **5. Content-based recommendations** (added 28 Dec): "Similar movies", found by comparing director, cast, genre and theme. Rare features count for more than common ones.
 

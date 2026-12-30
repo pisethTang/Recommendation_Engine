@@ -4,7 +4,7 @@ import numpy as np
 from scipy.sparse import csr_matrix
 from sklearn.metrics.pairwise import cosine_similarity
 
-from recommender.ratings import above_average
+from recommender.ratings import liked
 
 # A pair that this many people rated keeps half of its score. With ten times as many, it keeps 91%.
 DOUBT = 50
@@ -15,18 +15,6 @@ def similarity(ratings: csr_matrix, doubt: int = DOUBT) -> np.ndarray:
     fans = cosine_similarity(liked(ratings).T, dense_output=False).toarray()
     people = rated_both(ratings)
     return fans * (people / (people + doubt))
-
-
-def liked(ratings: csr_matrix) -> csr_matrix:
-    """Keep only what each person rated above their own average.
-
-    With the low ratings left in, movies that the same people dislike match each other too, and more
-    than a third of the picks were movies that fans of the first one had rated below their average.
-    """
-    result = above_average(ratings)
-    result.data = np.maximum(result.data, 0)
-    result.eliminate_zeros()
-    return result
 
 
 def rated_both(ratings: csr_matrix) -> np.ndarray:
