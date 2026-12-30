@@ -12,18 +12,6 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
 
 ### Part 1: a public site
 
-- [ ] **4. Put a bare site online, with checks on every PR** (added 28 Dec): a plain movie page with about 20 sample movies, on a public link. The checks are unit tests, Playwright (a robot browser), axe (a tool that finds accessibility mistakes) and Lighthouse (a tool that scores page quality).
-
-  > **Why now, with nothing to show yet:** if something in the setup doesn't work, there is one page to fix. Every PR after this gets its own test link, and mistakes are caught before the merge.
-
-  - [x] Create `web/` with Next.js and TypeScript.
-  - [x] Add the sample movies to `web/data/`, and check them with Zod (a library that checks that data has the right shape). The pages can then be built before the models are ready.
-  - [x] Show a movie page (entry 7 was built at the same time).
-  - [x] Add `checks.yml`, which runs lint, typecheck, unit tests and the build on every PR.
-  - [ ] Add Playwright, axe and Lighthouse to it.
-  - [x] Block merging until it passes.
-  - [x] Connect Vercel, which hosts the site, to the `web/` folder.
-
 - [ ] **6. Card, SkipLink, Tabs and Rail in tenfoot-stream** (added 28 Dec): move them from `web/src/components/` to the shared library (entry 7 in [its list](https://github.com/pisethTang/tenfoot-stream/blob/main/docs/TODO.md)), then install them here. SkipLink is a link that jumps past the menu. Rail is a row that scrolls sideways with the arrow keys.
 
   > **Why there:** a component that two projects use only has to be built, tested and fixed once. Building them here first shows which options they need.
@@ -112,6 +100,19 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
   > **Why:** the 2023 ratings were generated in Excel, so those charts don't show what people think. MovieLens has real ratings.
 
 ## Done
+
+- [x] **4. Put a bare site online, with checks on every PR** (added 28 Dec): a plain movie page with about 20 sample movies, on a public link. The checks are unit tests, Playwright (a robot browser), axe (a tool that finds accessibility mistakes) and Lighthouse (a tool that scores page quality).
+
+  > **Why now, with nothing to show yet:** if something in the setup doesn't work, there is one page to fix. Every PR after this gets its own test link, and mistakes are caught before the merge.
+
+  - [x] Create `web/` with Next.js and TypeScript.
+  - [x] Add the sample movies to `web/data/`, and check them with Zod (a library that checks that data has the right shape). The pages can then be built before the models are ready.
+  - [x] Show a movie page (entry 7 was built at the same time).
+  - [x] Add `checks.yml`, which runs lint, typecheck, unit tests and the build on every PR.
+  - [x] Add Playwright, axe and Lighthouse to it. The robot browser makes a whole visit in Chrome, Firefox, Safari's engine and at phone size, once with the mouse and once with only the keyboard.
+  - [x] Test two bugs that a person had to spot: drawings cut off on wide screens, and tabs that moved when they changed.
+  - [x] Block merging until it passes.
+  - [x] Connect Vercel, which hosts the site, to the `web/` folder.
 
 - [x] **9. Item-based and SVD recommendations** (added 28 Dec): "Fans also liked", found from ratings alone. Item-based compares two movies by the people who rated both. SVD squeezes all the ratings into about 50 hidden patterns and compares movies by those.
 
