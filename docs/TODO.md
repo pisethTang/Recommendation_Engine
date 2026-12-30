@@ -36,7 +36,8 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
   > **Why:** without monitoring, the first person to find a broken page is a visitor, and most visitors leave without saying so.
 
   - [x] Stay within Vercel's free storage, so that new releases aren't blocked. A release went from 814 MB to 436 MB, and changes outside `web/` no longer make one. Decision 13 in `adr.md` has the details.
-  - [ ] Set up Sentry, which reports errors and real page speed, and check that a test error shows up.
+  - [ ] Set up Sentry, which reports errors and real page speed, and check that a test error shows up. The account and the code are ready. What's left is the test error.
+  - [x] Show a page that says what happened when something breaks, with a way to try again.
   - [x] Run a short Playwright test against the live site after each release.
   - [x] Write down how to go back to the previous version: [releasing.md](releasing.md).
   - [ ] Go back once for practice.

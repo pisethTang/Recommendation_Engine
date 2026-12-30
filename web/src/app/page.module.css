@@ -18,6 +18,17 @@
   font-size: 1.125rem;
 }
 
+/* A button in a sentence, so it looks like the link next to it. */
+.retry {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: LinkText;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 /* Rows run to the edges of the screen, so they sit outside the page's padding. */
 .rows {
   display: grid;

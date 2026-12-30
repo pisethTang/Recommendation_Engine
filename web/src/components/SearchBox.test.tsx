@@ -86,11 +86,14 @@ test("says when nothing matches", async () => {
   expect(await screen.findByText('No movies match "zzzz".')).toBeTruthy();
 });
 
-test("says when search fails", async () => {
+test("says when search fails, and tells the monitoring", async () => {
+  const report = vi.fn();
+  vi.stubGlobal("reportError", report);
   fetchMock.mockImplementation(async () => new Response("", { status: 500 }));
   await userEvent.type(input(), "godf");
 
   expect(await screen.findByText(/isn't working right now/)).toBeTruthy();
+  expect(report.mock.calls).toEqual([[new Error("Search answered 500")]]);
 });
 
 test("ignores a slow answer to an older search", async () => {

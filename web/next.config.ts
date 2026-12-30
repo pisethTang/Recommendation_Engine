@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV === "development";
+const sentryDsn = process.env.NEXT_PUBLIC_SENTRY_DSN;
 
 /**
  * The CSP (Content Security Policy) is a list of what a page may load. Everything comes from this site.
@@ -12,6 +13,8 @@ const contentSecurityPolicy = [
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
+  // Errors and page speed go to Sentry, the one other address a page may talk to.
+  ...(sentryDsn ? [`connect-src 'self' ${new URL(sentryDsn).origin}`] : []),
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -21,6 +24,9 @@ const contentSecurityPolicy = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Lets Sentry turn an error in the built code back into the line we wrote. The code is public on GitHub anyway.
+  productionBrowserSourceMaps: true,
+  env: { NEXT_PUBLIC_RELEASE: process.env.VERCEL_GIT_COMMIT_SHA ?? "" },
   headers: async () => [
     {
       source: "/(.*)",
