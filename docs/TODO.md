@@ -10,19 +10,6 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
 
 ## Open
 
-### Part 1: a public site
-
-- [ ] **6. Card, SkipLink, Tabs and Rail in tenfoot-stream** (added 28 Dec): move them from `web/src/components/` to the shared library (entry 7 in [its list](https://github.com/pisethTang/tenfoot-stream/blob/main/docs/TODO.md)), then install them here. SkipLink is a link that jumps past the menu. Rail is a row that scrolls sideways with the arrow keys.
-
-  > **Why there:** a component that two projects use only has to be built, tested and fixed once. Building them here first shows which options they need.
-  >
-  > **Watch out for:** Card has to accept a Next.js link and image from outside, so that the library doesn't depend on Next.js.
-
-  - [x] SkipLink and Tabs: install version 0.3.0 and use the library's versions.
-  - [ ] Card: the library's version needs a picture file. Ours are drawn in code, so it needs an option for that, and one to hide the title.
-  - [ ] Rail: the library's version needs buttons for people with a mouse, and an option to hide the title.
-  - [ ] Install the version that has those options, and use its Card and Rail.
-
 ### Part 2: the other models
 
 - [ ] **10. Hybrid, scores and the new conclusion** (added 28 Dec): blend content-based with SVD, then score all four models on ratings they never saw.
@@ -100,6 +87,17 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
   > **Why:** the 2023 ratings were generated in Excel, so those charts don't show what people think. MovieLens has real ratings.
 
 ## Done
+
+- [x] **6. Card, SkipLink, Tabs and Rail in tenfoot-stream** (added 28 Dec): move them from `web/src/components/` to the shared library (entry 7 in [its list](https://github.com/pisethTang/tenfoot-stream/blob/main/docs/TODO.md)), then install them here. SkipLink is a link that jumps past the menu. Rail is a row that scrolls sideways with the arrow keys.
+
+  > **Why there:** a component that two projects use only has to be built, tested and fixed once. Building them here first shows which options they need.
+  >
+  > **Watch out for:** Card has to accept a Next.js link and image from outside, so that the library doesn't depend on Next.js.
+
+  - [x] SkipLink and Tabs: install version 0.3.0 and use the library's versions.
+  - [x] Card: the library's version needed a picture file. Ours are drawn in code, so it got an option for that, and one to hide the title.
+  - [x] Rail: the library's version got buttons for people with a mouse, and an option to hide the title.
+  - [x] Install version 0.4.0, which has those options, and use its Card and Rail.
 
 - [x] **4. Put a bare site online, with checks on every PR** (added 28 Dec): a plain movie page with about 20 sample movies, on a public link. The checks are unit tests, Playwright (a robot browser), axe (a tool that finds accessibility mistakes) and Lighthouse (a tool that scores page quality).
 

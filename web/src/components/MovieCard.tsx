@@ -1,6 +1,6 @@
-import Link from "next/link";
 import type { Movie } from "@/lib/catalogue";
 import { Cover } from "./Cover";
+import { LinkCard } from "./LinkCard";
 import styles from "./MovieCard.module.css";
 
 type MovieCardProps = {
@@ -11,11 +11,12 @@ type MovieCardProps = {
 
 export function MovieCard({ movie, reason }: MovieCardProps) {
   return (
-    <>
-      <Link className={styles.link} href={`/movie/${movie.slug}`}>
-        <Cover movie={movie} />
-      </Link>
-      {reason && <p className={styles.reason}>{reason}</p>}
-    </>
+    <LinkCard
+      className={styles.card}
+      href={`/movie/${movie.slug}`}
+      title={`${movie.title} ${movie.year}`}
+      cover={<Cover movie={movie} />}
+      detail={reason}
+    />
   );
 }

@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@tenfoot-stream/ui':
-        specifier: ^0.3.0
-        version: 0.3.0(react@19.3.1)
+        specifier: ^0.4.0
+        version: 0.4.0(react@19.3.1)
       next:
         specifier: 16.5.3
         version: 16.5.3(@babel/core@7.29.21)(@playwright/test@1.66.1)(@types/node@22.20.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -697,8 +697,8 @@ packages:
   '@swc/helpers@0.5.24':
     resolution: {integrity: sha512-6tcXo4kA8HgGO7AVmawB57RYi/piBPYVHVcO6dXjX+SZw8GoHmi262sp4v2Ha2kNP9Cx84qei27yT+fjS1lxgg==}
 
-  '@tenfoot-stream/ui@0.3.0':
-    resolution: {integrity: sha512-bdJ59MnrTqtO4XsUgNtDlTZEXaa4MDfhVAyAOjRgMSIrRVoVcrNcZ+qrVgarrGxd30HWMvo5suMfD8Rat31/Jw==}
+  '@tenfoot-stream/ui@0.4.0':
+    resolution: {integrity: sha512-wvSKJgBhDQVfR6PSbuyi03gkZDkYtd4xHgitv4Zuf0vwBbKyjEC0v5oKkNnzJAcVYZCdOu5pE7kYf/bjUF8dXA==}
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
 
@@ -3128,7 +3128,7 @@ snapshots:
 
   '@swc/helpers@0.5.24': {}
 
-  '@tenfoot-stream/ui@0.3.0(react@19.3.1)':
+  '@tenfoot-stream/ui@0.4.0(react@19.3.1)':
     dependencies:
       react: 19.3.1
 

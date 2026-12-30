@@ -9,8 +9,12 @@
   --page-gutter: clamp(20px, 5vw, 72px);
 
   /* From @tenfoot-stream/ui */
-  --button-background: var(--text);
-  --button-radius: 6px;
+  --card-detail-size: 0.875rem;
+  --card-picture-shape: 2 / 3;
+  --card-radius: 6px;
+  --rail-item-width: clamp(148px, 40vw, 188px);
+  --rail-start-space: var(--page-gutter);
+  --rail-end-space: var(--page-gutter);
   --skip-link-background: var(--text);
   --skip-link-text: var(--page);
   --focus-ring-color: #1d4ed8;

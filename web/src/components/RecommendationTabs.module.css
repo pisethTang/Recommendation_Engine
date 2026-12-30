@@ -2,20 +2,9 @@
   padding-bottom: 8px;
 }
 
-.intro {
-  margin: 0;
+/* The sentence next to the buttons. */
+.rail p {
   color: var(--text-quiet);
-}
-
-.single {
-  padding-top: 24px;
-}
-
-.heading {
-  margin: 0 0 4px;
-  padding: 0 var(--page-gutter);
-  font-size: 1.5rem;
-  font-weight: 700;
 }
 
 /* The look of the library's Tabs on this site. */
