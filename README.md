@@ -29,7 +29,7 @@ The project was finished, but it felt incomplete to me because I wasn't there to
 
 In 2023 I wrote most of the notebook. Teammates built the text processing and the nearest-neighbours model. All of it is in [legacy/](legacy).
 
-In the rebuild I used AI tools for brainstorming, generating code and writing the test suites. [AGENTS.md](AGENTS.md) has the rules they follow in this repo.
+In the rebuild I used AI tools for brainstorming, some code generation and writing the test suites. [AGENTS.md](AGENTS.md) has the rules they follow in this repo.
 
 ## How it works
 
