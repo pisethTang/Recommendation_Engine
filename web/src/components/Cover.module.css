@@ -25,6 +25,19 @@
   position: relative;
 }
 
+.poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A closed tab keeps its space, so its cards would count as in view. This keeps their posters waiting until it opens. */
+[hidden] .waiting {
+  display: none;
+}
+
 /* cqi is 1% of the card's width inside its padding, so titles fit cards of any size. */
 .title {
   font-size: min(var(--size), calc(175cqi / var(--longest-word)));

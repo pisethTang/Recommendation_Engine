@@ -55,3 +55,14 @@ test("rejects a movie that recommends itself", () => {
 
   expect(() => parseCatalogue([alien], data)).toThrow("recommends itself");
 });
+
+test("gives the poster of a movie that has one", () => {
+  const { getPoster } = parseCatalogue([alien, heat], {}, { heat: "/umSVjVdbVwtx5ryCA2QXL44Durm.jpg" });
+
+  expect(getPoster("heat")).toBe("/umSVjVdbVwtx5ryCA2QXL44Durm.jpg");
+  expect(getPoster("alien")).toBeUndefined();
+});
+
+test("stops at a poster address that leads somewhere else", () => {
+  expect(() => parseCatalogue([heat], {}, { heat: "https://example.com/heat.jpg" })).toThrow();
+});

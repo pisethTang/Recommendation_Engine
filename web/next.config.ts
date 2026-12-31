@@ -4,7 +4,7 @@ const isDev = process.env.NODE_ENV === "development";
 const sentryDsn = process.env.NEXT_PUBLIC_SENTRY_DSN;
 
 /**
- * The CSP (Content Security Policy) is a list of what a page may load. Everything comes from this site.
+ * The CSP (Content Security Policy) is a list of what a page may load. Everything but the posters comes from this site.
  * Next.js puts small scripts and styles inside its pages, so 'unsafe-inline' has to allow those: docs/adr.md says why.
  */
 const contentSecurityPolicy = [
@@ -12,7 +12,8 @@ const contentSecurityPolicy = [
   // React needs eval for its error messages in development.
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data:",
+  // Posters come straight from TMDB.
+  "img-src 'self' data: https://image.tmdb.org",
   // Errors and page speed go to Sentry, the one other address a page may talk to.
   ...(sentryDsn ? [`connect-src 'self' ${new URL(sentryDsn).origin}`] : []),
   "object-src 'none'",

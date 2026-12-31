@@ -8,7 +8,8 @@ import { SearchBox } from "@/components/SearchBox";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import styles from "./layout.module.css";
 
-const archivo = Archivo({ subsets: ["latin", "latin-ext"], axes: ["wdth"], variable: "--font-archivo" });
+// These letters load early. Rarer ones, such as the ő in a director's name, only load on pages that have them.
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -37,7 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <footer className={styles.footer}>
           Movie data from <a href="https://grouplens.org/datasets/movielens/">MovieLens</a> and{" "}
-          <a href="https://www.wikidata.org/">Wikidata</a>
+          <a href="https://www.wikidata.org/">Wikidata</a>, posters from <a href="https://www.themoviedb.org/">TMDB</a>
         </footer>
       </body>
     </html>

@@ -10,6 +10,8 @@ for (const path of PAGES) {
     page.on("console", (message) => {
       if (message.type() === "error") problems.push(message.text());
     });
+    // Stands in for TMDB, so a slow day there can't fail this. The CSP still has to allow the address.
+    await page.route("https://image.tmdb.org/**", (route) => route.fulfill({ contentType: "image/svg+xml", body: "<svg xmlns='http://www.w3.org/2000/svg'/>" }));
 
     await page.goto(path);
     await page.getByRole("combobox", { name: "Search movies" }).fill("star");
@@ -31,6 +33,41 @@ test("every answer has the security headers", async ({ request }) => {
     expect(headers["referrer-policy"], path).toBe("strict-origin-when-cross-origin");
     expect(headers["x-powered-by"], path).toBeUndefined();
   }
+});
+
+test("a poster that doesn't load leaves the drawn cover", async ({ page }) => {
+  await page.route("https://image.tmdb.org/**", (route) => route.abort());
+  await page.goto("/movie/the-godfather");
+
+  const poster = page.locator("img[src*='tmdb.org']").first();
+  test.skip((await poster.count()) === 0, "posters.json is empty, so posters are switched off");
+  await expect(poster).toBeHidden();
+  await expect(page.getByRole("link", { name: /^The Godfather Part II 1974/ }).first()).toBeVisible();
+});
+
+test("posters wait until their card is about to come into view", async ({ page }) => {
+  const asked = new Set<string>();
+  await page.route("https://image.tmdb.org/**", (route) => {
+    asked.add(route.request().url());
+    return route.fulfill({ contentType: "image/svg+xml", body: "<svg xmlns='http://www.w3.org/2000/svg'/>" });
+  });
+  await page.goto("/movie/the-godfather");
+  test.skip((await page.locator("img[src*='tmdb.org']").count()) === 0, "posters.json is empty, so posters are switched off");
+  const open = page.getByRole("tabpanel");
+
+  // The last card of the row is off the screen, and the other two tabs are closed.
+  await expect(open.locator("img").nth(3)).toBeAttached();
+  await expect(open.getByRole("link").last().locator("img")).toHaveCount(0);
+  await expect(page.locator("[role=tabpanel][hidden] img")).toHaveCount(0);
+  const atFirst = asked.size;
+  expect(atFirst).toBeLessThan(12);
+
+  await open.getByRole("link").last().scrollIntoViewIfNeeded();
+  await expect(open.getByRole("link").last().locator("img")).toBeAttached();
+
+  await page.getByRole("tab", { name: "Fans also liked" }).click();
+  await expect(open.locator("img").first()).toBeAttached();
+  await expect.poll(() => asked.size).toBeGreaterThan(atFirst);
 });
 
 test("a script from another site doesn't run", async ({ page }) => {
