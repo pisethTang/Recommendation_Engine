@@ -27,7 +27,7 @@ The project was finished, but it felt incomplete to me because I wasn't there to
 | Tested by | A survey of users | 721,039 real ratings that the models never saw |
 | Site | Streamlit | Next.js and TypeScript |
 
-In 2023 I wrote most of the notebook. Teammates built the text processing and the nearest-neighbours model. All of it is in [legacy/](legacy).
+In 2023 I wrote most of the notebook. Teammates built the text processing and the nearest-neighbours model.
 
 In the rebuild I used AI tools for brainstorming, some code generation and writing the test suites. [AGENTS.md](AGENTS.md) has the rules they follow in this repo.
 
@@ -112,13 +112,11 @@ The first export takes about 15 minutes. It downloads MovieLens 32M, which takes
 | [engine/](engine) | The models, their tests and the notebooks |
 | [web/](web) | The site |
 | [docs/](docs) | [The to-do list](docs/TODO.md), [requirements](docs/requirements.md), [decisions](docs/adr.md), [data files](docs/data-model.md), [how to release](docs/releasing.md) and [the report](docs/write-up/main.tex) |
-| [legacy/](legacy) | The 2023 group project |
 
 ## Licences
 
 - **The new code and docs** (`engine/`, `docs/`, and `web/` except `web/data/`) are under the [MIT licence](LICENSE).
 - **The data in `web/data/`** keeps the MovieLens conditions, which include no commercial use. [Its README](web/data/README.md) has the details and the credits.
-- **`legacy/`** is group work from 2023, and the MIT licence doesn't cover it.
 
 The ratings come from [MovieLens](https://grouplens.org/datasets/movielens/32m/):
 

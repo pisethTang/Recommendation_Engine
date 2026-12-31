@@ -31,19 +31,6 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
     - Printed pages lost the colours behind pale text.
   - [ ] Try the site with a screen reader and on a real phone.
 
-- [ ] **13. Release 1.0.0 and monitor it** (added 28 Dec): get told when the live site breaks, and be able to undo a release.
-
-  > **Why:** without monitoring, the first person to find a broken page is a visitor, and most visitors leave without saying so.
-
-  - [x] Stay within Vercel's free storage, so that new releases aren't blocked. A release went from 814 MB to 436 MB, and changes outside `web/` no longer make one. Decision 13 in `adr.md` has the details.
-  - [x] Set up Sentry, which reports errors and real page speed. A search that was broken on purpose led to an email within a few minutes, with the right line of `SearchBox.tsx`.
-  - [x] Show a page that says what happened when something breaks, with a way to try again.
-  - [x] Tell visitors what the site collects about them, on the How it works page.
-  - [x] Run a short Playwright test against the live site after each release.
-  - [x] Write down how to go back to the previous version: [releasing.md](releasing.md).
-  - [ ] Go back once for practice.
-  - [ ] Tag 1.0.0, with release notes.
-
 ### Part 4: nice to have
 
 - [ ] **15. Posters** (added 28 Dec): show TMDB posters on the cards, only if TMDB agrees.
@@ -61,11 +48,25 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
 
   > **Why:** it tests the shared components from across the room, where text and focus have to be much larger.
 
-- [ ] **18. Remake the 2023 charts** (added 28 Dec): the ratings and genre charts from the [2023 write-up](../legacy/write-up/main.tex), drawn from MovieLens.
+- [ ] **18. Remake the 2023 charts** (added 28 Dec): the ratings and genre charts from the 2023 write-up, drawn from MovieLens.
 
   > **Why:** the 2023 ratings were generated in Excel, so those charts don't show what people think. MovieLens has real ratings.
 
 ## Done
+
+- [x] **13. Release 1.0.0 and monitor it** (added 28 Dec): get told when the live site breaks, and be able to undo a release.
+
+  > **Why:** without monitoring, the first person to find a broken page is a visitor, and most visitors leave without saying so.
+
+  - [x] Stay within Vercel's free storage, so that new releases aren't blocked. A release went from 814 MB to 436 MB, and changes outside `web/` no longer make one. Decision 13 in `adr.md` has the details.
+  - [x] Set up Sentry, which reports errors and real page speed. A search that was broken on purpose led to an email within a few minutes, with the right line of `SearchBox.tsx`.
+  - [x] Show a page that says what happened when something breaks, with a way to try again.
+  - [x] Tell visitors what the site collects about them, on the How it works page.
+  - [x] Run a short Playwright test against the live site after each release.
+  - [x] Write down how to go back to the previous version: [releasing.md](releasing.md).
+  - [x] Go back once for practice.
+  - [x] Remove the 2023 project, so that this repo only holds the new version.
+  - [x] Tag 1.0.0, with release notes.
 
 - [x] **14. README and the remaining docs** (added 28 Dec): write each choice down on the day it is made, and finish the rest here.
 
@@ -75,7 +76,7 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
   - [x] `adr.md`: each choice, its reason and its cost.
   - [x] `data-model.md`: what is in each JSON file.
   - [x] `AGENTS.md`: commands and rules for AI coding tools.
-  - [x] Licenses: MIT for the code. The recommendation data keeps the MovieLens conditions, and `legacy/` is group work that the license doesn't cover.
+  - [x] Licenses: MIT for the code. The recommendation data keeps the MovieLens conditions.
 
 - [x] **11. Home and "How it works" pages** (added 28 Dec): search and a few rows of movies on the home page. The other page explains the four models in plain words and shows their scores.
 
@@ -144,7 +145,7 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
   - [x] Score how alike each pair of movies is, with tests on a tiny table whose answers are known.
   - [x] Save the best matches to `web/data/`.
 
-- [x] **3. Finish the docs and protect `main`** (added 28 Dec): bring the [2023 write-up](../legacy/write-up/main.tex) in line with what is in this repo, write down what the site has to do, and only let changes into `main` through a PR.
+- [x] **3. Finish the docs and protect `main`** (added 28 Dec): bring the 2023 write-up in line with what is in this repo, write down what the site has to do, and only let changes into `main` through a PR.
 
   > **Why:** the docs are the first thing a visitor reads, so they should only describe work that exists. The rules on `main` matter once the site is live, because every merge there also updates it.
 
@@ -178,6 +179,6 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
   >
   > **Why a script and a notebook:** the notebook is for trying ideas. Anything the site depends on goes in `engine/src/recommender/`, where it can be tested and run again.
 
-- [x] **1. Make room for the new version** (added 28 Dec): move the 2023 project into [legacy](../legacy), move the Python settings into `engine/`, and remove Streamlit, which ran the old app's page.
+- [x] **1. Make room for the new version** (added 28 Dec): move the 2023 project into its own folder, move the Python settings into `engine/`, and remove Streamlit, which ran the old app's page.
 
   > **Why:** a visitor can see at a glance what is new and what is from 2023.

@@ -14,7 +14,6 @@ A movie recommender. The Python code in `engine/` works out recommendations on a
 | `web/e2e/` | Tests in real browsers |
 | `web/data/` | Written by `engine/` |
 | `docs/` | `TODO.md` (the plan and what's done), `requirements.md` (targets), `adr.md` (decisions), `data-model.md` (the JSON files), `releasing.md` (releases, and how to undo one) |
-| `legacy/` | The 2023 project, kept as it was |
 
 Before changing anything in `web/`, read [web/AGENTS.md](web/AGENTS.md) too. Next.js writes that file, so don't edit it.
 
@@ -49,7 +48,6 @@ The first export downloads data that takes up about 900 MB, and takes about 15 m
 ## Rules
 
 - **Never edit the JSON in `web/data/` by hand.** Change the Python code and export again. If a field changes, update `web/src/lib/catalogue.ts` or `web/src/lib/scores.ts`, and `docs/data-model.md`.
-- **Leave `legacy/` alone.**
 - **Only publish measured results.** Every score in the site or the docs has to match `web/data/scores.json`.
 - **Test what you change.** Models are tested on tiny tables whose answers are worked out by hand.
 - **Keep it usable with only a keyboard.** `docs/requirements.md` has the accessibility and speed targets.
