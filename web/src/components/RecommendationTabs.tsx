@@ -21,8 +21,8 @@ export function RecommendationTabs({ movie }: { movie: Movie }) {
       title,
       content: (
         <Rail className={styles.rail} title={title} hideTitle description={intro} scrollButtons>
-          {picks.map((pick) => (
-            <MovieCard key={pick.slug} movie={pick} reason={explain(movie, pick, kind)} />
+          {picks.map((pick, i) => (
+            <MovieCard key={pick.slug} movie={pick} reason={explain(movie, pick, kind)} first={kind === KINDS[0].kind && i < 3} />
           ))}
         </Rail>
       ),

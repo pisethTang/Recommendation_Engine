@@ -65,9 +65,9 @@ A hidden favourite is a movie that someone liked, whose rating was kept from the
 
 | Goal | What was done | What checks it on every pull request |
 |---|---|---|
-| Speed | Movie pages are built beforehand, and covers are drawn in code, so there are no pictures to download | [Lighthouse](web/e2e/lighthouse.spec.ts), on a simulated slow phone: a performance score of 90 or more, and the main content within 2.5 seconds |
+| Speed | Movie pages are built beforehand, and posters load as they come near the screen, over a cover drawn in code | [Lighthouse](web/e2e/lighthouse.spec.ts), on a simulated slow phone: a performance score of 90 or more, and the main content within 2.5 seconds |
 | Accessibility | A whole visit works with only a keyboard, and text is readable on every cover colour | [axe](web/e2e/accessibility.spec.ts), a tool that finds accessibility mistakes: none allowed. Also [that visit by keyboard](web/e2e/visit.spec.ts), and [a contrast test](web/src/lib/genres.test.ts) for all 18 genres |
-| Security | Pages may only load files from this site, and search text is checked on the server | [Header checks](web/e2e/site.spec.ts), and an attempt to load a script from another site, which has to fail |
+| Security | Pages may only load files from this site, plus posters from TMDB, and search text is checked on the server | [Header checks](web/e2e/site.spec.ts), and an attempt to load a script from another site, which has to fail |
 | Finding problems | Sentry reports errors and page speed from real visitors, and [How it works](https://move-recommender.vercel.app/how-it-works#visitors) tells them what it collects. [Undoing a release](docs/releasing.md) takes a few clicks | [A visit to the live site](.github/workflows/live.yml), which runs after every release |
 | Reuse | The cards, scrolling rows, tabs and skip link come from [tenfoot-stream](https://github.com/pisethTang/tenfoot-stream), a component library shared with another project | [The visit](web/e2e/visit.spec.ts) uses them in Chrome, Firefox, Safari's engine and at phone size |
 
@@ -101,7 +101,10 @@ cd engine
 uv run pytest                            # each model, on small tables with known answers
 uv run python -m recommender.export      # writes the movies and recommendations
 uv run python -m recommender.evaluate    # scores the models, in a few minutes
+uv run python -m recommender.posters     # finds the posters, in a few minutes
 ```
+
+The posters need a free [TMDB API key](https://www.themoviedb.org/settings/api). Save it in `engine/.env` as `TMDB_API_KEY=your_key`. Git ignores that file.
 
 The first export takes about 15 minutes. It downloads MovieLens 32M, which takes up about 900 MB, and looks up 5,000 movies on Wikidata. After that it uses the saved copies and takes about two minutes. Wikidata changes over time, so a new download can give slightly different picks.
 
@@ -117,6 +120,7 @@ The first export takes about 15 minutes. It downloads MovieLens 32M, which takes
 
 - **The new code and docs** (`engine/`, `docs/`, and `web/` except `web/data/`) are under the [MIT licence](LICENSE).
 - **The data in `web/data/`** keeps the MovieLens conditions, which include no commercial use. [Its README](web/data/README.md) has the details and the credits.
+- **The posters and the TMDB logo** belong to their owners. The site shows the posters from [TMDB](https://www.themoviedb.org/), and keeps no copies.
 
 The ratings come from [MovieLens](https://grouplens.org/datasets/movielens/32m/):
 

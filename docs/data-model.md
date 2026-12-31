@@ -1,11 +1,12 @@
 # Data files
 
-The site reads three files in `web/data/`. The Python code writes them, so any change starts there.
+The site reads four files in `web/data/`. The Python code writes them, so any change starts there.
 
 ```
 engine/                                  web/data/                 web/src/lib/
 recommender.export    ──writes──►  movies.json           ──┐
-                      ──writes──►  recommendations.json  ──┴──►  catalogue.ts ──► pages and search
+                      ──writes──►  recommendations.json  ──┼──►  catalogue.ts ──► pages and search
+recommender.posters   ──writes──►  posters.json          ──┘
 recommender.evaluate  ──writes──►  scores.json           ─────►  scores.ts    ──► "How it works"
 ```
 
@@ -64,6 +65,16 @@ This example is cut to three of the 12:
 ```
 
 The reason under each card isn't in the file. [explain.ts](../web/src/lib/explain.ts) works it out from the facts that two movies share.
+
+## posters.json
+
+The last part of a poster's address on TMDB, under the movie's slug. The site puts `https://image.tmdb.org/t/p/w342` in front, which asks for a picture 342 pixels wide. It has 4,965 of the 4,985 movies. The other 20 get a drawn cover.
+
+```json
+{
+  "the-godfather": "/3bhkrj58Vtu7enYsRolD1fZdja1.jpg"
+}
+```
 
 ## scores.json
 

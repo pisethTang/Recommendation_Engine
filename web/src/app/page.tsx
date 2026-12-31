@@ -28,10 +28,10 @@ export default function HomePage() {
         <p className={styles.intro}>Pick one to see what&apos;s like it, and why. Search finds the rest.</p>
       </div>
       <div className={styles.rows}>
-        {rows.map(({ title, picks }) => (
+        {rows.map(({ title, picks }, row) => (
           <Rail key={title} className={styles.row} title={title} scrollButtons>
-            {picks.map((movie) => (
-              <MovieCard key={movie.slug} movie={movie} />
+            {picks.map((movie, i) => (
+              <MovieCard key={movie.slug} movie={movie} first={row === 0 && i < 3} />
             ))}
           </Rail>
         ))}

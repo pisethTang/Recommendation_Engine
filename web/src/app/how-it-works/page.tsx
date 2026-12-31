@@ -246,7 +246,15 @@ export default function HowItWorksPage() {
           <li>
             <a href="https://www.wikidata.org/">Wikidata</a>, a free public database: the titles, directors, actors, series and themes.
           </li>
+          <li>
+            <a href="https://www.themoviedb.org/">TMDB</a>: the posters. The models don&apos;t use them, or anything else from TMDB.
+          </li>
         </ul>
+        <p className={styles.credit}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- A small SVG has nothing to resize. */}
+          <img src="/tmdb.svg" alt="TMDB" width={92} height={12} loading="lazy" />
+          This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.
+        </p>
         <p>
           The code for the models, the test and this site is <a href="https://github.com/pisethTang/Recommendation_Engine">on GitHub</a>.
         </p>
@@ -259,7 +267,9 @@ export default function HowItWorksPage() {
           pages you open, how fast they load, and what went wrong if something breaks. Sentry also records your IP address, which shows
           roughly where you are, and the browser you use. It stores all of this in the United States.
         </p>
-        <p>What you type in the search box isn&apos;t sent to Sentry.</p>
+        <p>
+          What you type in the search box isn&apos;t sent to Sentry. The posters load from TMDB&apos;s servers, so TMDB gets your IP address too.
+        </p>
       </section>
     </div>
   );

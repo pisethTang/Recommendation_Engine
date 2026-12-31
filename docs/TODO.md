@@ -12,12 +12,15 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
 
 ### Part 4: nice to have
 
-- [ ] **15. Posters** (added 28 Dec): show TMDB posters on the cards, only if TMDB agrees.
+- [ ] **15. Posters** (added 28 Dec): show TMDB posters on the cards.
 
-  > **Why ask first:** TMDB's terms don't allow its content in machine-learning apps without permission.
+  > **Why:** people know many movies by their poster.
 
-  - [ ] Ask TMDB.
-  - [ ] If they agree, add the posters, their logo and the credit they require.
+  - [x] Find the posters. TMDB has one for 4,965 of the 4,985 movies, and the others keep their drawn cover. A sample of 80 all matched their titles.
+  - [x] Show them, with TMDB's logo and the credit it requires.
+  - [x] Stay within the speed target. The home page went over it at first, because Chrome loaded 77 posters at once. Decision 15 in `adr.md` has the fix.
+  - [ ] Get TMDB's permission. Its terms ask for it when a site uses machine learning.
+  - [ ] Run `recommender.posters` again before 30 June 2027, because TMDB lets a site keep its data for six months.
 
 - [ ] **16. Pick three movies you love** (added 28 Dec): get one list of recommendations from all three.
 

@@ -1,8 +1,18 @@
-/* The reason under the cover. */
-.card > span + span {
+/* The title under a poster. */
+.card :global(.tenfoot-card-title) {
   margin-top: 10px;
+  line-height: 1.25;
+}
+
+/* The reason. */
+.card :global(.tenfoot-card-detail) {
   color: var(--text-quiet);
   line-height: 1.35;
+}
+
+/* A drawn cover shows its own title, so the reason comes right after it. */
+.card :global(.tenfoot-card-picture + .tenfoot-card-detail) {
+  margin-top: 10px;
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {

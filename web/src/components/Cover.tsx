@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import type { Movie } from "@/lib/catalogue";
 import { GENRES, type Genre } from "@/lib/genres";
 import styles from "./Cover.module.css";
+import { Poster } from "./Poster";
 
 /** What a cover is drawn from. */
 export type CoverFacts = Pick<Movie, "slug" | "title" | "year" | "genres">;
@@ -57,8 +58,8 @@ export function CoverShape({ movie, className }: { movie: CoverFacts; className?
   );
 }
 
-/** A designed cover, used in place of a poster. */
-export function Cover({ movie }: { movie: CoverFacts }) {
+/** A designed cover. A poster goes on top, so the drawing shows while it loads, or if it never does. */
+export function Cover({ movie, poster, first }: { movie: CoverFacts; poster?: string; first?: boolean }) {
   const size = movie.title.length > 32 ? "small" : movie.title.length > 16 ? "medium" : "large";
   const longestWord = Math.max(...movie.title.split(/\s/).map((word) => word.length));
 
@@ -67,6 +68,7 @@ export function Cover({ movie }: { movie: CoverFacts }) {
       <CoverShape movie={movie} className={styles.shape} />
       <span className={`${styles.title} ${styles[size]}`}>{movie.title}</span>{" "}
       <span className={styles.year}>{movie.year}</span>
+      {poster && <Poster path={poster} first={first} />}
     </span>
   );
 }

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import moviesJson from "../../data/movies.json";
+import postersJson from "../../data/posters.json";
 import recommendationsJson from "../../data/recommendations.json";
 import { GENRE_NAMES } from "./genres";
 
@@ -17,6 +18,9 @@ const movieSchema = z.object({
   themes: z.array(z.string().min(1)),
 });
 
+/** The last part of each poster's address on TMDB, by slug. A movie without one gets a drawn cover. */
+const postersSchema = z.record(z.string(), z.string().regex(/^\/\w+\.jpg$/));
+
 /** A model that isn't built yet has no picks. */
 const slugs = z.array(z.string()).default([]);
 
@@ -33,9 +37,10 @@ export type Movie = z.infer<typeof movieSchema>;
 export type PickKind = keyof z.infer<typeof picksSchema>;
 
 /** Checks the data files, so a mistake in them stops the build. */
-export function parseCatalogue(moviesData: unknown, recommendationsData: unknown) {
+export function parseCatalogue(moviesData: unknown, recommendationsData: unknown, postersData: unknown = {}) {
   const movies = z.array(movieSchema).parse(moviesData);
   const recommendations = z.record(z.string(), picksSchema).parse(recommendationsData);
+  const posters = postersSchema.parse(postersData);
 
   const bySlug = new Map(movies.map((movie) => [movie.slug, movie]));
   if (bySlug.size !== movies.length) {
@@ -56,9 +61,10 @@ export function parseCatalogue(moviesData: unknown, recommendationsData: unknown
   return {
     movies,
     getMovie: (slug: string) => bySlug.get(slug),
+    getPoster: (slug: string): string | undefined => posters[slug],
     getPicks: (slug: string, kind: PickKind) =>
       (recommendations[slug]?.[kind] ?? []).map((pick) => bySlug.get(pick)!),
   };
 }
 
-export const { movies, getMovie, getPicks } = parseCatalogue(moviesJson, recommendationsJson);
+export const { movies, getMovie, getPoster, getPicks } = parseCatalogue(moviesJson, recommendationsJson, postersJson);
