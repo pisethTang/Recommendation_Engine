@@ -251,6 +251,16 @@ export default function HowItWorksPage() {
           The code for the models, the test and this site is <a href="https://github.com/pisethTang/Recommendation_Engine">on GitHub</a>.
         </p>
       </section>
+
+      <section className={styles.section} aria-labelledby="visitors">
+        <h2 id="visitors">What this site collects about you</h2>
+        <p>
+          This site uses <a href="https://sentry.io/">Sentry</a>, a service that finds problems on websites. Your browser tells it which
+          pages you open, how fast they load, and what went wrong if something breaks. Sentry also records your IP address, which shows
+          roughly where you are, and the browser you use. It stores all of this in the United States.
+        </p>
+        <p>What you type in the search box isn&apos;t sent to Sentry.</p>
+      </section>
     </div>
   );
 }

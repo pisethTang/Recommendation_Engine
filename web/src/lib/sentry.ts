@@ -9,8 +9,8 @@ export function startSentry(dsn: string) {
     integrations: [browserTracingIntegration()],
     // Robots, such as our own tests, would make the page speed of real visitors look different.
     tracesSampleRate: navigator.webdriver ? 0 : 1,
-    // Nothing about who visits, or what they search for.
-    dataCollection: { userInfo: false, cookies: false, httpHeaders: false, httpBodies: [], urlQueryParams: false },
+    // userInfo is the visitor's IP address and browser. The How it works page tells visitors, so change it there too.
+    dataCollection: { userInfo: true, cookies: false, httpHeaders: false, httpBodies: [], urlQueryParams: false },
   });
 
   return captureException;

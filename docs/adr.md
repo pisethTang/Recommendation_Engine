@@ -122,9 +122,12 @@ Each entry says what was chosen, why, and what it costs. The newest is at the bo
 
 **Why:** Sentry's package for Next.js came to 173 KB compressed in a trial, next to 184 KB for all the scripts of a movie page. The browser package is 50 KB, and loading it late keeps it out of the way: Lighthouse still gives 100, with the main content after 0.9 seconds.
 
-The site leaves out who the visitor is and what they search for. It publishes its source maps, the files that turn an error in the built code back into the line we wrote. The code is already public, so no secret key is needed to send them to Sentry.
+Sentry also records each visitor's IP address and browser. The address shows roughly where they are, and helps to tell one visitor with a problem from many. The How it works page tells visitors about it. Cookies and search words are left out.
+
+The site publishes its source maps, the files that turn an error in the built code back into the line we wrote. The code is already public, so no secret key is needed to send them to Sentry.
 
 **Cost:**
 - Errors on the server aren't reported by the server itself. Only the search runs there, and the browser reports when a search fails.
 - An error from before any of the site's code has loaded is missed.
 - Some ad blockers stop Sentry, so the numbers leave those visitors out.
+- An IP address is personal data under EU rules, so there is now something to look after. To stop collecting it, set `userInfo` to `false` in [sentry.ts](../web/src/lib/sentry.ts) and change the How it works page.

@@ -68,7 +68,7 @@ A hidden favourite is a movie that someone liked, whose rating was kept from the
 | Speed | Movie pages are built beforehand, and covers are drawn in code, so there are no pictures to download | [Lighthouse](web/e2e/lighthouse.spec.ts), on a simulated slow phone: a performance score of 90 or more, and the main content within 2.5 seconds |
 | Accessibility | A whole visit works with only a keyboard, and text is readable on every cover colour | [axe](web/e2e/accessibility.spec.ts), a tool that finds accessibility mistakes: none allowed. Also [that visit by keyboard](web/e2e/visit.spec.ts), and [a contrast test](web/src/lib/genres.test.ts) for all 18 genres |
 | Security | Pages may only load files from this site, and search text is checked on the server | [Header checks](web/e2e/site.spec.ts), and an attempt to load a script from another site, which has to fail |
-| Finding problems | Sentry reports errors and page speed from real visitors, without saying who they are. [Undoing a release](docs/releasing.md) takes a few clicks | [A visit to the live site](.github/workflows/live.yml), which runs after every release |
+| Finding problems | Sentry reports errors and page speed from real visitors, and [How it works](https://move-recommender.vercel.app/how-it-works#visitors) tells them what it collects. [Undoing a release](docs/releasing.md) takes a few clicks | [A visit to the live site](.github/workflows/live.yml), which runs after every release |
 | Reuse | The cards, scrolling rows, tabs and skip link come from [tenfoot-stream](https://github.com/pisethTang/tenfoot-stream), a component library shared with another project | [The visit](web/e2e/visit.spec.ts) uses them in Chrome, Firefox, Safari's engine and at phone size |
 
 ## Run the site
