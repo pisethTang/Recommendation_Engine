@@ -19,6 +19,7 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
   - [x] Find the posters. TMDB has one for 4,965 of the 4,985 movies, and the others keep their drawn cover. A sample of 80 all matched their titles.
   - [x] Show them, with TMDB's logo and the credit it requires.
   - [x] Stay within the speed target. The home page went over it at first, because Chrome loaded 77 posters at once. Decision 15 in `adr.md` has the fix.
+  - [x] Retake the README's screenshots, so they show the posters.
   - [ ] Get TMDB's permission. Its terms ask for it when a site uses machine learning.
   - [ ] Run `recommender.posters` again before 30 June 2027, because TMDB lets a site keep its data for six months.
 
