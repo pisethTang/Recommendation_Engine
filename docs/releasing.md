@@ -32,18 +32,18 @@ Four settings outside the code keep this working:
 
 Go back first, and look for the cause afterwards. It takes under a minute, because Vercel still has the older version and doesn't build anything.
 
-1. Open the project in Vercel. On the overview, choose **Instant Rollback** in the Production Deployment tile.
-2. Pick the previous version, then **Continue**.
+1. Open the project in Vercel. On the overview, choose **Rollback** (or **Instant Rollback**) in the Production Deployment tile.
+2. It offers the version before this one. Write a reason, then **Continue**.
 3. Check that the address is the live one, then **Confirm Rollback**.
 4. Open the site and check that it works.
 
 **From then on, merges don't go live.** Vercel does this so that the next merge can't bring the problem back.
 
-After the fix is merged and its build is ready, choose **Manage** in the same tile, pick the fixed version and confirm. Merges go live again from there.
+After the fix is merged and its build is ready, choose **Manage** in the orange bar under the same tile, pick the fixed version and confirm. The bar disappears, and merges go live again from there.
 
 ## Going back further
 
-The free plan only goes back one version. For anything older, undo the merge itself. This makes a new commit that takes the change out, and goes through a pull request like any other change:
+The free plan only goes back one version. Rolling back a second time returns to the version you just left, because Vercel offers whichever one was live before. For anything older, undo the merge itself. This makes a new commit that takes the change out, and goes through a pull request like any other change:
 
 ```bash
 git switch -c fix/undo-<what> origin/main

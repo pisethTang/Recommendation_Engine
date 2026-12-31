@@ -4,4 +4,4 @@
 
 
 # Slides
-- Made by [team](http://docs.google.com/presentation/d/11yqCnlYQgUNvQ01JVfVGiU0QelJuLLUEm5FDDU-ziYE/edit?slide=id.geba1a568b6_0_215#slide=id.geba1a568b6_0_215) or the pdf can be found [here](../legacy/slides.pdf)
+- Made by [team](http://docs.google.com/presentation/d/11yqCnlYQgUNvQ01JVfVGiU0QelJuLLUEm5FDDU-ziYE/edit?slide=id.geba1a568b6_0_215#slide=id.geba1a568b6_0_215)
