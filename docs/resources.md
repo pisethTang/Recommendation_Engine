@@ -6,7 +6,7 @@ The pages that helped to build this, and what each one was for. [adr.md](adr.md)
 
 - [MovieLens 32M](https://grouplens.org/datasets/movielens/32m/) and [its README](https://files.grouplens.org/datasets/movielens/ml-32m-README.html): what the ratings contain, and the conditions for using them.
 - [README of the small MovieLens set](https://files.grouplens.org/datasets/movielens/ml-latest-small-README.html): why published scores need the big set.
-- [TMDB's API terms](https://www.themoviedb.org/api-terms-of-use): why the covers are drawn in code, and don't use TMDB's posters.
+- [TMDB's API terms](https://www.themoviedb.org/api-terms-of-use): what its posters may be used for, and the credit they need.
 - [Movie on schema.org](https://schema.org/Movie): how to describe a movie so that search engines can read it.
 
 ## Next.js

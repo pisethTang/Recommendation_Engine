@@ -35,7 +35,7 @@ Each entry says what was chosen, why, and what it costs. The newest is at the bo
 
 **Why:** TMDB, where the 2023 version got its posters, doesn't allow its content in machine-learning apps without permission. Drawn covers also have no picture files to download, and a test can check that the text is readable on every colour.
 
-**Cost:** visitors don't see the poster they may know a movie by. If TMDB agrees, posters can be added later (entry 15 in the [to-do list](TODO.md)).
+**Cost:** visitors don't see the poster they may know a movie by. Decision 15 adds posters on top of these covers.
 
 ## 5. Search runs on the server (28 Dec 2026)
 
@@ -89,7 +89,7 @@ Each entry says what was chosen, why, and what it costs. The newest is at the bo
 
 ## 11. Security headers that work with ready-made pages (30 Dec 2026)
 
-**Chosen:** every answer carries a CSP (Content Security Policy), a list of what the page may load. It allows files from this site only, plus the small scripts and styles that sit inside the page itself (`'unsafe-inline'`). The one other address a page may talk to is Sentry's (decision 14). The rules are in [next.config.ts](../web/next.config.ts).
+**Chosen:** every answer carries a CSP (Content Security Policy), a list of what the page may load. It allows files from this site only, plus the small scripts and styles that sit inside the page itself (`'unsafe-inline'`). The two exceptions are Sentry, which gets the errors (decision 14), and TMDB, which has the posters (decision 15). The rules are in [next.config.ts](../web/next.config.ts).
 
 **Why:** Next.js puts small scripts inside every page. The strict way to allow them is a new random code for each visit, so every page would have to be made again each time. That gives up the ready-made pages of decision 2, and their speed. The risk is low here: there are no accounts, and nothing that one visitor types is shown to another.
 
@@ -131,3 +131,25 @@ The site publishes its source maps, the files that turn an error in the built co
 - An error from before any of the site's code has loaded is missed.
 - Some ad blockers stop Sentry, so the numbers leave those visitors out.
 - An IP address is personal data under EU rules, so there is now something to look after. To stop collecting it, set `userInfo` to `false` in [sentry.ts](../web/src/lib/sentry.ts) and change the How it works page.
+
+## 15. Posters from TMDB, on top of the drawn covers (31 Dec 2026)
+
+**Chosen:** a card shows the movie's poster, with the title under it. The drawn cover from decision 4 stays underneath. It shows while the poster loads, if it fails, and for movies without a poster.
+
+**Why:** people know many movies by their poster. The pictures come straight from TMDB, which already has them at the right size, because Vercel's free plan limits how many pictures it resizes.
+
+Posters made the home page too slow at first, so three things keep them light:
+- The first three load straight away. The rest wait until the page has loaded and their card is about to come into view ([Poster.tsx](../web/src/components/Poster.tsx)). A phone gets 12 posters (347 KB) on the home page, where Chrome alone would load 77 (2.1 MB).
+- Closed tabs don't load any.
+- Only the font file with the common letters loads early. The one with rarer letters was 85 KB on every page, for 105 movies.
+
+The site only uses a poster if TMDB's release year is within two years of ours, because a few of the IDs in MovieLens could point to another movie.
+
+**Cost:**
+- On a simulated slow phone, the main content of the home page takes 2.4 seconds, where it took 0.9 with drawn covers. The target is 2.5.
+- TMDB's terms ask for permission before its content is used with machine learning, and this site doesn't have it yet. The models use nothing from TMDB. Only the cards do.
+- TMDB gets the IP address of every visitor. The How it works page says so.
+- TMDB lets a site keep its data for six months, so the addresses need a fresh run of [posters.py](../engine/src/recommender/posters.py) before 30 June 2027.
+- If TMDB is down, visitors see the drawn covers.
+
+To take the posters off the site, replace what's in `web/data/posters.json` with `{}`. This is the one time to edit that file by hand.

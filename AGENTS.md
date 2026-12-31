@@ -39,6 +39,7 @@ In `engine/`, with uv:
 uv run pytest
 uv run python -m recommender.export      # writes movies.json and recommendations.json
 uv run python -m recommender.evaluate    # writes scores.json, and takes a few minutes
+uv run python -m recommender.posters     # writes posters.json, and needs TMDB_API_KEY in engine/.env
 ```
 
 The first export downloads data that takes up about 900 MB, and takes about 15 minutes. Ask before you start it.
