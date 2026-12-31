@@ -4,7 +4,11 @@ Pick a movie you like, and see what to watch next and why.
 
 **Live site: [move-recommender.vercel.app](https://move-recommender.vercel.app)**
 
-[![The page for The Godfather, with a row of similar movies and the reason under each one](docs/write-up/assets/movie-page.png)](https://move-recommender.vercel.app/movie/the-godfather)
+[![The page for The Godfather, with a row of similar movies and the reason under each one](docs/write-up/assets/movie-page.jpg)](https://move-recommender.vercel.app/movie/the-godfather)
+
+| Home page | On a phone |
+|---|---|
+| <img src="docs/write-up/assets/home-page.jpg" alt="The home page, with a search box and a row of the most rated movies" width="640"> | <img src="docs/write-up/assets/phone.jpg" alt="The page for The Godfather on a phone, with two similar movies in view" width="169"> |
 
 Every one of the 4,985 movies has a page with three lists. A different model makes each list. A model is a set of rules for deciding which movies belong together.
 
@@ -120,7 +124,7 @@ The first export takes about 15 minutes. It downloads MovieLens 32M, which takes
 
 - **The new code and docs** (`engine/`, `docs/`, and `web/` except `web/data/`) are under the [MIT licence](LICENSE).
 - **The data in `web/data/`** keeps the MovieLens conditions, which include no commercial use. [Its README](web/data/README.md) has the details and the credits.
-- **The posters and the TMDB logo** belong to their owners. The site shows the posters from [TMDB](https://www.themoviedb.org/), and keeps no copies.
+- **The posters and the TMDB logo** belong to their owners. The site loads the posters from [TMDB](https://www.themoviedb.org/), and the only copies in this repo are in the screenshots.
 
 The ratings come from [MovieLens](https://grouplens.org/datasets/movielens/32m/):
 
