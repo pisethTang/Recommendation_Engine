@@ -75,6 +75,7 @@ engine/   Python, runs on a laptop: works out the recommendations and scores eac
   - [x] README: live link, screenshot, how it works, scores, how to run it, and who built what in 2023.
   - [x] `adr.md`: each choice, its reason and its cost.
   - [x] `data-model.md`: what is in each JSON file.
+  - [x] `resources.md`: the pages that helped, and what each one was for.
   - [x] `AGENTS.md`: commands and rules for AI coding tools.
   - [x] Licenses: MIT for the code. The recommendation data keeps the MovieLens conditions.
 
