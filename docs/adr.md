@@ -124,7 +124,7 @@ Each entry says what was chosen, why, and what it costs. The newest is at the bo
 
 Sentry also records each visitor's IP address and browser. The address shows roughly where they are, and helps to tell one visitor with a problem from many. The How it works page tells visitors about it. Cookies and search words are left out.
 
-The site publishes its source maps, the files that turn an error in the built code back into the line we wrote. The code is already public, so no secret key is needed to send them to Sentry.
+The site publishes its source maps, the files that turn an error in the built code back into the line we wrote. Vercel blocks these files for new projects, so that is switched off ([releasing.md](releasing.md) lists the settings). The code is already public, so nothing new is revealed, and no secret key is needed to send them to Sentry.
 
 **Cost:**
 - Errors on the server aren't reported by the server itself. Only the search runs there, and the browser reports when a search fails.

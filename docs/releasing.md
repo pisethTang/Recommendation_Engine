@@ -19,6 +19,15 @@ pull request ──► checks pass ──► merge into main ──► Vercel bu
 | The new version doesn't work for anyone | GitHub sends an email that "Live site" failed |
 | A page breaks for a visitor, or search fails | Sentry sends an email with the error, the page, and the commit it came from |
 
+Four settings outside the code keep this working:
+
+| Where | Setting | Why |
+|---|---|---|
+| Vercel, Environment Variables | `NEXT_PUBLIC_SENTRY_DSN`, for Production only | The address that errors go to. A change takes effect with the next release |
+| Vercel, Deployment Protection | Protected Source Maps: off | Sentry needs the source maps to show the line we wrote. The live test fails if they are blocked |
+| Sentry, the project's General settings | JavaScript source fetching: on | Lets Sentry download those source maps |
+| Sentry, Security & Privacy | Prevent storing of IP addresses: off | Turning it on would stop Sentry from saving them |
+
 ## Going back to the version before
 
 Go back first, and look for the cause afterwards. It takes under a minute, because Vercel still has the older version and doesn't build anything.
